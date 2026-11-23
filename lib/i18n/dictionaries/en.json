@@ -321,6 +321,20 @@
       "**Designed the data model** for the clubs' real volume (around 1,000×1,000 records).",
       "**Built it end to end**, from the first idea to the first clubs using it."
     ],
+    "decisions": [
+      {
+        "title": "Turned spreadsheet habits into a simple interface",
+        "content": "For non-technical staff who lived in Excel."
+      },
+      {
+        "title": "Designed the data model",
+        "content": "For the clubs' real volume (around 1,000×1,000 records)."
+      },
+      {
+        "title": "Built it end to end",
+        "content": "From the first idea to the first clubs using it."
+      }
+    ],
     "context": "The clubs had no tool built for them, only spreadsheets. The users weren't technical, so I built fast and iterated on how they actually worked. It's a small-data project: the hard part wasn't scaling it but making it easy.",
     "cromoCaption": "The Streak Cromo on the player's phone. Tilt it to see the foil. It's the reward for answering.",
     "cromo": {

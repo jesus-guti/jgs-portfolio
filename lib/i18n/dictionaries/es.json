@@ -321,6 +321,20 @@
       "**Diseñé el modelo de datos** para el volumen real de los clubes (alrededor de 1.000×1.000 registros).",
       "**La construí de punta a punta**, desde la primera idea hasta los primeros clubes usándola."
     ],
+    "decisions": [
+      {
+        "title": "Convertí los hábitos de hoja de cálculo en una interfaz simple",
+        "content": "Para personal no técnico que vivía en Excel."
+      },
+      {
+        "title": "Diseñé el modelo de datos",
+        "content": "Para el volumen real de los clubes (alrededor de 1.000×1.000 registros)."
+      },
+      {
+        "title": "La construí de punta a punta",
+        "content": "Desde la primera idea hasta los primeros clubes usándola."
+      }
+    ],
     "context": "Los clubes no tenían ninguna herramienta hecha para ellos, solo hojas de cálculo. Los usuarios no eran técnicos, así que construí rápido e iteré sobre cómo trabajaban de verdad. Es un proyecto de datos pequeños: lo difícil no fue escalarlo, sino hacerlo fácil.",
     "cromoCaption": "El Cromo de racha en el móvil del jugador. Inclínalo para ver el brillo. Es la recompensa por responder.",
     "cromo": {

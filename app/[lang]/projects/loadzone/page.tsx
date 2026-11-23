@@ -2,7 +2,12 @@ import {
   CaseStudyBackLink,
   CaseStudyHeader,
 } from "../../../components/case-study-header";
-import { ProjectNarrative } from "../../../components/project-narrative";
+import {
+  CaseProse,
+  CaseRow,
+  CaseRowTitle,
+  CaseSectionLabel,
+} from "../../../components/case-study-layout";
 import { SiteHeader } from "../../../components/site-header";
 import {
   CaseStudyFigure,
@@ -12,6 +17,16 @@ import { StreakCromoPhone } from "./streak-cromo-phone";
 import { localePath } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { requireLocale } from "@/lib/i18n/require-locale";
+
+// Same order as `loadzone.figures` in the dictionaries.
+const images = [
+  { src: "/projects/loadzone/staff-wellness-shell.png", width: 1024, height: 600 },
+  { src: "/projects/loadzone/staff-wellness-table.png", width: 1024, height: 312 },
+  { src: "/projects/loadzone/player-check-in-form.png", width: 577, height: 1024, phone: true },
+  { src: "/projects/loadzone/staff-exercise-form.png", width: 1024, height: 987 },
+  { src: "/projects/loadzone/staff-injuries.png", width: 1024, height: 967 },
+  { src: "/projects/loadzone/staff-primeros-pasos.png", width: 772, height: 1024, narrow: true },
+] as const;
 
 export default async function LoadzoneCaseStudyPage({
   params,
@@ -23,77 +38,70 @@ export default async function LoadzoneCaseStudyPage({
   return (
     <div className="mx-auto max-w-[1200px]">
       <SiteHeader locale={locale} nav={nav} />
-      <article className="mx-auto max-w-[720px] px-6 py-10 md:px-container-px">
+      <article className="px-6 py-10 md:px-container-px">
         <CaseStudyBackLink href={localePath(locale)} label={nav.work} />
         <CaseStudyHeader
           origin={loadzone.origin}
           role={loadzone.role}
+          split
           stack={loadzone.stack}
           status={caseCopy.production}
           thesis={loadzone.thesis}
-          thesisClassName="mt-5 max-w-[36rem] text-body font-bold leading-relaxed text-text-strong"
           title="Loadzone"
           year={loadzone.year}
         />
-        <ProjectNarrative
-          className="mb-12"
-          context={loadzone.context}
-          contextLabel={caseCopy.context}
-          highlights={loadzone.highlights}
-        />
 
-        <StreakCromoPhone copy={loadzone.cromo} />
-        <p className="mb-12 mt-3 text-center text-caption text-text-weak">
-          {loadzone.cromoCaption}
-        </p>
+        <figure className="mb-8">
+          <StreakCromoPhone copy={loadzone.cromo} />
+          <figcaption className="mt-3 text-center text-caption text-text-weak">
+            {loadzone.cromoCaption}
+          </figcaption>
+        </figure>
+
+        <CaseSectionLabel>{caseCopy.decisions}</CaseSectionLabel>
+        <div className="flex flex-col gap-14">
+          {loadzone.decisions.map((decision, index) => (
+            <CaseRow
+              aside={<CaseRowTitle index={index + 1} title={decision.title} />}
+              key={decision.title}
+            >
+              <CaseProse value={decision.content} />
+            </CaseRow>
+          ))}
+        </div>
+
+        <CaseRow
+          aside={<CaseRowTitle title={caseCopy.context} />}
+          className="mb-16 mt-16 border-t border-border-general pt-6"
+        >
+          <CaseProse value={loadzone.context} />
+        </CaseRow>
 
         <section>
-          <h2 className="mb-4 text-heading-section font-semibold text-text-strong">
-            {caseCopy.proof}
-          </h2>
-          <CaseStudyFigure
-            alt={loadzone.figures[0].alt}
-            caption={loadzone.figures[0].caption}
-            height={600}
-            src="/projects/loadzone/staff-wellness-shell.png"
-            width={1024}
-          />
-          <CaseStudyFigure
-            alt={loadzone.figures[1].alt}
-            caption={loadzone.figures[1].caption}
-            height={312}
-            src="/projects/loadzone/staff-wellness-table.png"
-            width={1024}
-          />
-          <CaseStudyPhoneFigure
-            alt={loadzone.figures[2].alt}
-            caption={loadzone.figures[2].caption}
-            height={1024}
-            src="/projects/loadzone/player-check-in-form.png"
-            width={577}
-          />
-          <CaseStudyFigure
-            alt={loadzone.figures[3].alt}
-            caption={loadzone.figures[3].caption}
-            height={987}
-            src="/projects/loadzone/staff-exercise-form.png"
-            width={1024}
-          />
-          <CaseStudyFigure
-            alt={loadzone.figures[4].alt}
-            caption={loadzone.figures[4].caption}
-            height={967}
-            src="/projects/loadzone/staff-injuries.png"
-            width={1024}
-          />
-          <CaseStudyFigure
-            alt={loadzone.figures[5].alt}
-            caption={loadzone.figures[5].caption}
-            height={1024}
-            maxWidthClassName="max-w-[16rem]"
-            src="/projects/loadzone/staff-primeros-pasos.png"
-            width={772}
-          />
+          <CaseSectionLabel>{caseCopy.proof}</CaseSectionLabel>
+          {images.map((image, index) => {
+            const { alt, caption } = loadzone.figures[index];
+            return "phone" in image ? (
+              <CaseStudyPhoneFigure
+                alt={alt}
+                caption={caption}
+                height={image.height}
+                key={image.src}
+                src={image.src}
+                width={image.width}
+              />
+            ) : (
+              <CaseStudyFigure
+                alt={alt}
+                caption={caption}
+                height={image.height}
+                key={image.src}
+                maxWidthClassName={"narrow" in image ? "max-w-[16rem]" : undefined}
+                src={image.src}
+                width={image.width}
+              />
+            );
+          })}
         </section>
       </article>
     </div>
