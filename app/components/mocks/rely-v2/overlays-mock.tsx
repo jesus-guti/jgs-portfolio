@@ -29,7 +29,7 @@ export function OverlaysMock({
         <div className="ov-title">{overlays.title}</div>
         <div className="ov-stage">
           <div className="ov-image">
-            <PartIllustration />
+            <PartIllustration pore />
             <div className="ov-roi">
               <span className="rv-box-label rv-mono">{overlays.roi}</span>
             </div>

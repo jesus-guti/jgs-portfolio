@@ -126,6 +126,7 @@
 .mock-rely-v2 .rv-part-hub { stroke: var(--part-dark); stroke-width: 1; }
 .mock-rely-v2 .rv-part-ring { fill: none; stroke: var(--part-light); stroke-width: 2; opacity: 0.7; }
 .mock-rely-v2 .rv-part-bore { fill: var(--part-bore); }
+.mock-rely-v2 .rv-part-pore { fill: var(--part-shadow); opacity: 0.85; }
 .mock-rely-v2 .rv-part-hole { fill: var(--part-shadow); }
 .mock-rely-v2 .rv-part-brush { stroke: var(--part-light); stroke-width: 0.6; opacity: 0.35; }
 .mock-rely-v2 .rv-stop-light { stop-color: var(--part-light); }
@@ -271,7 +272,7 @@
 .mock-rely-v2 .pv-counts {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
 }
 .mock-rely-v2 .pv-count {
@@ -361,6 +362,10 @@
   background: var(--success);
 }
 
+@container (min-width: 440px) and (max-width: 639px) {
+  .mock-rely-v2 .pv-counts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
 @container (min-width: 640px) {
   .mock-rely-v2 .pv {
     grid-template-columns: 76px minmax(0, 1fr) 210px;
@@ -373,7 +378,8 @@
     align-content: start;
   }
   .mock-rely-v2 .pv-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .mock-rely-v2 .pv-count-total { grid-column: 1 / -1; }
+  .mock-rely-v2 .pv-count-total,
+  .mock-rely-v2 .pv-count-rework { grid-column: 1 / -1; }
   .mock-rely-v2 .pv-count-value { font-size: 22px; }
 }
 
@@ -394,7 +400,7 @@
   border-bottom: 1px solid var(--border-tertiary);
   background: var(--bg-primary);
 }
-.mock-rely-v2 .fl-title { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+.mock-rely-v2 .fl-title { display: flex; align-items: center; gap: 8px; flex: 1 0 auto; }
 .mock-rely-v2 .fl-title svg { color: var(--text-secondary); flex-shrink: 0; }
 .mock-rely-v2 .fl-name { font-weight: 700; font-size: 14px; white-space: nowrap; }
 .mock-rely-v2 .fl-chip {
@@ -534,22 +540,22 @@
   height: 22px;
   border-left: 2px solid var(--border-primary);
 }
-.mock-rely-v2 .fl-graph .fl-node { height: 64px; }
+.mock-rely-v2 .fl-graph .fl-node { height: 72px; }
 .mock-rely-v2 .fl-graph .fl-node[data-branch] {
   margin-left: 36px;
 }
 .mock-rely-v2 .fl-graph .fl-node[data-branch]::before {
   /* Elbow from the trunk into the branch, ending at the node's middle */
   left: -14px;
-  bottom: calc(100% - 32px);
+  bottom: calc(100% - 36px);
   width: 14px;
-  height: 54px;
+  height: 58px;
   border-bottom: 2px solid var(--border-primary);
   border-bottom-left-radius: 8px;
 }
 .mock-rely-v2 .fl-graph .fl-node[data-branch] + .fl-node::before {
   /* The trunk runs past the branch: gap + branch + gap */
-  height: 108px;
+  height: 116px;
 }
 
 /* Add-node panel (recipe-flow-node-catalog-pane) */
@@ -628,7 +634,7 @@
     height: 180px;
     overflow: visible;
   }
-  .mock-rely-v2 .fl-node-head { height: 40px; padding: 0 8px; gap: 6px; }
+  .mock-rely-v2 .fl-node-head { height: 36px; padding: 0 8px; gap: 6px; }
   .mock-rely-v2 .fl-icon { width: 22px; height: 22px; }
   .mock-rely-v2 .fl-label {
     display: -webkit-box;
@@ -698,10 +704,10 @@
   color: var(--neutral-50);
 }
 .mock-rely-v2 .ov-defect {
-  left: 47%;
-  top: 30%;
-  width: 18%;
-  height: 22%;
+  left: 63%;
+  top: 43%;
+  width: 9%;
+  height: 14%;
   border-color: var(--danger);
 }
 .mock-rely-v2 .ov-defect .rv-box-label { background: var(--danger-strong); color: var(--danger-foreground); }
@@ -801,8 +807,8 @@
 .mock-rely-v2 .an-kpi-note { color: var(--text-tertiary); font-size: 12px; }
 .mock-rely-v2 .an-kpi-value-danger { color: var(--danger-strong); }
 .mock-rely-v2 .an-ring { width: 64px; height: 64px; flex-shrink: 0; transform: rotate(-90deg); }
-.mock-rely-v2 .an-ring-track { fill: none; stroke: var(--brand-subtle); stroke-width: 7; }
-.mock-rely-v2 .an-ring-value { fill: none; stroke: var(--success); stroke-width: 7; }
+.mock-rely-v2 .an-ring-track { fill: none; stroke: var(--neutral-300); stroke-width: 7; }
+.mock-rely-v2 .an-ring-value { fill: none; stroke: var(--success); stroke-width: 5; }
 .mock-rely-v2 .an-chart { padding: 14px; }
 .mock-rely-v2 .an-chart-head {
   display: flex;

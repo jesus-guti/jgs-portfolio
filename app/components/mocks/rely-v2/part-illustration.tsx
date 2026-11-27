@@ -1,7 +1,12 @@
 import { useId, type JSX } from "react";
 
 // One idea: an invented steel flange under the camera, drawn instead of a photo.
-export function PartIllustration(): JSX.Element {
+// `pore` adds a small invented surface flaw for the overlays preview.
+export function PartIllustration({
+  pore = false,
+}: {
+  readonly pore?: boolean;
+}): JSX.Element {
   const id = useId().replace(/:/g, "");
   const plate = `${id}-plate`;
   const hub = `${id}-hub`;
@@ -70,6 +75,7 @@ export function PartIllustration(): JSX.Element {
       <circle className="rv-part-hub" cx="200" cy="125" fill={`url(#${hub})`} r="54" />
       <circle className="rv-part-ring" cx="200" cy="125" r="44" />
       <circle className="rv-part-bore" cx="200" cy="125" r="24" />
+      {pore ? <circle className="rv-part-pore" cx="270" cy="125" r="4" /> : null}
     </svg>
   );
 }
