@@ -32,7 +32,7 @@ function Silhouette({ back, marks }: { readonly back: boolean; readonly marks: r
             <circle className={`lz-mark-ring${closed}`} cx={mark.cx} cy={mark.cy} r={mark.r} />
             <circle className={`lz-mark-badge${closed}`} cx={mark.cx} cy={mark.cy - mark.r} r="6" />
             <text className="lz-mark-count" textAnchor="middle" x={mark.cx} y={mark.cy - mark.r + 3.5}>
-              1
+              {mark.count}
             </text>
           </g>
         );
@@ -69,7 +69,7 @@ export function InjuriesBodyMapMock({ copy }: { readonly copy: Copy }): JSX.Elem
         </div>
 
         <div className="lz-lists">
-          <section>
+          <div>
             <p className="lz-list-title">{copy.open}</p>
             <div className="lz-list-item">
               <p>
@@ -77,8 +77,8 @@ export function InjuriesBodyMapMock({ copy }: { readonly copy: Copy }): JSX.Elem
                 <span className="lz-item-meta block">{copy.openItem.meta}</span>
               </p>
             </div>
-          </section>
-          <section>
+          </div>
+          <div>
             <p className="lz-list-title">{copy.closed}</p>
             <div className="lz-list-item">
               <p>
@@ -86,8 +86,8 @@ export function InjuriesBodyMapMock({ copy }: { readonly copy: Copy }): JSX.Elem
                 <span className="lz-item-meta block">{copy.closedItem.meta}</span>
               </p>
             </div>
-          </section>
-          <section>
+          </div>
+          <div>
             <p className="lz-list-title">{copy.history}</p>
             {copy.historyItems.map((item, index) => (
               <div className="lz-list-item" key={item.title}>
@@ -98,7 +98,7 @@ export function InjuriesBodyMapMock({ copy }: { readonly copy: Copy }): JSX.Elem
                 </p>
               </div>
             ))}
-          </section>
+          </div>
         </div>
       </div>
     </div>

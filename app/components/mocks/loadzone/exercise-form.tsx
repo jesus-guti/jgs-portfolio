@@ -19,13 +19,13 @@ function Section({
   readonly children: JSX.Element[];
 }): JSX.Element {
   return (
-    <section>
+    <div>
       <p className="lz-section-title">{title}</p>
       <p className="lz-section-desc">{description}</p>
       <div className="lz-section-box">
         <div className={`lz-fields is-${columns}`}>{children}</div>
       </div>
-    </section>
+    </div>
   );
 }
 

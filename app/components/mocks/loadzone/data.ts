@@ -4,6 +4,8 @@
  * Streak Cromo at the top of the case study.
  */
 
+export const PRODUCT_NAME = "Loadzone";
+
 export const CLUB = {
   name: "CD Valle Norte",
   league: "3ª RFEF",
@@ -27,8 +29,8 @@ export type WellnessRow = {
   } | null;
 };
 
-/** Club wellness limits (staff settings): alert at or below / above. */
-export const LIMITS = { recovery: 4, energy: 2, soreness: 4, sleepHours: 6 } as const;
+/** Club wellness limits (staff settings): alert at or below. Energy and soreness use fixed scale tones. */
+export const LIMITS = { recovery: 4, sleepHours: 6 } as const;
 
 export const WELLNESS_ROWS: readonly WellnessRow[] = [
   {
@@ -55,6 +57,9 @@ export const PLAYER = {
   initials: "MV",
   streak: 36,
   questions: 5,
+  answered: 0,
+  /** Unset slider: the readout shows the midpoint in grey until the Player touches it. */
+  readout: 5,
 } as const;
 
 export const EXERCISE = {
@@ -69,8 +74,8 @@ export const INJURED_PLAYER = "Iker Salas";
 
 /** Injury markers in the 100×220 silhouette viewBox (viewer's right = Player's left on the front). */
 export const INJURY_MARKS = {
-  front: [{ cx: 62, cy: 201, r: 7, status: "closed" as const }],
-  back: [{ cx: 62, cy: 136, r: 9, status: "open" as const }],
+  front: [{ cx: 62, cy: 201, r: 7, count: 1, status: "closed" as const }],
+  back: [{ cx: 62, cy: 136, r: 9, count: 1, status: "open" as const }],
 };
 
 export const SETUP_DONE = [true, true, true, false, true] as const;

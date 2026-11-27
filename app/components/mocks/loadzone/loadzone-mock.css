@@ -206,16 +206,19 @@
 
 /* ── Wellness table ──────────────────────────────────────── */
 
+/* One grid for the whole table; rows are subgrids so every column lines up. */
 .lz-wtable {
-    --lz-cols: minmax(8.5rem, 1.6fr) minmax(6.75rem, 1fr) minmax(4rem, 0.6fr) minmax(5.25rem, 0.8fr) minmax(3.25rem, 0.5fr) minmax(5.25rem, 0.8fr) minmax(5.5rem, 0.7fr) minmax(6rem, 0.9fr);
+    display: grid;
+    grid-template-columns: minmax(8.5rem, 1.6fr) minmax(6.75rem, 1fr) minmax(4rem, 0.6fr) minmax(5.25rem, 0.8fr) minmax(3.25rem, 0.5fr) minmax(5.25rem, 0.8fr) minmax(6.5rem, 0.7fr) minmax(6rem, 0.9fr);
+    column-gap: 0.5rem;
     font-size: 0.875rem;
 }
 
 .lz-wrow {
     display: grid;
-    grid-template-columns: var(--lz-cols);
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
     align-items: center;
-    column-gap: 0.5rem;
 }
 
 .lz-wrow.is-group {
@@ -381,16 +384,26 @@
     transform: translateX(-50%);
 }
 
-/* Phone width: Jugador + Recuperación + RPE + Riesgo. */
-@container lz (max-width: 40rem) {
+/*
+ * Below the full layout (~63.5rem of figure): drop the sidebar plus Energía and
+ * Sueño, so a tablet or small laptop never clips RPE and Riesgo.
+ */
+@container lz (max-width: 64rem) {
     .lz-shell { grid-template-columns: minmax(0, 1fr); }
     .lz-sidebar { display: none; }
+    .lz-wtable { grid-template-columns: minmax(8.5rem, 1.6fr) minmax(6.75rem, 1fr) minmax(5.25rem, 0.8fr) minmax(5.25rem, 0.8fr) minmax(6.5rem, 0.7fr) minmax(6rem, 0.9fr); }
+    .lz-mid-hide { display: none; }
+    .lz-wgroup.is-pre { grid-column: 2 / span 3; }
+    .lz-wgroup.is-post { grid-column: 5 / span 1; }
+}
+
+/* Phone width: Jugador + Recuperación + Riesgo (with its label). */
+@container lz (max-width: 44rem) {
     .lz-main { padding: 1rem 0.875rem 1.125rem; }
-    .lz-wtable { --lz-cols: minmax(0, 1fr) auto 1.75rem auto; }
-    .lz-wrow { column-gap: 0.875rem; }
+    .lz-wtable { grid-template-columns: minmax(0, 1fr) 6rem 5.25rem; column-gap: 0.75rem; }
     .lz-wrow.is-group,
     .lz-wide { display: none; }
-    .lz-risk-label { display: none; }
+    .lz-wrow.is-head { letter-spacing: 0.08em; }
     .lz-page-title { font-size: 1.25rem; }
 }
 

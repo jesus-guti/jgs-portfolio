@@ -13,12 +13,13 @@ import type { JSX } from "react";
 
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 
-import { CLUB, LIMITS, WELLNESS_ROWS, type Risk, type WellnessRow } from "./data";
+import { CLUB, LIMITS, PRODUCT_NAME, WELLNESS_ROWS, type Risk, type WellnessRow } from "./data";
 
 type Copy = Dictionary["loadzone"]["mocks"]["wellness"];
 type Tone = "good" | "watch" | "bad";
 
-// Same rules as the product's wellness-scales and team-wellness-workspace.utils.
+// Rules from the product's wellness-scales and team-wellness-workspace.utils, for a club
+// with wellness limits set (then recovery bars and sleep hours take the traffic tone).
 const lowerIsBetter = (value: number, alertAtOrBelow: number): Tone =>
   value <= alertAtOrBelow ? "bad" : value <= alertAtOrBelow + 1 ? "watch" : "good";
 const rpeTone = (value: number): Tone =>
@@ -121,13 +122,13 @@ function Row({ row, copy }: { readonly row: WellnessRow; readonly copy: Copy }):
     <div className="lz-wrow is-body">
       <span className="lz-wname">{row.name}</span>
       <span>{entry ? <Recovery value={entry.recovery} /> : <Empty />}</span>
-      <span className="lz-wide">{entry ? <Battery level={entry.energy} /> : <Empty />}</span>
+      <span className="lz-wide lz-mid-hide">{entry ? <Battery level={entry.energy} /> : <Empty />}</span>
       <span className="lz-wide">{entry ? <Soreness level={entry.soreness} /> : <Empty />}</span>
-      <span className={sleep ? `lz-wide lz-wnum lz-tone-${sleep}` : "lz-wide"}>
+      <span className={sleep ? `lz-wide lz-mid-hide lz-wnum lz-tone-${sleep}` : "lz-wide lz-mid-hide"}>
         {entry ? entry.sleepHours.toLocaleString(copy.numberLocale) : <Empty />}
       </span>
       <span className="lz-wide">{entry ? <Stars level={entry.sleepQuality} /> : <Empty />}</span>
-      <span className={entry?.rpe == null ? undefined : `lz-wnum lz-tone-${rpeTone(entry.rpe)}`}>
+      <span className={entry?.rpe == null ? "lz-wide" : `lz-wide lz-wnum lz-tone-${rpeTone(entry.rpe)}`}>
         {entry?.rpe == null ? <Empty /> : entry.rpe}
       </span>
       <span>{entry ? <RiskCell copy={copy} risk={entry.risk} /> : <Empty />}</span>
@@ -148,7 +149,7 @@ export function WellnessTableMock({ copy }: { readonly copy: Copy }): JSX.Elemen
   const { columns } = copy;
   return (
     <div className="lz-shell">
-      <nav className="lz-sidebar">
+      <div className="lz-sidebar">
         <div className="lz-club">
           <span className="lz-crest">
             <ShieldCheck size={18} weight="fill" />
@@ -177,12 +178,12 @@ export function WellnessTableMock({ copy }: { readonly copy: Copy }): JSX.Elemen
             </span>
           </div>
         </div>
-      </nav>
+      </div>
 
       <div className="lz-main">
-        <header className="lz-page-head">
+        <div className="lz-page-head">
           <div>
-            <p className="lz-eyebrow">Loadzone</p>
+            <p className="lz-eyebrow">{PRODUCT_NAME}</p>
             <p className="lz-page-title">{copy.title}</p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -196,7 +197,7 @@ export function WellnessTableMock({ copy }: { readonly copy: Copy }): JSX.Elemen
               {copy.date}
             </span>
           </div>
-        </header>
+        </div>
 
         <div className="lz-wtable">
           <div className="lz-wrow is-group">
@@ -206,11 +207,11 @@ export function WellnessTableMock({ copy }: { readonly copy: Copy }): JSX.Elemen
           <div className="lz-wrow is-head lz-eyebrow">
             <span>{columns.player}</span>
             <span>{columns.recovery}</span>
-            <span className="lz-wide">{columns.energy}</span>
+            <span className="lz-wide lz-mid-hide">{columns.energy}</span>
             <span className="lz-wide">{columns.soreness}</span>
-            <span className="lz-wide">{columns.sleep}</span>
+            <span className="lz-wide lz-mid-hide">{columns.sleep}</span>
             <span className="lz-wide">{columns.quality}</span>
-            <span>{columns.rpe}</span>
+            <span className="lz-wide">{columns.rpe}</span>
             <span>{columns.risk}</span>
           </div>
           {WELLNESS_ROWS.map((row) => (

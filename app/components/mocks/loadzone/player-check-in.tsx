@@ -14,7 +14,7 @@ const fill = (template: string, values: Record<string, string | number>): string
 export function PlayerCheckInMock({ copy }: { readonly copy: Copy }): JSX.Element {
   return (
     <div className="lz-player">
-      <header className="flex items-start justify-between gap-3">
+      <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="lz-hello">{fill(copy.hello, { name: PLAYER.firstName })}</p>
           <p className="lz-date">
@@ -28,7 +28,7 @@ export function PlayerCheckInMock({ copy }: { readonly copy: Copy }): JSX.Elemen
           <span className="lz-streak-divider" />
           <span className="lz-avatar">{PLAYER.initials}</span>
         </span>
-      </header>
+      </div>
 
       <div className="lz-session">
         <div className="min-w-0">
@@ -49,14 +49,14 @@ export function PlayerCheckInMock({ copy }: { readonly copy: Copy }): JSX.Elemen
             <span className={index === 0 ? "is-on" : undefined} key={index} />
           ))}
         </span>
-        1/{PLAYER.questions}
+        {fill(copy.progress, { current: 1, total: PLAYER.questions })}
       </div>
 
       <div className="lz-question">
         <p className="lz-eyebrow">{copy.question}</p>
         <p className="lz-question-title">{copy.title}</p>
         <div>
-          <p className="lz-readout">5</p>
+          <p className="lz-readout">{PLAYER.readout}</p>
           <p className="lz-hint">{copy.hint}</p>
         </div>
         <div className="lz-slider">
@@ -70,7 +70,7 @@ export function PlayerCheckInMock({ copy }: { readonly copy: Copy }): JSX.Elemen
       </div>
 
       <div className="lz-submit">
-        <span>0 / {PLAYER.questions}</span>
+        <span>{fill(copy.answered, { count: PLAYER.answered, total: PLAYER.questions })}</span>
         <span className="lz-submit-button">
           <CheckCircle size={18} weight="fill" />
           {fill(copy.submit, { count: PLAYER.questions })}

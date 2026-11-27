@@ -397,7 +397,9 @@
         "hint": "Tap or slide to choose",
         "anchorLow": "Not at all",
         "anchorHigh": "Fully",
-        "submit": "{count} answers left"
+        "submit": "{count} answers left",
+        "progress": "{current}/{total}",
+        "answered": "{count} / {total}"
       },
       "exercise": {
         "label": "Rebuilt form to create a drill: duration, width, length and players, then six tactical classification dropdowns.",

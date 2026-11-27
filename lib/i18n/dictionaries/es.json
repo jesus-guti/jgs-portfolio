@@ -397,7 +397,9 @@
         "hint": "Pulsa o desliza para elegir",
         "anchorLow": "Nada recuperado",
         "anchorHigh": "Al 100 %",
-        "submit": "Faltan {count} respuestas"
+        "submit": "Faltan {count} respuestas",
+        "progress": "{current}/{total}",
+        "answered": "{count} / {total}"
       },
       "exercise": {
         "label": "Reconstrucción del formulario para crear un ejercicio: duración, ancho, largo y jugadores, y seis desplegables de clasificación táctica.",
