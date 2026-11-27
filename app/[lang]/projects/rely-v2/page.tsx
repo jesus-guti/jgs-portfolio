@@ -1,4 +1,3 @@
-import { CaseStudyFigure } from "../../../components/case-study-figure";
 import {
   CaseStudyBackLink,
   CaseStudyHeader,
@@ -9,23 +8,23 @@ import {
   CaseRowTitle,
   CaseSectionLabel,
 } from "../../../components/case-study-layout";
+import { AnalyticsMock } from "../../../components/mocks/rely-v2/analytics-mock";
+import { MockFigure } from "../../../components/mocks/rely-v2/mock-figure";
+import { OverlaysMock } from "../../../components/mocks/rely-v2/overlays-mock";
+import { PreviewerMock } from "../../../components/mocks/rely-v2/previewer-mock";
+import { RecipeFlowMock } from "../../../components/mocks/rely-v2/recipe-flow-mock";
 import { SiteHeader } from "../../../components/site-header";
 import { localePath } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { requireLocale } from "@/lib/i18n/require-locale";
 
-// Same order as `rely.figures` in the dictionaries.
-const images = [
-  { src: "/projects/rely-v2/stations.png", width: 1024, height: 634 },
-  { src: "/projects/rely-v2/recipe-flow-nodes.png", width: 1920, height: 941 },
-  { src: "/projects/rely-v2/overlays.png", width: 1024, height: 634 },
-  { src: "/projects/rely-v2/analytics.png", width: 1024, height: 634 },
-] as const;
+// Indexes into `rely.figures`. Index 0 (stations list) is not shown.
+const RECIPE_FIGURE = 1;
+const OVERLAYS_FIGURE = 2;
+const ANALYTICS_FIGURE = 3;
 
-// Which image sits under each decision; the rest go to Proof.
-// stations.png (index 0) is out: its Line 1 thumbnail shows a client PCB.
-const decisionImage: readonly (number | null)[] = [null, 1, null];
-const proofImages = [2, 3] as const;
+// Which decision carries the recipe flow mock.
+const RECIPE_DECISION = 1;
 
 export default async function RelyCaseStudyPage({
   params,
@@ -34,16 +33,7 @@ export default async function RelyCaseStudyPage({
   const dict = await getDictionary(locale);
   const { rely, case: caseCopy, nav } = dict;
 
-  const figure = (index: number) => (
-    <CaseStudyFigure
-      alt={rely.figures[index].alt}
-      caption={rely.figures[index].caption}
-      height={images[index].height}
-      key={images[index].src}
-      src={images[index].src}
-      width={images[index].width}
-    />
-  );
+  const mocks = rely.mocks;
 
   return (
     <div className="mx-auto max-w-[1200px]">
@@ -63,34 +53,31 @@ export default async function RelyCaseStudyPage({
           year="2025"
         />
 
-        <CaseStudyFigure
-          alt={rely.previewAlt}
-          caption={rely.previewCaption}
-          height={941}
-          priority
-          src="/projects/rely-v2/live-nut.png"
-          width={1920}
-        />
+        <MockFigure caption={rely.previewCaption}>
+          <PreviewerMock copy={mocks} label={rely.previewAlt} locale={locale} />
+        </MockFigure>
 
         <CaseSectionLabel>{caseCopy.decisions}</CaseSectionLabel>
         <div className="flex flex-col gap-14">
-          {rely.decisions.map((decision, index) => {
-            const imageIndex = decisionImage[index];
-            return (
-              <section key={decision.title}>
-                <CaseRow
-                  aside={
-                    <CaseRowTitle index={index + 1} title={decision.title} />
-                  }
-                >
-                  <CaseProse value={decision.content} />
-                </CaseRow>
-                {imageIndex === null ? null : (
-                  <div className="mt-8">{figure(imageIndex)}</div>
-                )}
-              </section>
-            );
-          })}
+          {rely.decisions.map((decision, index) => (
+            <section key={decision.title}>
+              <CaseRow
+                aside={<CaseRowTitle index={index + 1} title={decision.title} />}
+              >
+                <CaseProse value={decision.content} />
+              </CaseRow>
+              {index === RECIPE_DECISION ? (
+                <div className="mt-8">
+                  <MockFigure caption={rely.figures[RECIPE_FIGURE].caption}>
+                    <RecipeFlowMock
+                      copy={mocks}
+                      label={rely.figures[RECIPE_FIGURE].alt}
+                    />
+                  </MockFigure>
+                </div>
+              ) : null}
+            </section>
+          ))}
         </div>
 
         <CaseRow
@@ -109,7 +96,20 @@ export default async function RelyCaseStudyPage({
 
         <div className="mt-16">
           <CaseSectionLabel>{caseCopy.proof}</CaseSectionLabel>
-          {proofImages.map((index) => figure(index))}
+          <MockFigure caption={rely.figures[OVERLAYS_FIGURE].caption}>
+            <OverlaysMock
+              copy={mocks}
+              label={rely.figures[OVERLAYS_FIGURE].alt}
+              locale={locale}
+            />
+          </MockFigure>
+          <MockFigure caption={rely.figures[ANALYTICS_FIGURE].caption}>
+            <AnalyticsMock
+              copy={mocks}
+              label={rely.figures[ANALYTICS_FIGURE].alt}
+              locale={locale}
+            />
+          </MockFigure>
         </div>
       </article>
     </div>

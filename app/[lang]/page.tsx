@@ -9,6 +9,7 @@ import { GridBackground } from "../components/grid-background";
 import { LabelCanvas } from "../components/label-canvas";
 import { ImageLightbox } from "../components/image-lightbox";
 import { LoopVideo } from "../components/loop-video";
+import { PreviewerMock } from "../components/mocks/rely-v2/previewer-mock";
 import { StreakCromoCard } from "./projects/loadzone/streak-cromo-phone";
 import { localePath } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
@@ -147,14 +148,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                   className="project-media group block w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-strong"
                   href={localePath(locale, relyProject.href)}
                 >
-                  <Image
-                    alt={dict.rely.previewAlt}
-                    className="h-auto w-full transition-opacity duration-150 ease-out group-hover:opacity-90 motion-reduce:transition-none"
-                    height={941}
-                    sizes="(min-width: 1200px) 1072px, 100vw"
-                    src="/projects/rely-v2/live-nut.png"
-                    width={1920}
-                  />
+                  <div className="transition-opacity duration-150 ease-out group-hover:opacity-90 motion-reduce:transition-none">
+                    <PreviewerMock
+                      copy={dict.rely.mocks}
+                      label={dict.rely.previewAlt}
+                      locale={locale}
+                    />
+                  </div>
                 </Link>
               </article>
             ) : null}

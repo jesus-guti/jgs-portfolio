@@ -266,6 +266,95 @@
     ]
   },
   "rely": {
+    "mocks": {
+      "nav": {
+        "previewer": "Previewer",
+        "recipes": "Recetas",
+        "history": "Histórico",
+        "analytics": "Analítica",
+        "hardware": "Hardware"
+      },
+      "preview": {
+        "view": "Cara A",
+        "detection": "brida",
+        "recipe": "Receta",
+        "defects": "Defectos",
+        "total": "Total",
+        "ok": "OK",
+        "ko": "KO",
+        "rework": "Rework"
+      },
+      "flow": {
+        "undeployed": "Sin desplegar",
+        "deploy": "Desplegar cambios",
+        "addNode": "Añadir nodo",
+        "search": "Buscar tipo de nodo",
+        "nodes": {
+          "trigger": "Trigger manual",
+          "images": "Imágenes",
+          "detector": "IA: Detector",
+          "evaluation": "Evaluación",
+          "result": "Resultado final",
+          "live": "Vista en directo"
+        },
+        "facts": {
+          "trigger": "flujo",
+          "images": "captura",
+          "detector": "Modelo",
+          "evaluation": "Si",
+          "evaluationRule": "poro > 0 → KO",
+          "result": "general",
+          "live": "vista"
+        },
+        "categories": {
+          "capture": "Captura",
+          "detection": "Detección",
+          "io": "E/S"
+        },
+        "catalog": {
+          "industrialCamera": "Cámara industrial",
+          "folderImages": "Imágenes (carpeta)",
+          "classification": "IA: Clasificación",
+          "detector": "IA: Detector",
+          "segmentation": "IA: Segmentación",
+          "beacon": "Baliza: Activar"
+        }
+      },
+      "overlays": {
+        "title": "Overlays",
+        "defect": "poro",
+        "human": "manual",
+        "roi": "roi",
+        "settings": [
+          {
+            "label": "Punto de etiqueta",
+            "description": "Marca el origen de la etiqueta con un punto."
+          },
+          {
+            "label": "Mostrar confianza",
+            "description": "Incluye el score en la etiqueta."
+          },
+          {
+            "label": "ROI discontinua",
+            "description": "Traza la región de interés con línea discontinua."
+          },
+          {
+            "label": "Humano discontinuo",
+            "description": "Distingue las cajas anotadas por un operario."
+          }
+        ]
+      },
+      "analytics": {
+        "total": "Piezas totales",
+        "totalNote": "Turno de mañana",
+        "rejectRate": "Tasa de rechazo",
+        "rejectNote": "KO definitivos en línea",
+        "firstPass": "Calidad a la primera",
+        "firstPassNote": "OK sin retrabajo",
+        "volume": "Volumen por hora",
+        "pieces": "piezas"
+      }
+    },
     "origin": "Trabajo en empresa",
     "role": "Frontend Lead y Product Designer",
     "stack": "Next.js, Go, WebSockets, Tailwind v4",
@@ -275,7 +364,7 @@
       "title": "Cómo lidero",
       "content": "Asignaba y seguía el trabajo de unos 10 becarios y dos desarrolladores frontend. Diseñé sus pruebas y formación, y decidía quién se quedaba."
     },
-    "previewAlt": "Vista en directo de una estación con una tuerca soldada: la identificación de la pieza, cero defectos y una tarjeta grande de OK en verde",
+    "previewAlt": "Vista en directo de una estación: una brida bajo la cámara con su caja de detección, la baliza en verde, la receta activa y los contadores del turno",
     "previewCaption": "La vista en directo. El operario ve la pieza y una tarjeta grande de OK o KO, pensada para pantallas táctiles y manos con guantes.",
     "decisions": [
       {
@@ -301,11 +390,11 @@
         "caption": "El editor de recetas. Los bloques van de izquierda a derecha, y el panel de la derecha añade nuevos por tipo: captura, detección, entradas y salidas."
       },
       {
-        "alt": "Ajustes de overlays: esquina de etiqueta, zona de interés discontinua, humano frente a modelo, con vista previa de cajas",
+        "alt": "Ajustes de overlays: vista previa con una caja de defecto, una caja manual discontinua y la zona de interés, junto a los interruptores que las controlan",
         "caption": "Las cajas de detección sobre la imagen. Se ven igual en la línea y en los ajustes, y el color indica el veredicto."
       },
       {
-        "alt": "Editor de gráficas de estación con widgets de primera pasada, rechazos y volumen",
+        "alt": "Analítica de una estación: piezas totales, tasa de rechazo, calidad a la primera y volumen por hora",
         "caption": "Gráficas por estación. El ingeniero añade las que necesita, como primera pasada, rechazos o volumen."
       }
     ]
