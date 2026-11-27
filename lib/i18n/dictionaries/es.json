@@ -50,8 +50,7 @@
         "**Diseñé el formulario de entrenamiento** para que un ingeniero de IA lance un entrenamiento rápido, equilibrado o de calidad sin conocer todos los parámetros; los extra se buscan, vienen explicados y se añaden con un clic.",
         "**Diseñé el sidebar desde cero**: el proyecto, sus datasets y, de cada dataset, datos, modelos y calidad, sin perder nunca de qué proyecto vienes. Un icono indica el tipo de dataset y un punto avisa de un modelo nuevo por revisar."
       ],
-      "context": "Una herramienta interna y multi-tenant que nació de una necesidad real: el equipo etiquetaba y entrenaba a mano. Elegimos React a secas con Vite, y no un framework como Next, porque el backend ya era FastAPI y Next no habría aportado nada ahí. Diseñé la interfaz y el modelo de datos a medida que el producto crecía, construyendo cada pieza rápido, probándola con usuarios reales y ajustándola.",
-      "dataAlt": "Vista de un dataset en Rely Cloud: el sidebar con proyecto y dataset, y una cuadrícula de imágenes etiquetadas con sus cajas y marcas de validación"
+      "context": "Una herramienta interna y multi-tenant que nació de una necesidad real: el equipo etiquetaba y entrenaba a mano. Elegimos React a secas con Vite, y no un framework como Next, porque el backend ya era FastAPI y Next no habría aportado nada ahí. Diseñé la interfaz y el modelo de datos a medida que el producto crecía, construyendo cada pieza rápido, probándola con usuarios reales y ajustándola."
     },
     "projects": [
       {
@@ -85,12 +84,7 @@
         "description": "Hecha por mí solo: una librería React open source para etiquetar imágenes y vídeo con cajas, máscaras y cajas rotadas. Salió del etiquetador de Rely Cloud y la reutilizamos en nuestros productos y en proyectos de cliente.",
         "status": "open source",
         "href": "https://www.npmjs.com/package/@siali/sorolla",
-        "image": {
-          "src": "/projects/rely-cloud/labeller.png",
-          "width": 1920,
-          "height": 941,
-          "alt": "El etiquetador de Rely Cloud, que se convirtió en Sorolla: cajas etiquetadas sobre una imagen de microscopio, con la lista de clases y el panel de anotaciones"
-        }
+        "mock": "rely-cloud-labeller"
       }
     ],
     "oneWeekProjects": [
@@ -155,7 +149,7 @@
     "role": "Frontend Lead y Product Designer",
     "stack": "React, TypeScript, Vite, MobX, Konva.js, TanStack, FastAPI, ClearML",
     "thesis": "Rely Cloud es donde etiquetamos imágenes de fábrica y entrenamos los modelos de visión que luego funcionan en la línea. La diseñé de punta a punta y lideré su frontend.",
-    "previewAlt": "Vista de un dataset en Rely Cloud: el sidebar con proyecto y dataset, y una cuadrícula de imágenes etiquetadas con sus cajas y marcas de validación",
+    "previewAlt": "Reconstrucción de la vista de un dataset en Rely Cloud: el sidebar con el proyecto DemoAcabados y el dataset superficie_defectos, la barra de herramientas con Entrenar y una cuadrícula de imágenes de superficies con sus cajas de etiqueta de colores y tres marcas de validación",
     "previewCaption": "Los datos de un dataset. Cada imagen muestra sus etiquetas, y el sidebar siempre dice en qué proyecto y dataset estás.",
     "decisions": [
       {
@@ -176,43 +170,111 @@
       }
     ],
     "result": "En producción. 42 organizaciones han anotado 683.740 imágenes y entrenado 1.566 modelos de visión con ella, y el propio equipo de machine learning de Siali trabaja en ella a diario.",
-    "figures": [
-      {
-        "src": "/projects/rely-cloud/layout-models.png",
-        "width": 1920,
-        "height": 938,
-        "alt": "Layout de Rely Cloud: el sidebar con proyecto y dataset, y la tabla de modelos del dataset con estado, modelo base y épocas",
-        "caption": "El mismo layout en la página de modelos: estado, modelo base y épocas de cada entrenamiento."
+    "mocks": {
+      "shell": {
+        "search": "Buscar…",
+        "back": "Volver a Datasets",
+        "project": "Proyecto",
+        "dataset": "Dataset",
+        "datasets": "Datasets",
+        "data": "Datos",
+        "models": "Modelos",
+        "quality": "Calidad"
       },
-      {
-        "src": "/projects/rely-cloud/training-form.png",
-        "width": 980,
-        "height": 894,
-        "alt": "Formulario de entrenamiento con perfiles Rápido, Equilibrado y Calidad y una lista de parámetros extra con buscador, cada uno explicado",
-        "caption": "El formulario de entrenamiento. Tres perfiles cubren los casos habituales; los parámetros extra se buscan, se explican y se añaden uno a uno."
+      "dataGrid": {
+        "upload": "Subir imagen",
+        "select": "Seleccionar",
+        "sort": "Ordenar",
+        "filters": "Filtros",
+        "models": "Modelos",
+        "train": "Entrenar",
+        "validation": "Validación"
       },
-      {
-        "src": "/projects/rely-cloud/training-progress.png",
-        "width": 457,
-        "height": 938,
-        "alt": "Un modelo entrenando: pasos completados, gráfica del error de validación en directo y época 128 de 1000",
-        "caption": "Un modelo entrenando. Pasos, error de validación en directo y épocas, en un solo panel."
+      "models": {
+        "label": "Reconstrucción de la página de modelos de Rely Cloud con el mismo sidebar: una tabla de cinco modelos con estado (entrenando, validado, fallido, importado), fecha, modelo base y épocas",
+        "caption": "El mismo layout sirve a datos y modelos: estado, modelo base y épocas de cada entrenamiento.",
+        "upload": "Subir modelo",
+        "filter": "Filtrar por nombre…",
+        "columns": {
+          "name": "Nombre",
+          "status": "Estado",
+          "created": "Fecha de creación",
+          "base": "Modelo base",
+          "epochs": "Épocas"
+        },
+        "status": {
+          "training": "Entrenando",
+          "validated": "Validado",
+          "failed": "Fallido",
+          "imported": "Importado"
+        }
       },
-      {
-        "src": "/projects/rely-cloud/sidebar-expanded.png",
-        "width": 314,
-        "height": 861,
-        "alt": "Sidebar con el proyecto, sus datasets con iconos de tipo y puntos naranjas, y los datos, modelos y calidad del dataset elegido",
-        "caption": "El sidebar. El icono indica el tipo de dataset; un punto naranja, que hay un modelo nuevo por revisar."
+      "training": {
+        "label": "Reconstrucción del entrenamiento en Rely Cloud: el formulario con el perfil Equilibrado elegido y tres parámetros extra explicados, y el panel de un modelo entrenando con dos pasos completados, la curva del error de validación bajando y la época 128 de 1000",
+        "caption": "Entrenar es elegir un perfil y mirar cómo baja el error. Los parámetros extra se buscan, vienen explicados y se añaden uno a uno.",
+        "profile": "Perfil de entrenamiento",
+        "profiles": {
+          "fast": "Rápido",
+          "balanced": "Equilibrado",
+          "quality": "Calidad"
+        },
+        "name": "Nombre",
+        "base": "Modelo base",
+        "extra": "Parámetros extra",
+        "searchParam": "Buscar parámetro…",
+        "params": [
+          {
+            "name": "warmup_epochs",
+            "help": "Épocas iniciales con aprendizaje reducido. Estabilizan el comienzo."
+          },
+          {
+            "name": "patience",
+            "help": "Épocas sin mejora antes de parar el entrenamiento."
+          },
+          {
+            "name": "lr0",
+            "help": "Tasa de aprendizaje inicial: más alta aprende antes, pero es menos estable."
+          }
+        ],
+        "add": "Añadir",
+        "create": "Crear modelo",
+        "model": "Modelo",
+        "steps": {
+          "create": "Crear modelo",
+          "snapshot": "Tomar una instantánea de tus datos",
+          "train": "Entrenamiento y aprendizaje",
+          "evaluate": "Calcular el rendimiento del modelo"
+        },
+        "valError": "Error de validación",
+        "epoch": "Época {n} de {total}"
       },
-      {
-        "src": "/projects/rely-cloud/labeller.png",
-        "width": 1920,
-        "height": 941,
-        "alt": "El etiquetador: cajas etiquetadas sobre una imagen de microscopio, con la lista de clases y el panel de anotaciones",
-        "caption": "El etiquetador, antes de convertirse en Sorolla."
+      "labeller": {
+        "label": "Reconstrucción del etiquetador de Rely Cloud: una imagen de superficie con cuatro cajas de clases distintas, dos de ellas solapadas y una seleccionada con sus tiradores; debajo, las clases numeradas del 1 al 4 y los atajos de teclado B, V, P y 1–9; a la derecha, la lista de anotaciones",
+        "caption": "El etiquetador, antes de convertirse en Sorolla. Se etiqueta sin soltar el teclado: B dibuja una caja, V selecciona, P traza un polígono y 1–9 elige la clase.",
+        "statuses": {
+          "ignore": "Ignorar",
+          "doubt": "Duda",
+          "train": "Entrenar",
+          "validation": "Validación"
+        },
+        "update": "Actualizar",
+        "annotations": "Anotaciones",
+        "predictions": "Predicciones",
+        "classes": "Clases",
+        "classNames": [
+          "Rayada",
+          "Poro",
+          "Mancha",
+          "Grieta"
+        ],
+        "shortcuts": {
+          "box": "Caja",
+          "select": "Mover / seleccionar",
+          "polygon": "Polígono",
+          "class": "Clase"
+        }
       }
-    ]
+    }
   },
   "safeCase": {
     "origin": "Trabajo en empresa",

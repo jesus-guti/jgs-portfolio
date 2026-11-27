@@ -1,4 +1,3 @@
-import { CaseStudyFigure } from "../../../components/case-study-figure";
 import {
   CaseStudyBackLink,
   CaseStudyHeader,
@@ -9,12 +8,15 @@ import {
   CaseRowTitle,
   CaseSectionLabel,
 } from "../../../components/case-study-layout";
+import { RelyCloudDataGrid } from "../../../components/mocks/rely-cloud/data-grid";
+import { RelyCloudLabeller } from "../../../components/mocks/rely-cloud/labeller";
+import { MockFigure } from "../../../components/mocks/rely-cloud/mock-frame";
+import { RelyCloudModelsTable } from "../../../components/mocks/rely-cloud/models-table";
+import { RelyCloudTraining } from "../../../components/mocks/rely-cloud/training";
 import { SiteHeader } from "../../../components/site-header";
 import { localePath } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { requireLocale } from "@/lib/i18n/require-locale";
-
-const narrowFigure = "max-w-[16rem]";
 
 export default async function RelyCloudCaseStudyPage({
   params,
@@ -39,14 +41,9 @@ export default async function RelyCloudCaseStudyPage({
           year="2023"
         />
 
-        <CaseStudyFigure
-          alt={cloud.previewAlt}
-          caption={cloud.previewCaption}
-          height={938}
-          priority
-          src="/projects/rely-cloud/data-grid.png"
-          width={1920}
-        />
+        <MockFigure caption={cloud.previewCaption}>
+          <RelyCloudDataGrid copy={cloud} locale={locale} />
+        </MockFigure>
 
         <CaseSectionLabel>{caseCopy.decisions}</CaseSectionLabel>
         <div className="flex flex-col gap-14">
@@ -69,19 +66,15 @@ export default async function RelyCloudCaseStudyPage({
 
         <section>
           <CaseSectionLabel>{caseCopy.proof}</CaseSectionLabel>
-          {cloud.figures.map((figure) => (
-            <CaseStudyFigure
-              alt={figure.alt}
-              caption={figure.caption}
-              height={figure.height}
-              key={figure.src}
-              maxWidthClassName={
-                figure.height > figure.width ? narrowFigure : undefined
-              }
-              src={figure.src}
-              width={figure.width}
-            />
-          ))}
+          <MockFigure caption={cloud.mocks.models.caption}>
+            <RelyCloudModelsTable copy={cloud.mocks} locale={locale} />
+          </MockFigure>
+          <MockFigure caption={cloud.mocks.training.caption}>
+            <RelyCloudTraining copy={cloud.mocks.training} locale={locale} />
+          </MockFigure>
+          <MockFigure caption={cloud.mocks.labeller.caption}>
+            <RelyCloudLabeller copy={cloud.mocks.labeller} />
+          </MockFigure>
         </section>
       </article>
     </div>

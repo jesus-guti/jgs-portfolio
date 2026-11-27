@@ -50,8 +50,7 @@
         "**Designed the training form** so an AI engineer can launch a fast, balanced or quality training without knowing every parameter; extra parameters are searchable, explained, and added with one click.",
         "**Designed the sidebar from scratch**: project, then its datasets, then each dataset's data, models and quality, always naming the project you are in. Icons mark the dataset type and a dot flags a new model to review."
       ],
-      "context": "An in-house, multi-tenant tool born from a real need: the team was labelling and training by hand. We chose plain React with Vite over a framework like Next because the backend was already FastAPI and Next wouldn't have added anything there. I designed the interface and the data model as the product grew, building each piece fast, trying it with real users and adjusting it.",
-      "dataAlt": "Rely Cloud dataset view: the sidebar with project and dataset, and a grid of labelled images with their boxes and validation tags"
+      "context": "An in-house, multi-tenant tool born from a real need: the team was labelling and training by hand. We chose plain React with Vite over a framework like Next because the backend was already FastAPI and Next wouldn't have added anything there. I designed the interface and the data model as the product grew, building each piece fast, trying it with real users and adjusting it."
     },
     "projects": [
       {
@@ -85,12 +84,7 @@
         "description": "Built alone: an open-source React library for labelling images and video with boxes, masks and rotated boxes. It grew out of the Rely Cloud labeller, and we reuse it across our products and client projects.",
         "status": "open source",
         "href": "https://www.npmjs.com/package/@siali/sorolla",
-        "image": {
-          "src": "/projects/rely-cloud/labeller.png",
-          "width": 1920,
-          "height": 941,
-          "alt": "The Rely Cloud labeller, which became Sorolla: boxes labelled on a microscope image, with the class list and annotations panel"
-        }
+        "mock": "rely-cloud-labeller"
       }
     ],
     "oneWeekProjects": [
@@ -155,7 +149,7 @@
     "role": "Frontend Lead & Product Designer",
     "stack": "React, TypeScript, Vite, MobX, Konva.js, TanStack, FastAPI, ClearML",
     "thesis": "Rely Cloud is where we label factory images and train the vision models that run on the line. I designed it end to end and led its frontend.",
-    "previewAlt": "Rely Cloud dataset view: the sidebar with project and dataset, and a grid of labelled images with their boxes and validation tags",
+    "previewAlt": "Reconstruction of a Rely Cloud dataset view: the sidebar with the DemoAcabados project and the superficie_defectos dataset, the toolbar with Train, and a grid of surface images with coloured label boxes and three validation tags",
     "previewCaption": "A dataset's data. Each image shows its labels, and the sidebar always says which project and dataset you are in.",
     "decisions": [
       {
@@ -176,43 +170,111 @@
       }
     ],
     "result": "In production. 42 organizations have annotated 683,740 images and trained 1,566 vision models with it, and Siali's own machine-learning team works in it every day.",
-    "figures": [
-      {
-        "src": "/projects/rely-cloud/layout-models.png",
-        "width": 1920,
-        "height": 938,
-        "alt": "Rely Cloud layout: the sidebar with project and dataset, and the dataset's models table with status, base model and epochs",
-        "caption": "The same layout on the models page: status, base model and epochs of each training."
+    "mocks": {
+      "shell": {
+        "search": "Search…",
+        "back": "Back to Datasets",
+        "project": "Project",
+        "dataset": "Dataset",
+        "datasets": "Datasets",
+        "data": "Data",
+        "models": "Models",
+        "quality": "Quality"
       },
-      {
-        "src": "/projects/rely-cloud/training-form.png",
-        "width": 980,
-        "height": 894,
-        "alt": "Training form with Fast, Balanced and Quality profiles and a searchable list of extra parameters, each explained",
-        "caption": "The training form. Three profiles cover the usual cases; extra parameters are searched, explained and added one by one."
+      "dataGrid": {
+        "upload": "Upload image",
+        "select": "Select",
+        "sort": "Sort",
+        "filters": "Filters",
+        "models": "Models",
+        "train": "Train",
+        "validation": "Validation"
       },
-      {
-        "src": "/projects/rely-cloud/training-progress.png",
-        "width": 457,
-        "height": 938,
-        "alt": "A model training: completed steps, a live validation-error chart and epoch 128 of 1000",
-        "caption": "A model training. Steps, live validation error and epochs, in one panel."
+      "models": {
+        "label": "Reconstruction of the Rely Cloud models page with the same sidebar: a table of five models with status (training, validated, failed, imported), date, base model and epochs",
+        "caption": "The same layout serves data and models: status, base model and epochs of each training.",
+        "upload": "Upload model",
+        "filter": "Filter by name…",
+        "columns": {
+          "name": "Name",
+          "status": "Status",
+          "created": "Created",
+          "base": "Base model",
+          "epochs": "Epochs"
+        },
+        "status": {
+          "training": "Training",
+          "validated": "Validated",
+          "failed": "Failed",
+          "imported": "Imported"
+        }
       },
-      {
-        "src": "/projects/rely-cloud/sidebar-expanded.png",
-        "width": 314,
-        "height": 861,
-        "alt": "Sidebar with the project, its datasets with type icons and orange dots, and the selected dataset's data, models and quality",
-        "caption": "The sidebar. Icons mark the dataset type; an orange dot means a new model is ready to review."
+      "training": {
+        "label": "Reconstruction of training in Rely Cloud: the form with the Balanced profile chosen and three extra parameters explained, and the panel of a model training with two completed steps, the validation-error curve going down and epoch 128 of 1000",
+        "caption": "Training is picking a profile and watching the error go down. Extra parameters are searched, explained and added one by one.",
+        "profile": "Training profile",
+        "profiles": {
+          "fast": "Fast",
+          "balanced": "Balanced",
+          "quality": "Quality"
+        },
+        "name": "Name",
+        "base": "Base model",
+        "extra": "Extra parameters",
+        "searchParam": "Search parameter…",
+        "params": [
+          {
+            "name": "warmup_epochs",
+            "help": "First epochs with a reduced learning rate. They steady the start."
+          },
+          {
+            "name": "patience",
+            "help": "Epochs without improvement before training stops."
+          },
+          {
+            "name": "lr0",
+            "help": "Initial learning rate: higher learns sooner, but is less stable."
+          }
+        ],
+        "add": "Add",
+        "create": "Create model",
+        "model": "Model",
+        "steps": {
+          "create": "Create model",
+          "snapshot": "Take a snapshot of your data",
+          "train": "Training and learning",
+          "evaluate": "Compute model performance"
+        },
+        "valError": "Validation error",
+        "epoch": "Epoch {n} of {total}"
       },
-      {
-        "src": "/projects/rely-cloud/labeller.png",
-        "width": 1920,
-        "height": 941,
-        "alt": "The labeller: boxes labelled on a microscope image, with the class list and annotations panel",
-        "caption": "The labeller, before it became Sorolla."
+      "labeller": {
+        "label": "Reconstruction of the Rely Cloud labeller: a surface image with four boxes of different classes, two of them overlapping and one selected with its handles; below, the classes numbered 1 to 4 and the keyboard shortcuts B, V, P and 1–9; on the right, the list of annotations",
+        "caption": "The labeller, before it became Sorolla. Labelling never leaves the keyboard: B draws a box, V selects, P traces a polygon and 1–9 picks the class.",
+        "statuses": {
+          "ignore": "Ignore",
+          "doubt": "Doubt",
+          "train": "Train",
+          "validation": "Validation"
+        },
+        "update": "Update",
+        "annotations": "Annotations",
+        "predictions": "Predictions",
+        "classes": "Classes",
+        "classNames": [
+          "Scratch",
+          "Pore",
+          "Stain",
+          "Crack"
+        ],
+        "shortcuts": {
+          "box": "Box",
+          "select": "Move / select",
+          "polygon": "Polygon",
+          "class": "Class"
+        }
       }
-    ]
+    }
   },
   "safeCase": {
     "origin": "Employment work",
