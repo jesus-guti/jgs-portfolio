@@ -9,24 +9,16 @@ import {
   CaseSectionLabel,
 } from "../../../components/case-study-layout";
 import { SiteHeader } from "../../../components/site-header";
-import {
-  CaseStudyFigure,
-  CaseStudyPhoneFigure,
-} from "./case-study-figure";
+import { ExerciseFormMock } from "../../../components/mocks/loadzone/exercise-form";
+import { InjuriesBodyMapMock } from "../../../components/mocks/loadzone/injuries-body-map";
+import { MockFigure } from "../../../components/mocks/loadzone/mock-figure";
+import { PlayerCheckInMock } from "../../../components/mocks/loadzone/player-check-in";
+import { PrimerosPasosMock } from "../../../components/mocks/loadzone/primeros-pasos";
+import { WellnessTableMock } from "../../../components/mocks/loadzone/wellness-table";
 import { StreakCromoPhone } from "./streak-cromo-phone";
 import { localePath } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { requireLocale } from "@/lib/i18n/require-locale";
-
-// Same order as `loadzone.figures` in the dictionaries.
-const images = [
-  { src: "/projects/loadzone/staff-wellness-shell.png", width: 1024, height: 600 },
-  { src: "/projects/loadzone/staff-wellness-table.png", width: 1024, height: 312 },
-  { src: "/projects/loadzone/player-check-in-form.png", width: 577, height: 1024, phone: true },
-  { src: "/projects/loadzone/staff-exercise-form.png", width: 1024, height: 987 },
-  { src: "/projects/loadzone/staff-injuries.png", width: 1024, height: 967 },
-  { src: "/projects/loadzone/staff-primeros-pasos.png", width: 772, height: 1024, narrow: true },
-] as const;
 
 export default async function LoadzoneCaseStudyPage({
   params,
@@ -34,6 +26,7 @@ export default async function LoadzoneCaseStudyPage({
   const locale = await requireLocale(params);
   const dict = await getDictionary(locale);
   const { loadzone, case: caseCopy, nav } = dict;
+  const { mocks } = loadzone;
 
   return (
     <div className="mx-auto max-w-[1200px]">
@@ -79,29 +72,21 @@ export default async function LoadzoneCaseStudyPage({
 
         <section>
           <CaseSectionLabel>{caseCopy.proof}</CaseSectionLabel>
-          {images.map((image, index) => {
-            const { alt, caption } = loadzone.figures[index];
-            return "phone" in image ? (
-              <CaseStudyPhoneFigure
-                alt={alt}
-                caption={caption}
-                height={image.height}
-                key={image.src}
-                src={image.src}
-                width={image.width}
-              />
-            ) : (
-              <CaseStudyFigure
-                alt={alt}
-                caption={caption}
-                height={image.height}
-                key={image.src}
-                maxWidthClassName={"narrow" in image ? "max-w-[16rem]" : undefined}
-                src={image.src}
-                width={image.width}
-              />
-            );
-          })}
+          <MockFigure caption={mocks.wellness.caption} label={mocks.wellness.label}>
+            <WellnessTableMock copy={mocks.wellness} />
+          </MockFigure>
+          <MockFigure caption={mocks.checkIn.caption} label={mocks.checkIn.label} variant="phone">
+            <PlayerCheckInMock copy={mocks.checkIn} />
+          </MockFigure>
+          <MockFigure caption={mocks.exercise.caption} label={mocks.exercise.label}>
+            <ExerciseFormMock copy={mocks.exercise} />
+          </MockFigure>
+          <MockFigure caption={mocks.injuries.caption} label={mocks.injuries.label}>
+            <InjuriesBodyMapMock copy={mocks.injuries} />
+          </MockFigure>
+          <MockFigure caption={mocks.setup.caption} label={mocks.setup.label} variant="narrow">
+            <PrimerosPasosMock copy={mocks.setup} />
+          </MockFigure>
         </section>
       </article>
     </div>
