@@ -149,7 +149,7 @@
     "role": "Frontend Lead & Product Designer",
     "stack": "React, TypeScript, Vite, MobX, Konva.js, TanStack, FastAPI, ClearML",
     "thesis": "Rely Cloud is where we label factory images and train the vision models that run on the line. I designed it end to end and led its frontend.",
-    "previewAlt": "Reconstruction of a Rely Cloud dataset view: the sidebar with the DemoAcabados project and the superficie_defectos dataset, the toolbar with Train, and a grid of surface images with coloured label boxes and three validation tags",
+    "previewAlt": "Reconstruction of a Rely Cloud dataset view: a grid of surface images with coloured label boxes and validation tags, under the breadcrumb of the superficie_defectos dataset and the Train button. On wide screens the sidebar also shows the DemoAcabados project and the active dataset",
     "previewCaption": "A dataset's data. Each image shows its labels, and the sidebar always says which project and dataset you are in.",
     "decisions": [
       {
@@ -191,8 +191,8 @@
         "validation": "Validation"
       },
       "models": {
-        "label": "Reconstruction of the Rely Cloud models page with the same sidebar: a table of five models with status (training, validated, failed, imported), date, base model and epochs",
-        "caption": "The same layout serves data and models: status, base model and epochs of each training.",
+        "label": "Reconstruction of the Rely Cloud models page: a table of five models with their status (training, validated, failed, imported) and epochs; on wide screens, also date, base model and the same sidebar as the data view",
+        "caption": "The same layout serves data and models: status, base model and epochs of each training. An orange dot marks a new model to review.",
         "upload": "Upload model",
         "filter": "Filter by name…",
         "columns": {
@@ -249,7 +249,7 @@
         "epoch": "Epoch {n} of {total}"
       },
       "labeller": {
-        "label": "Reconstruction of the Rely Cloud labeller: a surface image with four boxes of different classes, two of them overlapping and one selected with its handles; below, the classes numbered 1 to 4 and the keyboard shortcuts B, V, P and 1–9; on the right, the list of annotations",
+        "label": "Reconstruction of the Rely Cloud labeller: a surface image with four boxes of different classes, two of them overlapping and one selected with its handles; below, the classes numbered 1 to 4 and the keyboard shortcuts B, V, P and 1–9. On wide screens, also the tools and the list of annotations",
         "caption": "The labeller, before it became Sorolla. Labelling never leaves the keyboard: B draws a box, V selects, P traces a polygon and 1–9 picks the class.",
         "statuses": {
           "ignore": "Ignore",

@@ -149,7 +149,7 @@
     "role": "Frontend Lead y Product Designer",
     "stack": "React, TypeScript, Vite, MobX, Konva.js, TanStack, FastAPI, ClearML",
     "thesis": "Rely Cloud es donde etiquetamos imágenes de fábrica y entrenamos los modelos de visión que luego funcionan en la línea. La diseñé de punta a punta y lideré su frontend.",
-    "previewAlt": "Reconstrucción de la vista de un dataset en Rely Cloud: el sidebar con el proyecto DemoAcabados y el dataset superficie_defectos, la barra de herramientas con Entrenar y una cuadrícula de imágenes de superficies con sus cajas de etiqueta de colores y tres marcas de validación",
+    "previewAlt": "Reconstrucción de la vista de un dataset en Rely Cloud: una cuadrícula de imágenes de superficies con sus cajas de etiqueta de colores y marcas de validación, bajo las migas del dataset superficie_defectos y el botón Entrenar. En pantallas anchas, el sidebar muestra además el proyecto DemoAcabados y el dataset activo",
     "previewCaption": "Los datos de un dataset. Cada imagen muestra sus etiquetas, y el sidebar siempre dice en qué proyecto y dataset estás.",
     "decisions": [
       {
@@ -191,8 +191,8 @@
         "validation": "Validación"
       },
       "models": {
-        "label": "Reconstrucción de la página de modelos de Rely Cloud con el mismo sidebar: una tabla de cinco modelos con estado (entrenando, validado, fallido, importado), fecha, modelo base y épocas",
-        "caption": "El mismo layout sirve a datos y modelos: estado, modelo base y épocas de cada entrenamiento.",
+        "label": "Reconstrucción de la página de modelos de Rely Cloud: una tabla de cinco modelos con su estado (entrenando, validado, fallido, importado) y sus épocas; en pantallas anchas, también fecha, modelo base y el mismo sidebar que la vista de datos",
+        "caption": "El mismo layout sirve a datos y modelos: estado, modelo base y épocas de cada entrenamiento. Un punto naranja marca un modelo nuevo por revisar.",
         "upload": "Subir modelo",
         "filter": "Filtrar por nombre…",
         "columns": {
@@ -249,7 +249,7 @@
         "epoch": "Época {n} de {total}"
       },
       "labeller": {
-        "label": "Reconstrucción del etiquetador de Rely Cloud: una imagen de superficie con cuatro cajas de clases distintas, dos de ellas solapadas y una seleccionada con sus tiradores; debajo, las clases numeradas del 1 al 4 y los atajos de teclado B, V, P y 1–9; a la derecha, la lista de anotaciones",
+        "label": "Reconstrucción del etiquetador de Rely Cloud: una imagen de superficie con cuatro cajas de clases distintas, dos de ellas solapadas y una seleccionada con sus tiradores; debajo, las clases numeradas del 1 al 4 y los atajos de teclado B, V, P y 1–9. En pantallas anchas, también las herramientas y la lista de anotaciones",
         "caption": "El etiquetador, antes de convertirse en Sorolla. Se etiqueta sin soltar el teclado: B dibuja una caja, V selecciona, P traza un polígono y 1–9 elige la clase.",
         "statuses": {
           "ignore": "Ignorar",

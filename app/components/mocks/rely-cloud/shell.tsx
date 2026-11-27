@@ -28,20 +28,22 @@ type ShellProperties = {
 /** Lucide at strokeWidth 1 in the product ≈ Phosphor "light". */
 const icon = { size: 20, weight: "light" } as const;
 
-/** The Rely Cloud mark, drawn: a square bracket around a dot. */
+/** The Rely Cloud mark (public/rely-logo.png), redrawn as a simple SVG. */
 export function RelyMark(): JSX.Element {
   return (
-    <span aria-hidden="true" className="rc-logo">
-      <svg fill="none" height="14" viewBox="0 0 14 14" width="14">
-        <path
-          d="M9.5 2.5H3.5V11.5H6"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeWidth="1.8"
-        />
-        <circle cx="9.75" cy="9.25" fill="currentColor" r="1.75" />
-      </svg>
-    </span>
+    <svg
+      aria-hidden="true"
+      className="rc-logo"
+      focusable="false"
+      viewBox="0 0 100 100"
+    >
+      <rect className="rc-logo__tile" height="100" rx="10" width="100" />
+      <path
+        className="rc-logo__stroke"
+        d="M14 106 L46 77 Q56 67 44 61 L33 55 Q23 49 23 38 Q23 23 43 23 H68 Q78 23 78 33 V106"
+      />
+      <rect className="rc-logo__dot" height="12" width="12" x="72" y="76" />
+    </svg>
   );
 }
 

@@ -36,6 +36,10 @@
   --rc-gray-500: #6b7280;
   --rc-gray-600: #4b5563;
   --rc-gray-800: #1f2937;
+  --rc-white: #ffffff;
+  /* public/rely-logo.png */
+  --rc-logo-navy: #1e3342;
+  --rc-logo-orange: #ffad33;
   /* Annotator canvas */
   --rc-canvas: #1e1e1e;
   /* Status badges (getModelStatusBadgeClassName) */
@@ -60,13 +64,13 @@
   --rc-avatar: #c2410c;
   /* Class colours, from lib/colors.ts colorClass */
   --rc-class-1: #0000ff; /* blue */
-  --rc-class-1-ink: #ffffff;
+  --rc-class-1-ink: var(--rc-white);
   --rc-class-2: #ff6347; /* tomato */
   --rc-class-2-ink: #1e1e1e;
   --rc-class-3: #9acd32; /* yellowgreen */
   --rc-class-3-ink: #1e1e1e;
   --rc-class-4: #9400d3; /* violetdark */
-  --rc-class-4-ink: #ffffff;
+  --rc-class-4-ink: var(--rc-white);
   /* Invented steel surfaces for the abstract thumbnails */
   --rc-steel-1: #d9d9d7;
   --rc-steel-2: #bdbdbb;
@@ -173,13 +177,16 @@
 }
 
 .rc-logo {
-  display: grid;
-  place-items: center;
   width: 1.375rem;
   height: 1.375rem;
-  border-radius: var(--rc-radius-sm);
-  background: var(--rc-gradient);
-  color: var(--rc-primary-fg);
+}
+
+.rc-logo__tile { fill: var(--rc-logo-navy); }
+.rc-logo__dot { fill: var(--rc-logo-orange); }
+.rc-logo__stroke {
+  fill: none;
+  stroke: var(--rc-white);
+  stroke-width: 12;
 }
 
 .rc-sidebar__body {
@@ -302,7 +309,7 @@
   height: 2rem;
   border-radius: 999px;
   background: var(--rc-avatar);
-  color: #ffffff;
+  color: var(--rc-white);
   font-size: 12px;
   font-weight: 600;
   box-shadow: 0 0 0 2px var(--rc-bg), 0 0 0 3px var(--rc-avatar);
@@ -361,12 +368,13 @@
   display: none;
 }
 
-.rc-btn--primary .rc-btn__label--keep {
+/* The primary action keeps its word unless the mock is narrower than a phone. */
+.rc-btn__label--cta {
   display: none;
 }
 
-@container (min-width: 420px) {
-  .rc-btn--primary .rc-btn__label--keep {
+@container (min-width: 320px) {
+  .rc-btn__label--cta {
     display: inline;
   }
 }
@@ -863,7 +871,7 @@
   height: 1.25rem;
   border-radius: var(--rc-radius-md);
   background: var(--rc-accent-fg);
-  color: #ffffff;
+  color: var(--rc-white);
 }
 
 .rc-step__pending {
@@ -1155,14 +1163,16 @@
   width: 1.875rem;
   height: 1rem;
   border-radius: 999px;
-  background: var(--rc-gray-400);
+  background: var(--rc-input);
 }
 
+/* ui/Switch unchecked: bg-input, thumb on the left. */
 .rc-switch::after {
   content: "";
   position: absolute;
   top: 2px;
-  right: 2px;
+  left: 2px;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.15);
   width: 12px;
   height: 12px;
   border-radius: 999px;
@@ -1209,7 +1219,7 @@
 /* Box label above the box, like the Annotator's chips. */
 .rc-chip {
   position: absolute;
-  transform: translateY(calc(-100% - 3px));
+  transform: translateY(calc(-100% - 7px));
   padding: 0.0625rem 0.5rem;
   border-radius: 999px;
   font-size: 12px;
@@ -1327,4 +1337,19 @@
 
 .rc-input--search {
   justify-content: flex-start;
+}
+
+/* Phone widths: tighter bar so the breadcrumb and the CTA word both fit. */
+@container (max-width: 559px) {
+  .rc-topbar {
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+  }
+  .rc-crumbs {
+    gap: 0.25rem;
+  }
+  .rc-topbar .rc-btn--primary {
+    gap: 0.375rem;
+    padding: 0 0.625rem;
+  }
 }

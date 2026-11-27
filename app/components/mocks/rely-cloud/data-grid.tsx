@@ -42,7 +42,7 @@ export function RelyCloudDataGrid({
         action={
           <span className="rc-btn rc-btn--primary">
             <Brain size={18} weight="light" />
-            <span className="rc-btn__label--keep">{dataGrid.train}</span>
+            <span className="rc-btn__label--cta">{dataGrid.train}</span>
           </span>
         }
         active="data"
