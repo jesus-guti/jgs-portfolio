@@ -74,8 +74,9 @@ export const INJURED_PLAYER = "Iker Salas";
 
 /** Injury markers in the 100×220 silhouette viewBox (viewer's right = Player's left on the front). */
 export const INJURY_MARKS = {
-  front: [{ cx: 62, cy: 201, r: 7, count: 1, status: "closed" as const }],
-  back: [{ cx: 62, cy: 136, r: 9, count: 1, status: "open" as const }],
+  front: [{ cx: 57.5, cy: 198, r: 6.5, count: 1, status: "closed" as const }],
+  back: [{ cx: 59, cy: 130, r: 8, count: 1, status: "open" as const }],
 };
 
-export const SETUP_DONE = [true, true, true, false, true] as const;
+/** Today's four steps (step-config.ts); the last one still to do. */
+export const SETUP_DONE = [true, true, true, false] as const;

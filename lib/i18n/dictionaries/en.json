@@ -386,7 +386,7 @@
         "label": "Rebuilt player check-in on a phone: question 1 of 5, how recovered do you feel?, with a red-to-green slider and a 5 answers left button.",
         "caption": "Player check-in: one question, a slider, labels at both ends.",
         "hello": "Hi, {name}",
-        "date": "Today · Thu, 27 Nov",
+        "date": "Today · Fri, 27 Nov",
         "session": "Training",
         "time": "19:00 – 20:30",
         "type": "Pitch",
@@ -473,15 +473,14 @@
         ]
       },
       "setup": {
-        "label": "Rebuilt Getting started checklist in the staff sidebar: four of five steps done and struck through, Use a drill still to do.",
-        "caption": "Setup checklist: five club details, here at 4 of 5. Staff can hide it and keep working.",
+        "label": "Rebuilt Getting started checklist in the staff sidebar: three of four steps done and struck through, Create a session still to do.",
+        "caption": "Setup checklist: four club details, here at 3 of 4. Staff can hide it and keep working.",
         "settings": "Settings",
         "title": "Getting started",
         "steps": [
           "Club logo",
           "Create a season",
           "Add a player",
-          "Use a drill",
           "Create a session"
         ],
         "role": "Coordinator"

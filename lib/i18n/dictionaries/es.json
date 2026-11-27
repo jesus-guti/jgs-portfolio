@@ -386,7 +386,7 @@
         "label": "Reconstrucción del check-in del jugador en el móvil: pregunta 1 de 5, ¿cómo te has recuperado?, con un deslizador de rojo a verde y el botón Faltan 5 respuestas.",
         "caption": "Check-in del jugador: una pregunta, un deslizador y etiquetas en los extremos.",
         "hello": "Hola, {name}",
-        "date": "Hoy · jue, 27 nov",
+        "date": "Hoy · vie, 27 nov",
         "session": "Entrenamiento",
         "time": "19:00 – 20:30",
         "type": "Campo",
@@ -473,15 +473,14 @@
         ]
       },
       "setup": {
-        "label": "Reconstrucción de la lista Primeros pasos en la barra lateral del staff: cuatro de cinco pasos hechos y tachados, falta Usar un ejercicio.",
-        "caption": "Lista de primeros pasos: cinco datos del club, aquí 4 de 5. El staff puede ocultarla y seguir trabajando.",
+        "label": "Reconstrucción de la lista Primeros pasos en la barra lateral del staff: tres de cuatro pasos hechos y tachados, falta Crear una sesión.",
+        "caption": "Lista de primeros pasos: cuatro datos del club, aquí 3 de 4. El staff puede ocultarla y seguir trabajando.",
         "settings": "Configuración",
         "title": "Primeros pasos",
         "steps": [
           "Logo del club",
           "Crear una temporada",
           "Añadir un jugador",
-          "Usar un ejercicio",
           "Crear una sesión"
         ],
         "role": "Coordinación"

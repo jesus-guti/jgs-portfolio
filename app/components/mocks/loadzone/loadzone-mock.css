@@ -549,8 +549,8 @@
 
 .lz-body svg { width: 100%; max-width: 8.5rem; height: auto; }
 
-.lz-silhouette { fill: var(--lz-bg-quaternary); }
-.lz-silhouette-line { fill: none; stroke: var(--lz-border-primary); stroke-width: 1.5; stroke-linecap: round; }
+.lz-silhouette { fill: var(--lz-border-primary); }
+.lz-silhouette-line { fill: none; stroke: var(--lz-bg-secondary); stroke-width: 1.2; stroke-linecap: round; }
 
 .lz-mark-ring {
     fill: color-mix(in oklch, var(--lz-danger) 18%, transparent);
@@ -559,8 +559,8 @@
 }
 
 .lz-mark-ring.is-closed {
-    fill: color-mix(in oklch, var(--lz-text-tertiary) 18%, transparent);
-    stroke: var(--lz-text-tertiary);
+    fill: color-mix(in oklch, var(--lz-text-secondary) 16%, transparent);
+    stroke: var(--lz-text-secondary);
 }
 
 .lz-mark-badge { fill: var(--lz-danger); }
@@ -927,12 +927,4 @@
     color: var(--lz-text-primary);
     font-size: 0.9375rem;
     font-weight: 600;
-}
-
-.lz-silhouette-limb {
-    fill: none;
-    stroke: var(--lz-bg-quaternary);
-    stroke-width: 11;
-    stroke-linecap: round;
-    stroke-linejoin: round;
 }
