@@ -349,7 +349,7 @@
     "mocks": {
       "wellness": {
         "label": "Reconstrucción de la tabla de Wellness del staff: cinco jugadores con recuperación, energía, agujetas, sueño, calidad, RPE y riesgo; Iker Salas en riesgo alto y Pablo Ruiz sin responder.",
-        "caption": "Wellness del staff: antes de entrenar, una fila por jugador. Las celdas vacías se quedan vacías y el color indica a quién mirar primero.",
+        "caption": "Wellness del equipo, una fila por jugador. Las celdas vacías se quedan vacías y el color indica a quién mirar primero. La tabla agrupa las métricas previas a la sesión y el RPE posterior.",
         "operation": "Operación",
         "nav": {
           "wellness": "Wellness",

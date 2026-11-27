@@ -349,7 +349,7 @@
     "mocks": {
       "wellness": {
         "label": "Rebuilt staff Wellness table: five players with recovery, energy, soreness, sleep, sleep quality, RPE and risk; Iker Salas at high risk and Pablo Ruiz yet to answer.",
-        "caption": "Staff Wellness before training: one row per player. Empty cells stay empty, and colour shows who to look at first.",
+        "caption": "Team wellness, one row per player. Empty cells stay empty, and colour shows who to look at first. The table groups pre-session metrics and post-session RPE.",
         "operation": "Operations",
         "nav": {
           "wellness": "Wellness",
