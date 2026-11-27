@@ -226,7 +226,7 @@
       "poster": "/projects/safe/dashboard-poster.jpg",
       "width": 960,
       "height": 502,
-      "alt": "El sistema de gráficas de Safe en modo edición: los widgets se arrastran, se redimensionan y se añaden desde la biblioteca",
+      "alt": "Reconstrucción del panel de gráficas de Safe en modo edición: junto a «Eventos por zona» y «Cumplimiento de EPI», el widget «Eventos por día» se arrastra hacia un hueco discontinuo. Cada widget muestra su selector de tamaño, y la barra superior ofrece «Mi panel», «Añadir widget» y «Guardar layout».",
       "caption": "El sistema de gráficas en modo edición, en el entorno de demo con datos falsos."
     },
     "decisions": [

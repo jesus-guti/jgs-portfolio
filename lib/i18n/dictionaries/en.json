@@ -226,7 +226,7 @@
       "poster": "/projects/safe/dashboard-poster.jpg",
       "width": 960,
       "height": 502,
-      "alt": "Safe's chart system in edit mode: widgets are dragged, resized and added from the widget library",
+      "alt": "Reconstruction of Safe's chart panel in edit mode: next to “Events by zone” and “PPE compliance”, the “Events per day” widget is being dragged into a dashed slot. Each widget shows its size selector, and the top bar offers “My panel”, “Add widget” and “Save layout”.",
       "caption": "The chart system in edit mode, in the demo environment with fake data."
     },
     "decisions": [
