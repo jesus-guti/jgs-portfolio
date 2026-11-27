@@ -7,8 +7,9 @@ import { ProjectNarrative } from "../components/project-narrative";
 import { SiteHeader } from "../components/site-header";
 import { GridBackground } from "../components/grid-background";
 import { LabelCanvas } from "../components/label-canvas";
-import { ImageLightbox } from "../components/image-lightbox";
 import { LoopVideo } from "../components/loop-video";
+import { RelyCloudDataGrid } from "../components/mocks/rely-cloud/data-grid";
+import { RelyCloudLabeller } from "../components/mocks/rely-cloud/labeller";
 import { StreakCromoCard } from "./projects/loadzone/streak-cromo-phone";
 import { localePath } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
@@ -171,22 +172,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 status={home.relyCloud.status}
                 year={home.relyCloud.year}
               />
-              <ImageLightbox
-                alt={home.relyCloud.dataAlt}
-                height={938}
-                src="/projects/rely-cloud/data-grid.png"
-                triggerClassName="project-media block w-full rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-text-strong"
-                width={1920}
-              >
-                <Image
-                  alt={home.relyCloud.dataAlt}
-                  className="h-auto w-full"
-                  height={938}
-                  sizes="(min-width: 1200px) 1072px, 100vw"
-                  src="/projects/rely-cloud/data-grid.png"
-                  width={1920}
+              <div className="project-media w-full rounded">
+                <RelyCloudDataGrid
+                  copy={dict.relyCloudCase}
+                  idPrefix="home-grid"
+                  locale={locale}
                 />
-              </ImageLightbox>
+              </div>
             </article>
             {otherProjects.map((project) => {
               const card = (
@@ -229,34 +221,24 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 );
               }
 
-              if (!("image" in project) || !project.image) {
-                return <div key={project.name}>{card}</div>;
+              if ("mock" in project && project.mock === "rely-cloud-labeller") {
+                return (
+                  <article
+                    className="flex flex-col pb-10"
+                    key={project.name}
+                  >
+                    <div className="min-w-0 flex-1">{card}</div>
+                    <div className="project-media w-full">
+                      <RelyCloudLabeller
+                        copy={dict.relyCloudCase.mocks.labeller}
+                        idPrefix="home-labeller"
+                      />
+                    </div>
+                  </article>
+                );
               }
 
-              return (
-                <article
-                  className="flex flex-col pb-10"
-                  key={project.name}
-                >
-                  <div className="min-w-0 flex-1">{card}</div>
-                  <ImageLightbox
-                    alt={project.image.alt}
-                    height={project.image.height}
-                    src={project.image.src}
-                    triggerClassName="project-media block w-full"
-                    width={project.image.width}
-                  >
-                    <Image
-                      alt={project.image.alt}
-                      className="h-auto w-full"
-                      height={project.image.height}
-                      sizes="(min-width: 1200px) 1072px, 100vw"
-                      src={project.image.src}
-                      width={project.image.width}
-                    />
-                  </ImageLightbox>
-                </article>
-              );
+              return <div key={project.name}>{card}</div>;
             })}
           </div>
         </section>
