@@ -1,0 +1,568 @@
+/*
+ * Safe's product tokens, scoped to the dashboard mock. Values are copied from
+ * safe-app (origin/dev 93719523): src/styles/globals.css, tailwind.config.ts,
+ * src/components/charts/lib/charts.utils.ts (graphicsColors) and the Tremor
+ * chart colours. See the encargo's evidencia/fuentes.md for the mapping.
+ */
+.mock-safe {
+  --safe-background: hsl(0 0% 98.43%);
+  --safe-foreground: hsl(0 0% 10.59%);
+  --safe-secondary: hsl(240 13.33% 94.12%);
+  --safe-muted: hsl(240 9.52% 91.76%);
+  --safe-muted-foreground: hsl(240 1.06% 36.86%);
+  --safe-border: hsl(0 0% 87.84%);
+  --safe-primary: hsl(22.03 95.95% 48.43%);
+  --safe-destructive: hsl(9 92% 57%);
+  --safe-chart-1: hsl(36.22 79.61% 59.61%);
+  /* graphicsColors[0..2]: the first three event series. */
+  --safe-series-1: #82ca9d;
+  --safe-series-2: #ffc658;
+  --safe-series-3: #ee8959cc;
+  /* Tremor CategoryBar: emerald, blue, amber, pink (500). */
+  --safe-band-1: #10b981;
+  --safe-band-2: #3b82f6;
+  --safe-band-3: #f59e0b;
+  --safe-band-4: #ec4899;
+  --safe-radius: 0.5rem;
+  --safe-radius-xl: 0.75rem;
+  --safe-radius-widget: 19px;
+  --safe-shadow-drag: 0 18px 40px hsl(0 0% 10.59% / 0.16),
+    0 2px 6px hsl(0 0% 10.59% / 0.08);
+
+  container-type: inline-size;
+  background: var(--safe-secondary);
+  color: var(--safe-foreground);
+  font-family: var(--font-safe-inter), ui-sans-serif, system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Edit bar (charts-header.tsx + layout-selector + layout-controller) ---- */
+
+.mock-safe .ms-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--safe-border);
+  background: var(--safe-background);
+}
+
+.mock-safe .ms-bar-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mock-safe .ms-divider {
+  width: 1px;
+  height: 24px;
+  margin: 0 8px;
+  background: var(--safe-border);
+}
+
+.mock-safe .ms-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--safe-radius);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.mock-safe .ms-btn-ghost {
+  font-weight: 500;
+}
+
+.mock-safe .ms-btn-outline {
+  border: 1px solid var(--safe-border);
+  background: var(--safe-background);
+}
+
+/* Safe's default button: dark text on the orange primary. */
+.mock-safe .ms-btn-primary {
+  background: var(--safe-primary);
+  color: var(--safe-foreground);
+}
+
+.mock-safe .ms-meta {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--safe-muted-foreground);
+}
+
+/* ---- Grid (gridstack, 12 columns) ---- */
+
+.mock-safe .ms-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: minmax(224px, auto);
+  gap: 12px;
+  padding: 16px 20px 28px;
+}
+
+.mock-safe .ms-span-4 { grid-column: span 4; }
+.mock-safe .ms-span-5 { grid-column: span 5; }
+.mock-safe .ms-span-7 { grid-column: span 7; }
+
+/* ---- Base widget (widget-container.tsx + Card variant="opaque") ---- */
+
+.mock-safe .ms-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--safe-border);
+  border-radius: var(--safe-radius-widget);
+  background: var(--safe-background);
+}
+
+.mock-safe .ms-widget-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 28px;
+}
+
+.mock-safe .ms-widget-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.mock-safe .ms-widget-title span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mock-safe .ms-grip {
+  flex: none;
+  color: var(--safe-muted-foreground);
+}
+
+.mock-safe .ms-info {
+  flex: none;
+  color: var(--safe-muted-foreground);
+}
+
+.mock-safe .ms-controls {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.mock-safe .ms-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px 2px 8px;
+  border: 1px solid var(--safe-border);
+  border-radius: 6px;
+  background: var(--safe-background);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.mock-safe .ms-remove {
+  color: var(--safe-destructive);
+}
+
+.mock-safe .ms-widget-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* ---- Drag state: dashed target slot + lifted widget ---- */
+
+.mock-safe .ms-slot {
+  position: relative;
+  min-width: 0;
+}
+
+.mock-safe .ms-placeholder {
+  position: absolute;
+  inset: 0;
+  border: 2px dashed var(--safe-chart-1);
+  border-radius: var(--safe-radius-widget);
+  background: hsl(36.22 79.61% 59.61% / 0.08);
+}
+
+.mock-safe .ms-dragging {
+  position: absolute;
+  inset: 0;
+  transform: translate(10px, 14px) rotate(-1deg);
+  box-shadow: var(--safe-shadow-drag);
+}
+
+.mock-safe .ms-dragging .ms-grip {
+  visibility: hidden;
+}
+
+.mock-safe .ms-hand {
+  position: absolute;
+  top: 26px;
+  left: 22px;
+  color: var(--safe-foreground);
+  filter: drop-shadow(0 0 1px var(--safe-background))
+    drop-shadow(0 0 1px var(--safe-background));
+}
+
+/* ---- Charts ---- */
+
+.mock-safe .ms-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 12px;
+  color: var(--safe-muted-foreground);
+}
+
+.mock-safe .ms-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mock-safe .ms-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.mock-safe .ms-s1 { background: var(--safe-series-1); }
+.mock-safe .ms-s2 { background: var(--safe-series-2); }
+.mock-safe .ms-s3 { background: var(--safe-series-3); }
+
+.mock-safe .ms-plot {
+  display: grid;
+  flex: 1;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: minmax(96px, 1fr) auto;
+  column-gap: 8px;
+  row-gap: 6px;
+  margin-top: 10px;
+}
+
+.mock-safe .ms-y {
+  position: relative;
+  width: 2.2em;
+  font-size: 11px;
+  line-height: 1;
+  text-align: right;
+  color: var(--safe-muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.mock-safe .ms-y > span {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+}
+
+.mock-safe .ms-area {
+  position: relative;
+  border-bottom: 1px solid var(--safe-border);
+  background-image: linear-gradient(var(--safe-muted) 1px, transparent 1px);
+  background-size: 100% calc(100% / 3);
+}
+
+.mock-safe .ms-bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 10px;
+  padding: 0 6px;
+}
+
+.mock-safe .ms-bar-col {
+  display: flex;
+  flex: 1;
+  flex-direction: column-reverse;
+  max-width: 40px;
+  height: 100%;
+}
+
+.mock-safe .ms-seg:last-child {
+  border-radius: 2px 2px 0 0;
+}
+
+.mock-safe .ms-x {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-around;
+  gap: 4px;
+  padding: 0 6px;
+  font-size: 11px;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--safe-muted-foreground);
+}
+
+.mock-safe .ms-x-days {
+  gap: 0;
+  padding: 0;
+}
+
+.mock-safe .ms-x > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.mock-safe .ms-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.mock-safe .ms-line-stroke {
+  fill: none;
+  stroke: var(--safe-chart-1);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.mock-safe .ms-line-fill {
+  fill: var(--safe-chart-1);
+  fill-opacity: 0.18;
+}
+
+.mock-safe .ms-dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border: 2px solid var(--safe-background);
+  border-radius: 50%;
+  background: var(--safe-chart-1);
+}
+
+/* PPE ring */
+.mock-safe .ms-ring {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.mock-safe .ms-ring-figure {
+  position: relative;
+  width: 116px;
+  height: 116px;
+}
+
+.mock-safe .ms-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.mock-safe .ms-ring-track {
+  fill: none;
+  stroke: var(--safe-muted);
+}
+
+.mock-safe .ms-ring-value {
+  fill: none;
+  stroke: var(--safe-series-1);
+  stroke-linecap: round;
+}
+
+.mock-safe .ms-ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+}
+
+.mock-safe .ms-big {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.mock-safe .ms-small {
+  font-size: 12px;
+  color: var(--safe-muted-foreground);
+}
+
+/* Alerts list */
+.mock-safe .ms-alerts {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mock-safe .ms-alert {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid var(--safe-muted);
+}
+
+.mock-safe .ms-alert:first-child {
+  border-top: 0;
+  padding-top: 2px;
+}
+
+.mock-safe .ms-sev {
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+}
+
+.mock-safe .ms-sev-high { background: var(--safe-series-3); }
+.mock-safe .ms-sev-medium { background: var(--safe-series-2); }
+.mock-safe .ms-sev-low { background: var(--safe-series-1); }
+
+.mock-safe .ms-alert-text {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.mock-safe .ms-alert-meta {
+  grid-column: 2;
+  font-size: 12px;
+  color: var(--safe-muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Risk index (SafeScore + CategoryBar) */
+.mock-safe .ms-risk {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+.mock-safe .ms-risk-score {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.mock-safe .ms-risk-score .ms-big {
+  font-size: 34px;
+}
+
+.mock-safe .ms-category {
+  position: relative;
+  display: flex;
+  gap: 3px;
+  height: 8px;
+}
+
+.mock-safe .ms-band {
+  border-radius: 4px;
+}
+
+.mock-safe .ms-band-1 { background: var(--safe-band-1); }
+.mock-safe .ms-band-2 { background: var(--safe-band-2); }
+.mock-safe .ms-band-3 { background: var(--safe-band-3); }
+.mock-safe .ms-band-4 { background: var(--safe-band-4); }
+
+.mock-safe .ms-marker {
+  position: absolute;
+  top: -4px;
+  width: 4px;
+  height: 16px;
+  margin-left: -2px;
+  border: 1px solid var(--safe-background);
+  border-radius: 2px;
+  background: var(--safe-foreground);
+}
+
+.mock-safe .ms-category-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--safe-muted-foreground);
+}
+
+/* ---- Narrow frames: one column, three widgets, the edit idea kept ---- */
+
+@container (max-width: 640px) {
+  .mock-safe .ms-bar {
+    padding: 12px;
+  }
+
+  .mock-safe .ms-bar > .ms-bar-group:first-child {
+    flex: 1 1 100%;
+  }
+
+  .mock-safe .ms-wide-only,
+  .mock-safe .ms-divider {
+    display: none;
+  }
+
+  .mock-safe .ms-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(208px, auto);
+    row-gap: 20px;
+    padding: 12px 12px 24px;
+  }
+
+  .mock-safe .ms-span-4,
+  .mock-safe .ms-span-5,
+  .mock-safe .ms-span-7 {
+    grid-column: 1;
+  }
+
+  .mock-safe .ms-widget {
+    padding: 12px 12px 14px;
+  }
+
+  .mock-safe .ms-hand {
+    top: 20px;
+    left: 8px;
+  }
+
+  .mock-safe .ms-dragging {
+    transform: translate(6px, 8px) rotate(-1deg);
+  }
+
+  /* Keep the dragged widget between the other two on a single column. */
+  .mock-safe .ms-slot {
+    order: 1;
+  }
+
+  .mock-safe .ms-after-slot {
+    order: 2;
+  }
+
+  .mock-safe .ms-bars {
+    gap: 6px;
+  }
+}

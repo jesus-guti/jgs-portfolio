@@ -226,7 +226,7 @@
       "poster": "/projects/safe/dashboard-poster.jpg",
       "width": 960,
       "height": 502,
-      "alt": "Safe's chart system in edit mode: widgets are dragged, resized and added from the widget library",
+      "alt": "Reconstruction of Safe's chart panel in edit mode: next to “Events by zone” and “PPE compliance”, the “Events per day” widget is being dragged into a dashed slot. Each widget shows its size selector, and the top bar offers “My panel”, “Add widget” and “Save layout”.",
       "caption": "The chart system in edit mode, in the demo environment with fake data."
     },
     "decisions": [
@@ -263,7 +263,39 @@
         "alt": "Safe's live view with camera video and detections, and the sidebar",
         "caption": "The live view. Mine: the sidebar, the backend and the video with detections. Not mine: the grid, which I reviewed."
       }
-    ]
+    ],
+    "dashboardMock": {
+      "alt": "Reconstruction of Safe's chart panel in edit mode: a grid of widgets (events by zone, PPE compliance, open alerts, risk index) with “Events per day” being dragged into a dashed slot, and the bar with “My panel”, “Add widget” and “Save layout”.",
+      "caption": "Vector reconstruction with made-up data: in edit mode each widget is dragged into its slot, changes size, and the arrangement is kept as the user's own layout.",
+      "layout": "My panel",
+      "addWidget": "Add widget",
+      "cancel": "Cancel",
+      "save": "Save layout",
+      "lastUpdate": "Last update: today, 07:45",
+      "zones": {
+        "title": "Events by zone",
+        "names": ["Dock 1", "Dock 2", "Storage", "Aisle C"]
+      },
+      "series": ["Helmet", "Vest", "Harness"],
+      "daily": {
+        "title": "Events per day",
+        "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+      },
+      "ppe": {
+        "title": "PPE compliance",
+        "label": "compliant",
+        "detail": "1,284 of 1,476 people detected"
+      },
+      "alerts": {
+        "title": "Open alerts",
+        "items": ["Person in a forklift zone", "Forklift over the speed limit", "No vest on the dock"]
+      },
+      "risk": {
+        "title": "Risk index",
+        "low": "low",
+        "high": "high"
+      }
+    }
   },
   "rely": {
     "origin": "Employment work",
