@@ -41,17 +41,28 @@ export function AnalyticsMock({
   const { total, ok, ko } = station.counts;
   const rejectRate = ko / total;
   const firstPass = ok / total;
+  const totalLabel = formatInteger(locale, total);
+  const rejectRateLabel = formatPercent(locale, rejectRate);
+  const firstPassLabel = formatPercent(locale, firstPass);
+  const volumeLabel = new Intl.ListFormat(locale).format(
+    hourlyVolume.map(({ hour, value }) => `${hour}:00: ${formatInteger(locale, value)}`),
+  );
+  const accessibleLabel = label
+    .replace("{total}", totalLabel)
+    .replace("{rejectRate}", rejectRateLabel)
+    .replace("{firstPass}", firstPassLabel)
+    .replace("{hourlyVolume}", volumeLabel);
   const points = chartPoints();
 
   return (
-    <div aria-label={label} className="mock-rely-v2" role="img">
+    <div aria-label={accessibleLabel} className="mock-rely-v2" role="img">
       <div className="an">
         <div className="an-kpis">
           <div className="an-kpi rv-card">
             <div className="an-kpi-text">
               <span className="an-kpi-title">{analytics.total}</span>
               <span className="an-kpi-value rv-mono">
-                {formatInteger(locale, total)}
+                {totalLabel}
               </span>
               <span className="an-kpi-note">{analytics.totalNote}</span>
             </div>
@@ -60,7 +71,7 @@ export function AnalyticsMock({
             <div className="an-kpi-text">
               <span className="an-kpi-title">{analytics.rejectRate}</span>
               <span className="an-kpi-value an-kpi-value-danger rv-mono">
-                {formatPercent(locale, rejectRate)}
+                {rejectRateLabel}
               </span>
               <span className="an-kpi-note">{analytics.rejectNote}</span>
             </div>
@@ -69,7 +80,7 @@ export function AnalyticsMock({
             <div className="an-kpi-text">
               <span className="an-kpi-title">{analytics.firstPass}</span>
               <span className="an-kpi-value rv-mono">
-                {formatPercent(locale, firstPass)}
+                {firstPassLabel}
               </span>
               <span className="an-kpi-note">{analytics.firstPassNote}</span>
             </div>

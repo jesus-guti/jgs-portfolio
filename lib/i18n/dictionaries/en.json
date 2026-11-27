@@ -304,7 +304,7 @@
           "evaluationRule": "pore > 0 → KO",
           "result": "general",
           "live": "view",
-        "liveBranch": "Branch from Images"
+          "liveBranch": "Branch from Images"
         },
         "categories": {
           "capture": "Capture",
@@ -386,15 +386,15 @@
         "caption": "The home screen: every station in the organisation. Pick one to work that line."
       },
       {
-        "alt": "Recipe editor: trigger, images, detector, evaluation, final result and live view, with the add-node panel by type",
-        "caption": "The recipe editor. Blocks run left to right, and the panel on the right adds new ones by type: capture, detection, inputs and outputs."
+        "alt": "Recipe editor. The trigger starts the flow at Images. Images feeds the AI detector, followed by Evaluation and Final result. A separate branch from Images feeds Live view.",
+        "caption": "The recipe connects capture to detection, evaluation and the final result. A branch from Images feeds the live view."
       },
       {
         "alt": "Overlay settings: a preview with a defect box, a dashed manual box and the region of interest, next to the switches that control them",
         "caption": "Detection boxes drawn on the image. They look the same on the line and in settings, and the colour shows the verdict."
       },
       {
-        "alt": "Station analytics: total parts, reject rate, first-pass yield and volume per hour",
+        "alt": "Station analytics. Total parts: {total}. Reject rate: {rejectRate}. First-pass yield: {firstPass}. Parts per hour: {hourlyVolume}.",
         "caption": "Charts for each station. The engineer adds the ones they need, like first-pass rate, rejects or volume."
       }
     ]

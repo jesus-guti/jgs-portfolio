@@ -304,7 +304,7 @@
           "evaluationRule": "poro > 0 → KO",
           "result": "general",
           "live": "vista",
-        "liveBranch": "Rama de Imágenes"
+          "liveBranch": "Rama de Imágenes"
         },
         "categories": {
           "capture": "Captura",
@@ -386,15 +386,15 @@
         "caption": "La pantalla de inicio: todas las estaciones de la organización. Eliges una para trabajar esa línea."
       },
       {
-        "alt": "Editor de recetas: disparador, imágenes, detector, evaluación, resultado final y vista en directo, con el panel para añadir nodos por tipo",
-        "caption": "El editor de recetas. Los bloques van de izquierda a derecha, y el panel de la derecha añade nuevos por tipo: captura, detección, entradas y salidas."
+        "alt": "Editor de recetas. El disparador inicia el flujo en Imágenes. De Imágenes pasa al detector de IA, a Evaluación y a Resultado final. De Imágenes también sale una rama hacia Vista en directo.",
+        "caption": "La receta conecta la captura con la detección, la evaluación y el resultado. Una rama de Imágenes alimenta la vista en directo."
       },
       {
         "alt": "Ajustes de overlays: vista previa con una caja de defecto, una caja manual discontinua y la zona de interés, junto a los interruptores que las controlan",
         "caption": "Las cajas de detección sobre la imagen. Se ven igual en la línea y en los ajustes, y el color indica el veredicto."
       },
       {
-        "alt": "Analítica de una estación: piezas totales, tasa de rechazo, calidad a la primera y volumen por hora",
+        "alt": "Analítica de una estación. Piezas totales: {total}. Tasa de rechazo: {rejectRate}. Calidad a la primera: {firstPass}. Piezas por hora: {hourlyVolume}.",
         "caption": "Gráficas por estación. El ingeniero añade las que necesita, como primera pasada, rechazos o volumen."
       }
     ]

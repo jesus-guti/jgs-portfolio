@@ -143,19 +143,22 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                     year={relyProject.year}
                   />
                 </div>
-                <Link
-                  aria-label={hero.cta}
-                  className="project-media group block w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-strong"
-                  href={localePath(locale, relyProject.href)}
-                >
-                  <div className="transition-opacity duration-150 ease-out group-hover:opacity-90 motion-reduce:transition-none">
-                    <PreviewerMock
-                      copy={dict.rely.mocks}
-                      label={dict.rely.previewAlt}
-                      locale={locale}
-                    />
-                  </div>
-                </Link>
+                <figure>
+                  <Link
+                    aria-label={hero.cta}
+                    className="project-media group block w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-strong"
+                    href={localePath(locale, relyProject.href)}
+                  >
+                    <div className="transition-opacity duration-150 ease-out group-hover:opacity-90 motion-reduce:transition-none">
+                      <PreviewerMock
+                        copy={dict.rely.mocks}
+                        label={dict.rely.previewAlt}
+                        locale={locale}
+                      />
+                    </div>
+                  </Link>
+                  <figcaption className="sr-only">{dict.rely.previewCaption}</figcaption>
+                </figure>
               </article>
             ) : null}
             <article className="flex flex-col gap-6 py-7">
