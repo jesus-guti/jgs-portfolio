@@ -346,31 +346,144 @@
       "ariaLabel": "Streak Cromo for Martín Vega, Valle Norte, MID, shirt 8",
       "position": "MID"
     },
-    "figures": [
-      {
-        "alt": "Loadzone staff Wellness cards with pending check-ins, squad averages, and player recovery, energy, and soreness",
-        "caption": "Staff view on a laptop: pending check-ins, squad averages, then one card per player."
+    "mocks": {
+      "wellness": {
+        "label": "Rebuilt staff Wellness table: five players with recovery, energy, soreness, sleep, sleep quality, RPE and risk; Iker Salas at high risk and Pablo Ruiz yet to answer.",
+        "caption": "Staff Wellness before training: one row per player. Empty cells stay empty, and colour shows who to look at first.",
+        "operation": "Operations",
+        "nav": {
+          "wellness": "Wellness",
+          "sessions": "Sessions",
+          "load": "Load",
+          "players": "Players",
+          "injuries": "Injuries",
+          "settings": "Settings"
+        },
+        "role": "Coordinator",
+        "title": "Wellness",
+        "team": "First team",
+        "date": "27 Nov",
+        "pre": "Pre session",
+        "post": "Post session",
+        "columns": {
+          "player": "Player",
+          "recovery": "Recovery",
+          "energy": "Energy",
+          "soreness": "Soreness",
+          "sleep": "Sleep",
+          "quality": "Quality",
+          "rpe": "RPE",
+          "risk": "Risk"
+        },
+        "risk": {
+          "low": "Low",
+          "moderate": "Moderate",
+          "high": "High"
+        },
+        "numberLocale": "en-GB"
       },
-      {
-        "alt": "Close-up of the staff Wellness table showing recovery, energy, soreness, sleep, quality, and RPE",
-        "caption": "The table up close. Empty cells stay empty, and colour shows who to look at first."
+      "checkIn": {
+        "label": "Rebuilt player check-in on a phone: question 1 of 5, how recovered do you feel?, with a red-to-green slider and a 5 answers left button.",
+        "caption": "Player check-in: one question, a slider, labels at both ends.",
+        "hello": "Hi, {name}",
+        "date": "Today · Thu, 27 Nov",
+        "session": "Training",
+        "time": "19:00 – 20:30",
+        "type": "Pitch",
+        "pre": "Pre-session",
+        "post": "Post-session",
+        "question": "Question 1",
+        "title": "How recovered do you feel?",
+        "hint": "Tap or slide to choose",
+        "anchorLow": "Not at all",
+        "anchorHigh": "Fully",
+        "submit": "{count} answers left"
       },
-      {
-        "alt": "Player check-in screen with a recovery slider question and pre/post session status",
-        "caption": "Player check-in: one question, a slider, labels at both ends."
+      "exercise": {
+        "label": "Rebuilt form to create a drill: duration, width, length and players, then six tactical classification dropdowns.",
+        "caption": "Creating a drill: settings first, then the tactical type.",
+        "configTitle": "Setup",
+        "configDescription": "Space, players and duration.",
+        "configFields": [
+          "Duration (min)",
+          "Width (m)",
+          "Length (m)",
+          "Players"
+        ],
+        "classificationTitle": "Classification",
+        "classificationDescription": "Tactical type of the drill.",
+        "selects": [
+          {
+            "label": "Complexity",
+            "value": "Medium"
+          },
+          {
+            "label": "Strategy",
+            "value": "Positional play"
+          },
+          {
+            "label": "Coordination skill",
+            "value": "Passing"
+          },
+          {
+            "label": "Tactical intent",
+            "value": "Keep possession"
+          },
+          {
+            "label": "Dynamics",
+            "value": "High interaction"
+          },
+          {
+            "label": "Game situation",
+            "value": "Sectoral"
+          }
+        ],
+        "submit": "Create drill"
       },
-      {
-        "alt": "Staff form to create an exercise with space, duration, players, and tactical classification dropdowns",
-        "caption": "Creating a drill: settings first, then the tactical type."
+      "injuries": {
+        "label": "Rebuilt player injuries view: front and back silhouette with a marker on the right hamstring and one on the left ankle, plus open, closed and history lists.",
+        "caption": "Injuries: a front and back body map, with open, closed and past injuries.",
+        "tabWellness": "Wellness",
+        "tabInjuries": "Injuries",
+        "summary": "1 open injury",
+        "front": "Front",
+        "back": "Back",
+        "open": "Open",
+        "closed": "Closed",
+        "history": "History",
+        "openItem": {
+          "title": "Right hamstring",
+          "meta": "18 Nov 2026 · Overload in training · Grade I strain"
+        },
+        "closedItem": {
+          "title": "Left ankle",
+          "meta": "2 – 23 Oct 2026 · Match · Grade I sprain"
+        },
+        "historyItems": [
+          {
+            "title": "Overload in training",
+            "meta": "Since 18 Nov 2026 · Open · Right hamstring"
+          },
+          {
+            "title": "Twisted in a match",
+            "meta": "2 – 23 Oct 2026 · Closed · Left ankle"
+          }
+        ]
       },
-      {
-        "alt": "Staff injuries view with a player figure, numbered body markers, and open closed history lists",
-        "caption": "Injuries: a front and back body map, with open, closed and past injuries."
-      },
-      {
-        "alt": "Staff settings sidebar with a getting-started checklist at four of five steps",
-        "caption": "Setup checklist: five club details, here at 4 of 5. Staff can hide it and keep working."
+      "setup": {
+        "label": "Rebuilt Getting started checklist in the staff sidebar: four of five steps done and struck through, Use a drill still to do.",
+        "caption": "Setup checklist: five club details, here at 4 of 5. Staff can hide it and keep working.",
+        "settings": "Settings",
+        "title": "Getting started",
+        "steps": [
+          "Club logo",
+          "Create a season",
+          "Add a player",
+          "Use a drill",
+          "Create a session"
+        ],
+        "role": "Coordinator"
       }
-    ]
+    }
   }
 }

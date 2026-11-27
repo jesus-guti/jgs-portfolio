@@ -346,31 +346,144 @@
       "ariaLabel": "Cromo de racha de Martín Vega, Valle Norte, MED, dorsal 8",
       "position": "MED"
     },
-    "figures": [
-      {
-        "alt": "Tarjetas de Wellness del staff de Loadzone con check-ins pendientes, medias del equipo y recuperación, energía y dolor",
-        "caption": "Vista del staff en portátil: check-ins pendientes, medias de la plantilla y una tarjeta por jugador."
+    "mocks": {
+      "wellness": {
+        "label": "Reconstrucción de la tabla de Wellness del staff: cinco jugadores con recuperación, energía, agujetas, sueño, calidad, RPE y riesgo; Iker Salas en riesgo alto y Pablo Ruiz sin responder.",
+        "caption": "Wellness del staff: antes de entrenar, una fila por jugador. Las celdas vacías se quedan vacías y el color indica a quién mirar primero.",
+        "operation": "Operación",
+        "nav": {
+          "wellness": "Wellness",
+          "sessions": "Sesiones",
+          "load": "Carga",
+          "players": "Jugadores",
+          "injuries": "Lesiones",
+          "settings": "Configuración"
+        },
+        "role": "Coordinación",
+        "title": "Wellness",
+        "team": "Primer equipo",
+        "date": "27 nov",
+        "pre": "Pre sesión",
+        "post": "Post sesión",
+        "columns": {
+          "player": "Jugador",
+          "recovery": "Recuperación",
+          "energy": "Energía",
+          "soreness": "Agujetas",
+          "sleep": "Sueño",
+          "quality": "Calidad",
+          "rpe": "RPE",
+          "risk": "Riesgo"
+        },
+        "risk": {
+          "low": "Bajo",
+          "moderate": "Moderado",
+          "high": "Alto"
+        },
+        "numberLocale": "es-ES"
       },
-      {
-        "alt": "Detalle de la tabla de Wellness del staff con recuperación, energía, dolor, sueño, calidad y RPE",
-        "caption": "La tabla de cerca. Las celdas vacías se quedan vacías y el color indica a quién mirar primero."
+      "checkIn": {
+        "label": "Reconstrucción del check-in del jugador en el móvil: pregunta 1 de 5, ¿cómo te has recuperado?, con un deslizador de rojo a verde y el botón Faltan 5 respuestas.",
+        "caption": "Check-in del jugador: una pregunta, un deslizador y etiquetas en los extremos.",
+        "hello": "Hola, {name}",
+        "date": "Hoy · jue, 27 nov",
+        "session": "Entrenamiento",
+        "time": "19:00 – 20:30",
+        "type": "Campo",
+        "pre": "Pre-sesión",
+        "post": "Post-sesión",
+        "question": "Pregunta 1",
+        "title": "¿Cómo te has recuperado?",
+        "hint": "Pulsa o desliza para elegir",
+        "anchorLow": "Nada recuperado",
+        "anchorHigh": "Al 100 %",
+        "submit": "Faltan {count} respuestas"
       },
-      {
-        "alt": "Pantalla de check-in del jugador con pregunta de recuperación tipo slider y estado pre/post sesión",
-        "caption": "Check-in del jugador: una pregunta, un deslizador y etiquetas en los extremos."
+      "exercise": {
+        "label": "Reconstrucción del formulario para crear un ejercicio: duración, ancho, largo y jugadores, y seis desplegables de clasificación táctica.",
+        "caption": "Crear un ejercicio: primero los ajustes, luego el tipo táctico.",
+        "configTitle": "Configuración",
+        "configDescription": "Espacio, jugadores y duración.",
+        "configFields": [
+          "Duración (min)",
+          "Ancho (m)",
+          "Largo (m)",
+          "Jugadores"
+        ],
+        "classificationTitle": "Clasificación",
+        "classificationDescription": "Categorización táctica del ejercicio.",
+        "selects": [
+          {
+            "label": "Complejidad",
+            "value": "Media"
+          },
+          {
+            "label": "Estrategia",
+            "value": "Juego de posición"
+          },
+          {
+            "label": "Capacidad coordinativa",
+            "value": "Pase"
+          },
+          {
+            "label": "Intención táctica",
+            "value": "Mantener posesión"
+          },
+          {
+            "label": "Dinámica",
+            "value": "Interacción intensiva"
+          },
+          {
+            "label": "Situación de juego",
+            "value": "Sectorial"
+          }
+        ],
+        "submit": "Crear ejercicio"
       },
-      {
-        "alt": "Formulario del staff para crear un ejercicio con espacio, duración, jugadores y desplegables de clasificación táctica",
-        "caption": "Crear un ejercicio: primero los ajustes, luego el tipo táctico."
+      "injuries": {
+        "label": "Reconstrucción de las lesiones de un jugador: silueta de frente y de espalda con una marca en el isquiotibial derecho y otra en el tobillo izquierdo, y listas de abiertas, cerradas e historial.",
+        "caption": "Lesiones: mapa del cuerpo por delante y por detrás, con lesiones abiertas, cerradas e historial.",
+        "tabWellness": "Wellness",
+        "tabInjuries": "Lesiones",
+        "summary": "1 lesión abierta",
+        "front": "Frente",
+        "back": "Espalda",
+        "open": "Abiertas",
+        "closed": "Cerradas",
+        "history": "Historial",
+        "openItem": {
+          "title": "Isquiotibial derecho",
+          "meta": "18 nov 2026 · Sobrecarga en entrenamiento · Rotura fibrilar grado I"
+        },
+        "closedItem": {
+          "title": "Tobillo izquierdo",
+          "meta": "2 – 23 oct 2026 · Partido · Esguince grado I"
+        },
+        "historyItems": [
+          {
+            "title": "Sobrecarga en entrenamiento",
+            "meta": "Desde 18 nov 2026 · Abierta · Isquiotibial derecho"
+          },
+          {
+            "title": "Torsión en partido",
+            "meta": "2 – 23 oct 2026 · Cerrada · Tobillo izquierdo"
+          }
+        ]
       },
-      {
-        "alt": "Vista de lesiones del staff con figura del jugador, marcadores numerados y listas de abiertas, cerradas e historial",
-        "caption": "Lesiones: mapa del cuerpo por delante y por detrás, con lesiones abiertas, cerradas e historial."
-      },
-      {
-        "alt": "Sidebar de ajustes del staff con checklist de Primeros pasos en cuatro de cinco pasos",
-        "caption": "Lista de primeros pasos: cinco datos del club, aquí 4 de 5. El staff puede ocultarla y seguir trabajando."
+      "setup": {
+        "label": "Reconstrucción de la lista Primeros pasos en la barra lateral del staff: cuatro de cinco pasos hechos y tachados, falta Usar un ejercicio.",
+        "caption": "Lista de primeros pasos: cinco datos del club, aquí 4 de 5. El staff puede ocultarla y seguir trabajando.",
+        "settings": "Configuración",
+        "title": "Primeros pasos",
+        "steps": [
+          "Logo del club",
+          "Crear una temporada",
+          "Añadir un jugador",
+          "Usar un ejercicio",
+          "Crear una sesión"
+        ],
+        "role": "Coordinación"
       }
-    ]
+    }
   }
 }
