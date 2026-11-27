@@ -5,6 +5,7 @@ import type { JSX } from "react";
 import { localePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 
+import { HeaderNav } from "./header-nav";
 import { LanguageToggle } from "./language-toggle";
 import { SiteMenu } from "./site-menu";
 
@@ -24,7 +25,8 @@ export function SiteHeader({
         <Mountains className="shrink-0" size={18} weight="fill" />
         <span className="truncate">Jesús Gutiérrez Siliceo</span>
       </Link>
-      <div className="flex shrink-0 items-center gap-5">
+      <div className="flex shrink-0 items-center gap-6 md:gap-10">
+        <HeaderNav locale={locale} nav={nav} />
         <SiteMenu locale={locale} nav={nav} />
         <LanguageToggle locale={locale} />
       </div>
