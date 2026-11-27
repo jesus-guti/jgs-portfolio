@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
@@ -10,6 +9,7 @@ import { LabelCanvas } from "../components/label-canvas";
 import { LoopVideo } from "../components/loop-video";
 import { RelyCloudDataGrid } from "../components/mocks/rely-cloud/data-grid";
 import { RelyCloudLabeller } from "../components/mocks/rely-cloud/labeller";
+import { PreviewerMock } from "../components/mocks/rely-v2/previewer-mock";
 import { StreakCromoCard } from "./projects/loadzone/streak-cromo-phone";
 import { localePath } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
@@ -143,20 +143,22 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                     year={relyProject.year}
                   />
                 </div>
-                <Link
-                  aria-label={hero.cta}
-                  className="project-media group block w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-strong"
-                  href={localePath(locale, relyProject.href)}
-                >
-                  <Image
-                    alt={dict.rely.previewAlt}
-                    className="h-auto w-full transition-opacity duration-150 ease-out group-hover:opacity-90 motion-reduce:transition-none"
-                    height={941}
-                    sizes="(min-width: 1200px) 1072px, 100vw"
-                    src="/projects/rely-v2/live-nut.png"
-                    width={1920}
-                  />
-                </Link>
+                <figure>
+                  <Link
+                    aria-label={hero.cta}
+                    className="project-media group block w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-strong"
+                    href={localePath(locale, relyProject.href)}
+                  >
+                    <div className="transition-opacity duration-150 ease-out group-hover:opacity-90 motion-reduce:transition-none">
+                      <PreviewerMock
+                        copy={dict.rely.mocks}
+                        label={dict.rely.previewAlt}
+                        locale={locale}
+                      />
+                    </div>
+                  </Link>
+                  <figcaption className="sr-only">{dict.rely.previewCaption}</figcaption>
+                </figure>
               </article>
             ) : null}
             <article className="flex flex-col gap-6 py-7">

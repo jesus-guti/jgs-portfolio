@@ -360,6 +360,95 @@
     }
   },
   "rely": {
+    "mocks": {
+      "nav": {
+        "previewer": "Previewer",
+        "recipes": "Recipes",
+        "history": "History",
+        "analytics": "Analytics",
+        "hardware": "Hardware"
+      },
+      "preview": {
+        "view": "Side A",
+        "detection": "flange",
+        "defects": "Defects",
+        "total": "Total",
+        "ok": "OK",
+        "ko": "KO",
+        "rework": "Rework"
+      },
+      "flow": {
+        "undeployed": "Not deployed",
+        "deploy": "Deploy changes",
+        "addNode": "Add node",
+        "search": "Search node type",
+        "nodes": {
+          "trigger": "Manual trigger",
+          "images": "Images",
+          "detector": "AI: Detector",
+          "evaluation": "Evaluation",
+          "result": "Final result",
+          "live": "Live view"
+        },
+        "facts": {
+          "trigger": "flow",
+          "images": "capture",
+          "detector": "Model",
+          "evaluation": "If",
+          "evaluationRule": "pore > 0 → KO",
+          "result": "general",
+          "live": "view",
+          "liveBranch": "Branch from Images"
+        },
+        "categories": {
+          "capture": "Capture",
+          "detection": "Detection",
+          "io": "I/O"
+        },
+        "catalog": {
+          "industrialCamera": "Industrial camera",
+          "folderImages": "Images (folder)",
+          "classification": "AI: Classification",
+          "detector": "AI: Detector",
+          "segmentation": "AI: Segmentation",
+          "beacon": "Beacon: On"
+        }
+      },
+      "overlays": {
+        "title": "Overlays",
+        "defect": "pore",
+        "human": "manual",
+        "roi": "roi",
+        "settings": [
+          {
+            "label": "Label dot",
+            "description": "Marks where the label starts with a dot."
+          },
+          {
+            "label": "Show confidence",
+            "description": "Adds the score to the label."
+          },
+          {
+            "label": "Dashed ROI",
+            "description": "Draws the region of interest with a dashed line."
+          },
+          {
+            "label": "Dashed human",
+            "description": "Tells apart boxes drawn by an operator."
+          }
+        ]
+      },
+      "analytics": {
+        "total": "Total parts",
+        "totalNote": "Morning shift",
+        "rejectRate": "Reject rate",
+        "rejectNote": "Final KOs on the line",
+        "firstPass": "First-pass yield",
+        "firstPassNote": "OK without rework",
+        "volume": "Volume per hour",
+        "pieces": "parts"
+      }
+    },
     "origin": "Employment work",
     "role": "Frontend Lead & Product Designer",
     "stack": "Next.js, Go, WebSockets, Tailwind v4",
@@ -369,8 +458,8 @@
       "title": "How I lead",
       "content": "I assigned and monitored work for around 10 interns and two frontend developers. I designed their tests and training, and decided who stayed."
     },
-    "previewAlt": "Live station view of a welded nut: the part's ID, zero defects and a big green OK card",
-    "previewCaption": "The live view. The operator sees the part and a big OK or KO card, sized for touch screens and gloved hands.",
+    "previewAlt": "Live station view: a flange under the camera with its detection box, the beacon in green, the active recipe and the shift counters",
+    "previewCaption": "The live view. The operator sees the part and a big green or red beacon, sized for touch screens and gloved hands.",
     "decisions": [
       {
         "title": "Rely first: production and training stay in sync",
@@ -391,15 +480,15 @@
         "caption": "The home screen: every station in the organisation. Pick one to work that line."
       },
       {
-        "alt": "Recipe editor: trigger, images, detector, evaluation, final result and live view, with the add-node panel by type",
-        "caption": "The recipe editor. Blocks run left to right, and the panel on the right adds new ones by type: capture, detection, inputs and outputs."
+        "alt": "Recipe editor. The trigger starts the flow at Images. Images feeds the AI detector, followed by Evaluation and Final result. A separate branch from Images feeds Live view.",
+        "caption": "The recipe connects capture to detection, evaluation and the final result. A branch from Images feeds the live view."
       },
       {
-        "alt": "Overlay settings: label corner, dashed region of interest, human vs model, with a preview of detection boxes",
+        "alt": "Overlay settings: a preview with a defect box, a dashed manual box and the region of interest, next to the switches that control them",
         "caption": "Detection boxes drawn on the image. They look the same on the line and in settings, and the colour shows the verdict."
       },
       {
-        "alt": "Station charts editor with widgets for first-pass rate, rejects and volume",
+        "alt": "Station analytics. Total parts: {total}. Reject rate: {rejectRate}. First-pass yield: {firstPass}. Parts per hour: {hourlyVolume}.",
         "caption": "Charts for each station. The engineer adds the ones they need, like first-pass rate, rejects or volume."
       }
     ]
