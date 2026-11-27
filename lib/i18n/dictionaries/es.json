@@ -263,7 +263,43 @@
         "alt": "Vista en directo de Safe con vídeo de cámaras, detecciones y el sidebar",
         "caption": "La vista en directo. Mío: el sidebar, el backend y el vídeo con detecciones. No mío: la cuadrícula, que revisé."
       }
-    ]
+    ],
+    "dashboardMock": {
+      "alt": "Reconstrucción del panel de gráficas de Safe en modo edición: una rejilla de widgets (eventos por zona, cumplimiento de EPI, alertas abiertas, índice de riesgo) con «Eventos por día» arrastrándose hacia un hueco discontinuo, y la barra con «Mi panel», «Añadir widget» y «Guardar layout».",
+      "caption": "Reconstrucción vectorial con datos inventados: en modo edición cada widget se arrastra a su hueco, cambia de tamaño y la disposición se guarda como layout propio.",
+      "layout": "Mi panel",
+      "addWidget": "Añadir widget",
+      "cancel": "Cancelar",
+      "save": "Guardar layout",
+      "lastUpdate": "Última actualización: hoy, 07:45",
+      "zones": {
+        "title": "Eventos por zona",
+        "names": ["Muelle 1", "Muelle 2", "Almacén", "Pasillo C"]
+      },
+      "series": ["Casco", "Chaleco", "Arnés"],
+      "daily": {
+        "title": "Eventos por día",
+        "days": ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
+      },
+      "ppe": {
+        "title": "Cumplimiento de EPI",
+        "label": "cumple",
+        "detail": "1.284 de 1.476 personas detectadas"
+      },
+      "alerts": {
+        "title": "Alertas abiertas",
+        "items": [
+          "Persona en zona de carretilla",
+          "Carretilla sobre el límite de velocidad",
+          "Sin chaleco en el muelle"
+        ]
+      },
+      "risk": {
+        "title": "Índice de riesgo",
+        "low": "bajo",
+        "high": "alto"
+      }
+    }
   },
   "rely": {
     "origin": "Trabajo en empresa",

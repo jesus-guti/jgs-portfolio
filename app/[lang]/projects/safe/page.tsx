@@ -5,6 +5,7 @@ import {
   CaseStudyHeader,
 } from "../../../components/case-study-header";
 import { LoopVideo } from "../../../components/loop-video";
+import { SafeDashboardMock } from "../../../components/mocks/safe/safe-dashboard-mock";
 import {
   CaseProse,
   CaseRow,
@@ -15,6 +16,9 @@ import { SiteHeader } from "../../../components/site-header";
 import { localePath } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { requireLocale } from "@/lib/i18n/require-locale";
+
+/** The chart system decision gets the vector reconstruction of the edit mode. */
+const DASHBOARD_DECISION = 0;
 
 type CaseVideo = {
   readonly mp4: string;
@@ -75,12 +79,23 @@ export default async function SafeCaseStudyPage({
         <CaseSectionLabel>{caseCopy.decisions}</CaseSectionLabel>
         <div className="flex flex-col gap-14">
           {safe.decisions.map((decision, index) => (
-            <CaseRow
-              aside={<CaseRowTitle index={index + 1} title={decision.title} />}
-              key={decision.title}
-            >
-              <CaseProse value={decision.content} />
-            </CaseRow>
+            <section key={decision.title}>
+              <CaseRow
+                aside={
+                  <CaseRowTitle index={index + 1} title={decision.title} />
+                }
+              >
+                <CaseProse value={decision.content} />
+              </CaseRow>
+              {index === DASHBOARD_DECISION ? (
+                <div className="mt-8">
+                  <SafeDashboardMock
+                    copy={safe.dashboardMock}
+                    locale={locale}
+                  />
+                </div>
+              ) : null}
+            </section>
           ))}
         </div>
 
