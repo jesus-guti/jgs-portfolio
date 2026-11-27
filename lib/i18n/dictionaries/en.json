@@ -277,7 +277,6 @@
       "preview": {
         "view": "Side A",
         "detection": "flange",
-        "recipe": "Recipe",
         "defects": "Defects",
         "total": "Total",
         "ok": "OK",
@@ -304,7 +303,8 @@
           "evaluation": "If",
           "evaluationRule": "pore > 0 → KO",
           "result": "general",
-          "live": "view"
+          "live": "view",
+        "liveBranch": "Branch from Images"
         },
         "categories": {
           "capture": "Capture",
@@ -365,7 +365,7 @@
       "content": "I assigned and monitored work for around 10 interns and two frontend developers. I designed their tests and training, and decided who stayed."
     },
     "previewAlt": "Live station view: a flange under the camera with its detection box, the beacon in green, the active recipe and the shift counters",
-    "previewCaption": "The live view. The operator sees the part and a big OK or KO card, sized for touch screens and gloved hands.",
+    "previewCaption": "The live view. The operator sees the part and a big green or red beacon, sized for touch screens and gloved hands.",
     "decisions": [
       {
         "title": "Rely first: production and training stay in sync",

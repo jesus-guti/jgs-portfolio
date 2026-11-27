@@ -190,6 +190,18 @@
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
+/* Narrow: the view tag sits above the image so it never covers the box */
+@container (max-width: 439px) {
+  .mock-rely-v2 .pv-main {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .mock-rely-v2 .pv-view-tag {
+    position: static;
+    align-self: flex-start;
+    margin: 8px;
+  }
+}
 .mock-rely-v2 .pv-image {
   position: relative;
   width: 100%;
@@ -502,6 +514,8 @@
   text-overflow: ellipsis;
 }
 .mock-rely-v2 .fl-fact-prefix { color: var(--text-tertiary); }
+.mock-rely-v2 .fl-fact-wide { display: none; }
+.mock-rely-v2 .fl-fact-narrow { color: var(--text-tertiary); font-style: italic; }
 .mock-rely-v2 .fl-node[data-kind="inject"] { --accent: var(--node-inject); }
 .mock-rely-v2 .fl-node[data-kind="folder"] { --accent: var(--node-folder); }
 .mock-rely-v2 .fl-node[data-kind="detector"] { --accent: var(--node-detector); }
@@ -626,6 +640,8 @@
   .mock-rely-v2 .fl-graph .fl-node + .fl-node,
   .mock-rely-v2 .fl-graph .fl-node[data-branch] { margin: 0; }
   .mock-rely-v2 .fl-graph .fl-port { display: block; }
+  .mock-rely-v2 .fl-fact-wide { display: inline; }
+  .mock-rely-v2 .fl-fact-narrow { display: none; }
   .mock-rely-v2 .fl-graph .fl-edges {
     display: block;
     position: absolute;
@@ -676,7 +692,7 @@
 .mock-rely-v2 .ov-stage {
   display: grid;
   place-items: center;
-  padding: 12px;
+  padding: 8px;
   border: 1px solid var(--border-tertiary);
   border-radius: 0.75rem;
   background: var(--bg-secondary);
@@ -684,7 +700,6 @@
 .mock-rely-v2 .ov-image {
   position: relative;
   width: 100%;
-  max-width: 420px;
   aspect-ratio: 16 / 10;
   border-radius: 0.5rem;
   overflow: hidden;
@@ -712,10 +727,11 @@
 }
 .mock-rely-v2 .ov-defect .rv-box-label { background: var(--danger-strong); color: var(--danger-foreground); }
 .mock-rely-v2 .ov-human {
-  left: 20%;
-  top: 56%;
-  width: 22%;
-  height: 22%;
+  /* Frames the bottom-left bolt hole (140, 185 on the 400×250 drawing) */
+  left: 30.5%;
+  top: 66.8%;
+  width: 9%;
+  height: 14.4%;
   border: 2px dashed var(--warning);
 }
 .mock-rely-v2 .ov-human .rv-box-label {

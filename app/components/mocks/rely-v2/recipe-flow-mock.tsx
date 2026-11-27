@@ -29,6 +29,8 @@ type FlowNode = {
   readonly label: string;
   readonly prefix?: string;
   readonly fact: string;
+  /** Replaces the fact line in the narrow chain, where the branch needs naming. */
+  readonly narrowFact?: string;
   readonly hasInput: boolean;
   readonly hasOutput: boolean;
   readonly branch?: boolean;
@@ -78,6 +80,7 @@ export function RecipeFlowMock({
       icon: EyeIcon,
       label: flow.nodes.live,
       fact: flow.facts.live,
+      narrowFact: flow.facts.liveBranch,
       hasInput: true,
       hasOutput: false,
       branch: true,
@@ -199,9 +202,17 @@ export function RecipeFlowMock({
                     {node.prefix ? (
                       <span className="fl-fact-prefix">{node.prefix}</span>
                     ) : null}
-                    <span className={node.prefix ? "rv-mono" : undefined}>
+                    <span
+                      className={[
+                        node.prefix ? "rv-mono" : "",
+                        node.narrowFact ? "fl-fact-wide" : "",
+                      ].join(" ").trim() || undefined}
+                    >
                       {node.fact}
                     </span>
+                    {node.narrowFact ? (
+                      <span className="fl-fact-narrow">{node.narrowFact}</span>
+                    ) : null}
                   </div>
                   {node.hasOutput ? <span className="fl-port fl-port-out" /> : null}
                 </div>

@@ -277,7 +277,6 @@
       "preview": {
         "view": "Cara A",
         "detection": "brida",
-        "recipe": "Receta",
         "defects": "Defectos",
         "total": "Total",
         "ok": "OK",
@@ -304,7 +303,8 @@
           "evaluation": "Si",
           "evaluationRule": "poro > 0 → KO",
           "result": "general",
-          "live": "vista"
+          "live": "vista",
+        "liveBranch": "Rama de Imágenes"
         },
         "categories": {
           "capture": "Captura",
@@ -365,7 +365,7 @@
       "content": "Asignaba y seguía el trabajo de unos 10 becarios y dos desarrolladores frontend. Diseñé sus pruebas y formación, y decidía quién se quedaba."
     },
     "previewAlt": "Vista en directo de una estación: una brida bajo la cámara con su caja de detección, la baliza en verde, la receta activa y los contadores del turno",
-    "previewCaption": "La vista en directo. El operario ve la pieza y una tarjeta grande de OK o KO, pensada para pantallas táctiles y manos con guantes.",
+    "previewCaption": "La vista en directo. El operario ve la pieza y una baliza grande en verde o rojo, pensada para pantallas táctiles y manos con guantes.",
     "decisions": [
       {
         "title": "Rely primero: producción y entrenamiento sincronizados",
