@@ -1,7 +1,9 @@
 import {
+  ArrowCounterClockwiseIcon,
   ArrowLeftIcon,
   CameraIcon,
   DatabaseIcon,
+  DotsThreeVerticalIcon,
   EyeIcon,
   FolderIcon,
   GitMergeIcon,
@@ -9,12 +11,14 @@ import {
   LightningIcon,
   MagnifyingGlassIcon,
   PlayCircleIcon,
+  PlayIcon,
   ScanIcon,
+  SquaresFourIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import type { Icon } from "@phosphor-icons/react";
-import type { JSX } from "react";
+import { useId, type JSX } from "react";
 
-import { flowModel, station, type RelyMockCopy } from "./data";
+import { flowModel, flowTimings, station, type RelyMockCopy } from "./data";
 import "./rely-v2-mock.css";
 
 type RecipeFlowMockProperties = {
@@ -22,8 +26,10 @@ type RecipeFlowMockProperties = {
   readonly label: string;
 };
 
+type NodeKey = keyof typeof flowTimings;
+
 type FlowNode = {
-  readonly position: string;
+  readonly key: NodeKey;
   readonly kind: string;
   readonly icon: Icon;
   readonly label: string;
@@ -33,31 +39,45 @@ type FlowNode = {
   readonly narrowFact?: string;
   readonly hasInput: boolean;
   readonly hasOutput: boolean;
+  /** The edge that arrives at this node, by order of the run. */
+  readonly edge?: string;
   readonly branch?: boolean;
 };
 
 /**
- * Edges on the 828×180 stage. Ports sit at node mid-height (y = top + 32),
- * outputs at left + 147, inputs at left − 7; branches use a smooth step.
+ * Edges on the 1080×316 stage (nodes 160×104, 60 apart, ports at mid-height).
+ * Straight runs or smooth steps with rounded corners, as getSmoothStepPath
+ * draws them; each ends at the edge of the 16-unit input port.
  */
-const edges = [
-  "M147 62 H165",
-  "M319 62 H323 Q328 62 328 57 V37 Q328 32 333 32 H337",
-  "M319 62 H323 Q328 62 328 67 V139 Q328 144 333 144 H337",
-  "M491 32 H509",
-  "M663 32 H681",
+const stageEdges = [
+  { id: "e0", d: "M200 140 H250" },
+  { id: "e1", d: "M420 140 H440 Q450 140 450 130 V78 Q450 68 460 68 H470" },
+  { id: "e2", d: "M420 140 H440 Q450 140 450 150 V218 Q450 228 460 228 H470" },
+  { id: "e3", d: "M640 68 H690" },
+  { id: "e4", d: "M860 68 H910" },
 ];
 
-// One idea: a recipe is a no-code flow of connected nodes the engineer deploys.
+/** Narrow chain connectors, drawn in each node's own box (see CSS). */
+const narrowWires: Record<string, { readonly d: string; readonly height: number; readonly width: number }> = {
+  straight: { d: "M6 0 V26", height: 28, width: 12 },
+  trunk: { d: "M6 0 V154", height: 156, width: 12 },
+  elbow: { d: "M6 0 V66 Q6 78 18 78 H30", height: 80, width: 32 },
+};
+
+// One idea: a recipe is a no-code flow; a run lights it up node by node, as on the station.
 export function RecipeFlowMock({
   copy,
   label,
 }: RecipeFlowMockProperties): JSX.Element {
   const { flow } = copy;
-  // DOM order is the narrow reading order; the wide stage positions by `data-pos`.
+  const markerId = useId().replace(/:/g, "");
+  const idleArrow = `${markerId}-idle`;
+  const liveArrow = `${markerId}-live`;
+
+  // DOM order is the narrow reading order; the wide stage positions by `data-node`.
   const nodes: FlowNode[] = [
     {
-      position: "trigger",
+      key: "trigger",
       kind: "inject",
       icon: LightningIcon,
       label: flow.nodes.trigger,
@@ -66,16 +86,17 @@ export function RecipeFlowMock({
       hasOutput: true,
     },
     {
-      position: "images",
+      key: "images",
       kind: "folder",
       icon: FolderIcon,
       label: flow.nodes.images,
       fact: flow.facts.images,
       hasInput: true,
       hasOutput: true,
+      edge: "e0",
     },
     {
-      position: "live",
+      key: "live",
       kind: "preview",
       icon: EyeIcon,
       label: flow.nodes.live,
@@ -83,10 +104,11 @@ export function RecipeFlowMock({
       narrowFact: flow.facts.liveBranch,
       hasInput: true,
       hasOutput: false,
+      edge: "e2",
       branch: true,
     },
     {
-      position: "detector",
+      key: "detector",
       kind: "detector",
       icon: ScanIcon,
       label: flow.nodes.detector,
@@ -94,9 +116,10 @@ export function RecipeFlowMock({
       fact: flowModel,
       hasInput: true,
       hasOutput: true,
+      edge: "e1",
     },
     {
-      position: "evaluation",
+      key: "evaluation",
       kind: "condition",
       icon: GitMergeIcon,
       label: flow.nodes.evaluation,
@@ -104,15 +127,17 @@ export function RecipeFlowMock({
       fact: flow.facts.evaluationRule,
       hasInput: true,
       hasOutput: true,
+      edge: "e3",
     },
     {
-      position: "result",
+      key: "result",
       kind: "sink",
       icon: DatabaseIcon,
       label: flow.nodes.result,
       fact: flow.facts.result,
       hasInput: true,
       hasOutput: false,
+      edge: "e4",
     },
   ];
   const catalog = [
@@ -137,8 +162,61 @@ export function RecipeFlowMock({
     },
   ];
 
+  function narrowWire(node: FlowNode): JSX.Element | null {
+    if (node.edge === undefined) {
+      return null;
+    }
+    const shape =
+      node.branch === true ? "elbow" : node.key === "detector" ? "trunk" : "straight";
+    const wire = narrowWires[shape];
+    return (
+      <svg
+        aria-hidden="true"
+        className="fl-wire"
+        data-edge={node.edge}
+        data-shape={shape}
+        height={wire.height}
+        viewBox={`0 0 ${wire.width} ${wire.height}`}
+        width={wire.width}
+      >
+        <path className="fl-edge" d={wire.d} markerEnd={`url(#${idleArrow})`} />
+        <path className="fl-edge-live" d={wire.d} markerEnd={`url(#${liveArrow})`} />
+      </svg>
+    );
+  }
+
   return (
     <div aria-label={label} className="mock-rely-v2" role="img">
+      <svg aria-hidden="true" className="fl-defs" height="0" width="0">
+        <defs>
+          {/* station-recipe-flow-edge: closed arrow, 7×7 in stroke units */}
+          <marker
+            id={idleArrow}
+            markerHeight="7"
+            markerUnits="strokeWidth"
+            markerWidth="7"
+            orient="auto"
+            refX="6"
+            refY="4"
+            viewBox="0 0 8 8"
+          >
+            <path className="fl-arrow" d="M0.75,1 L6.75,4 L0.75,7 Z" />
+          </marker>
+          <marker
+            id={liveArrow}
+            markerHeight="7"
+            markerUnits="strokeWidth"
+            markerWidth="7"
+            orient="auto"
+            refX="6"
+            refY="4"
+            viewBox="0 0 8 8"
+          >
+            <path className="fl-arrow-live" d="M0.75,1 L6.75,4 L0.75,7 Z" />
+          </marker>
+        </defs>
+      </svg>
+
       <div className="fl-head">
         <div className="fl-title">
           <ArrowLeftIcon size={16} />
@@ -154,31 +232,17 @@ export function RecipeFlowMock({
 
       <div className="fl-body">
         <div className="fl-canvas">
-          <div className="fl-status">
-            <span>{flow.undeployed}</span>
+          <div className="fl-toolbar fl-toolbar-top">
+            <span className="fl-badge">{flow.undeployed}</span>
           </div>
+
           <div className="fl-graph">
-            <svg className="fl-edges" viewBox="0 0 828 180">
-              <defs>
-                <marker
-                  id="rv-flow-arrow"
-                  markerHeight="7"
-                  markerUnits="userSpaceOnUse"
-                  markerWidth="7"
-                  orient="auto"
-                  refX="7"
-                  refY="3.5"
-                >
-                  <path className="fl-arrow" d="M0,0 L7,3.5 L0,7 Z" />
-                </marker>
-              </defs>
-              {edges.map((d) => (
-                <path
-                  className="fl-edge"
-                  d={d}
-                  key={d}
-                  markerEnd="url(#rv-flow-arrow)"
-                />
+            <svg aria-hidden="true" className="fl-edges" viewBox="0 0 1080 316">
+              {stageEdges.map((edge) => (
+                <g data-edge={edge.id} key={edge.id}>
+                  <path className="fl-edge" d={edge.d} markerEnd={`url(#${idleArrow})`} />
+                  <path className="fl-edge-live" d={edge.d} markerEnd={`url(#${liveArrow})`} />
+                </g>
               ))}
             </svg>
             {nodes.map((node) => {
@@ -188,36 +252,68 @@ export function RecipeFlowMock({
                   className="fl-node"
                   data-branch={node.branch ? "" : undefined}
                   data-kind={node.kind}
-                  data-order={node.position}
-                  key={node.position}
+                  data-node={node.key}
+                  key={node.key}
                 >
+                  {narrowWire(node)}
+                  {node.key === "trigger" ? (
+                    <span className="fl-play">
+                      <PlayIcon size={20} weight="fill" />
+                    </span>
+                  ) : null}
                   {node.hasInput ? <span className="fl-port fl-port-in" /> : null}
-                  <div className="fl-node-head">
-                    <span className="fl-icon">
-                      <NodeIcon size={14} weight="bold" />
-                    </span>
-                    <span className="fl-label">{node.label}</span>
-                  </div>
-                  <div className="fl-fact">
-                    {node.prefix ? (
-                      <span className="fl-fact-prefix">{node.prefix}</span>
-                    ) : null}
-                    <span
-                      className={[
-                        node.prefix ? "rv-mono" : "",
-                        node.narrowFact ? "fl-fact-wide" : "",
-                      ].join(" ").trim() || undefined}
-                    >
-                      {node.fact}
-                    </span>
-                    {node.narrowFact ? (
-                      <span className="fl-fact-narrow">{node.narrowFact}</span>
-                    ) : null}
+                  <div className="fl-surface">
+                    <span className="fl-ring" />
+                    <div className="fl-main">
+                      <span className="fl-icon">
+                        <NodeIcon weight="bold" />
+                      </span>
+                      <span className="fl-label">{node.label}</span>
+                    </div>
+                    <div className="fl-fact">
+                      <span className="fl-fact-text">
+                        {node.prefix ? (
+                          <span className="fl-fact-prefix">{node.prefix} </span>
+                        ) : null}
+                        <span
+                          className={[
+                            node.key === "detector" ? "rv-mono" : "",
+                            node.narrowFact ? "fl-fact-wide" : "",
+                          ].join(" ").trim() || undefined}
+                        >
+                          {node.fact}
+                        </span>
+                        {node.narrowFact ? (
+                          <span className="fl-fact-narrow">{node.narrowFact}</span>
+                        ) : null}
+                      </span>
+                      {/* recipe-flow-node-status-pill: running (info) → ready (success) */}
+                      <span className="fl-pills">
+                        <span className="fl-pill fl-pill-running">
+                          <span className="fl-pill-dot" />
+                          {flow.status.running}
+                        </span>
+                        <span className="fl-pill fl-pill-ready">
+                          <span className="fl-pill-dot" />
+                          {flow.status.ready}
+                          <span className="fl-pill-ms">
+                            {" · "}
+                            <span className="rv-mono">{flowTimings[node.key]} ms</span>
+                          </span>
+                        </span>
+                      </span>
+                    </div>
                   </div>
                   {node.hasOutput ? <span className="fl-port fl-port-out" /> : null}
                 </div>
               );
             })}
+          </div>
+
+          <div className="fl-toolbar fl-toolbar-bottom">
+            <span className="fl-tool"><SquaresFourIcon size={16} weight="bold" /></span>
+            <span className="fl-tool"><ArrowCounterClockwiseIcon size={16} weight="bold" /></span>
+            <span className="fl-tool"><DotsThreeVerticalIcon size={16} weight="bold" /></span>
           </div>
         </div>
 
@@ -238,7 +334,7 @@ export function RecipeFlowMock({
                   key={kind}
                 >
                   <span className="fl-icon">
-                    <ItemIcon size={14} weight="bold" />
+                    <ItemIcon size={16} weight="bold" />
                   </span>
                   {itemLabel}
                 </div>

@@ -374,12 +374,21 @@
       },
       "preview": {
         "view": "Cara A",
-        "detection": "brida",
-        "defects": "Defectos",
         "total": "Total",
         "ok": "OK",
         "ko": "KO",
-        "rework": "Rework"
+        "rework": "Rework",
+        "classes": {
+          "flange": "brida",
+          "hole": "taladro",
+          "plate": "pletina",
+          "slot": "ranura",
+          "washer": "arandela",
+          "crack": "grieta",
+          "cap": "tapa",
+          "thread": "rosca"
+        },
+        "lastInspection": "Última inspección"
       },
       "flow": {
         "undeployed": "Sin desplegar",
@@ -416,6 +425,10 @@
           "detector": "IA: Detector",
           "segmentation": "IA: Segmentación",
           "beacon": "Baliza: Activar"
+        },
+        "status": {
+          "running": "Ejecutando",
+          "ready": "Listo"
         }
       },
       "overlays": {
@@ -462,8 +475,8 @@
       "title": "Cómo lidero",
       "content": "Asignaba y seguía el trabajo de unos 10 becarios y dos desarrolladores frontend. Diseñé sus pruebas y formación, y decidía quién se quedaba."
     },
-    "previewAlt": "Vista en directo de una estación: una brida bajo la cámara con su caja de detección, la baliza en verde, la receta activa y los contadores del turno",
-    "previewCaption": "La vista en directo. El operario ve la pieza y una baliza grande en verde o rojo, pensada para pantallas táctiles y manos con guantes.",
+    "previewAlt": "Previewer de una estación en tres capas. Detrás, la ventana de la estación con el logo de Rely y la cámara, por la que pasan cuatro piezas inventadas (brida, pletina, arandela y tapa) con sus cajas de detección. Delante, el panel de estado con el robot de la estación, que sonríe en verde con las piezas buenas y pone ojos en X en rojo con la arandela agrietada, y los contadores del turno. Una tarjeta pequeña muestra el veredicto de la última inspección.",
+    "previewCaption": "La vista en directo. Cada pieza que pasa por la cámara sale con sus detecciones dibujadas, y el robot de la estación da el veredicto en grande, en verde o en rojo, para leerlo a distancia y con guantes.",
     "decisions": [
       {
         "title": "Rely primero: producción y entrenamiento sincronizados",
