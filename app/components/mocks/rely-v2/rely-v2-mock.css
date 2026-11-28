@@ -91,7 +91,9 @@
   --part-bench: oklch(0.42 0.012 235);
 
   /* Flow wires; on the root so the shared <marker> arrows see them too */
-  --flow-wire: var(--border-primary);
+  /* Idle wires and ports: darker than the app's --border-primary so they hold
+     ~3:1 on the canvas at portfolio scale, still grey against the live green */
+  --flow-wire: oklch(0.62 0.016 235);
   --flow-live: var(--success);
 
   container: rv-mock / inline-size;
@@ -210,8 +212,9 @@
   .mock-rely-v2 .pc-box-label {
     animation: rv-label-in 14s step-end infinite both;
   }
-  /* Text (counters, IDs, verdict) changes at once, like the live counters */
-  .mock-rely-v2 .pc-swap > .rv-slot { animation-timing-function: step-end; }
+  /* The verdict switches at once everywhere: robot face and border, ID,
+     counters and last-inspection card change on the same frame */
+  .mock-rely-v2 .rv-lag { animation-timing-function: step-end; }
   .mock-rely-v2 .pc-frame[data-slot="0"] [data-box="1"] { animation-delay: 0.35s; }
   .mock-rely-v2 .pc-frame[data-slot="1"] [data-box="0"] { animation-delay: 3.5s; }
   .mock-rely-v2 .pc-frame[data-slot="1"] [data-box="1"] { animation-delay: 3.85s; }
@@ -793,7 +796,7 @@
   width: 20px;
   height: 20px;
   margin-top: -10px;
-  border: 1px solid var(--border-primary);
+  border: 1.5px solid var(--flow-wire);
   border-radius: 999px;
   background: var(--surface-flow-node);
 }
@@ -832,12 +835,25 @@
 .mock-rely-v2 .fl-graph {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 44px;
   max-width: 380px;
   margin: 0 auto;
 }
-.mock-rely-v2 .fl-graph .fl-edges,
-.mock-rely-v2 .fl-graph .fl-port { display: none; }
+.mock-rely-v2 .fl-graph .fl-edges { display: none; }
+/* Narrow ports: input on top and output below, on the trunk line (x = 30);
+   the branch keeps its input on the left, where the elbow arrives */
+.mock-rely-v2 .fl-graph .fl-node:not([data-branch]) .fl-port-in {
+  top: -10px;
+  left: 20px;
+  margin-top: 0;
+}
+.mock-rely-v2 .fl-graph .fl-port-out {
+  top: auto;
+  right: auto;
+  bottom: -10px;
+  left: 20px;
+  margin-top: 0;
+}
 .mock-rely-v2 .fl-graph .fl-node { height: 100px; }
 .mock-rely-v2 .fl-graph .fl-node[data-branch] { margin-left: 56px; }
 .mock-rely-v2 .fl-wire {
@@ -847,7 +863,7 @@
   overflow: visible;
 }
 .mock-rely-v2 .fl-wire[data-shape="elbow"] {
-  top: -28px;
+  top: -44px;
   bottom: auto;
   left: -32px;
 }
@@ -886,8 +902,18 @@
     height: calc(16 * var(--u));
     margin-top: calc(-8 * var(--u));
   }
-  .mock-rely-v2 .fl-graph .fl-port-in { left: calc(-8 * var(--u)); }
-  .mock-rely-v2 .fl-graph .fl-port-out { right: calc(-8 * var(--u)); }
+  .mock-rely-v2 .fl-graph .fl-node:not([data-branch]) .fl-port-in,
+  .mock-rely-v2 .fl-graph .fl-node .fl-port-in {
+    top: 50%;
+    left: calc(-8 * var(--u));
+    margin-top: calc(-8 * var(--u));
+  }
+  .mock-rely-v2 .fl-graph .fl-port-out {
+    top: 50%;
+    right: calc(-8 * var(--u));
+    bottom: auto;
+    left: auto;
+  }
   .mock-rely-v2 .fl-graph .fl-play { display: grid; margin-right: calc(8 * var(--u)); }
   .mock-rely-v2 .fl-graph .fl-play svg { width: calc(22 * var(--u)); height: calc(22 * var(--u)); }
   .mock-rely-v2 .fl-graph .fl-surface { border-radius: calc(16 * var(--u)); }
@@ -1005,17 +1031,25 @@
    at least two edges are lit. Negative delays start the loop mid-run.
    Reduced motion: every edge lit (dashes still) and every node ready. */
 @media (prefers-reduced-motion: no-preference) {
-  .mock-rely-v2 .fl-edge-live {
-    animation:
-      rv-wire-flow 0.85s linear infinite,
-      rv-wire-lit 10s linear infinite both;
-  }
+  /* Dashes run only while the signal travels (until 5s into the run) and
+     hold still in the rest of the loop; each edge has its own run length */
   .mock-rely-v2 .fl-edge { animation: rv-wire-idle 10s linear infinite both; }
-  .mock-rely-v2 [data-edge="e0"] .fl-edge-live { animation-delay: 0s, -9.3s; }
-  .mock-rely-v2 [data-edge="e1"] .fl-edge-live,
-  .mock-rely-v2 [data-edge="e2"] .fl-edge-live { animation-delay: 0s, -8.4s; }
-  .mock-rely-v2 [data-edge="e3"] .fl-edge-live { animation-delay: 0s, -7.5s; }
-  .mock-rely-v2 [data-edge="e4"] .fl-edge-live { animation-delay: 0s, -6.6s; }
+  .mock-rely-v2 [data-edge="e0"] .fl-edge-live {
+    animation: rv-wire-run-0 10s linear infinite both, rv-wire-lit 10s linear infinite both;
+    animation-delay: -9.3s;
+  }
+  .mock-rely-v2 :is([data-edge="e1"], [data-edge="e2"]) .fl-edge-live {
+    animation: rv-wire-run-1 10s linear infinite both, rv-wire-lit 10s linear infinite both;
+    animation-delay: -8.4s;
+  }
+  .mock-rely-v2 [data-edge="e3"] .fl-edge-live {
+    animation: rv-wire-run-2 10s linear infinite both, rv-wire-lit 10s linear infinite both;
+    animation-delay: -7.5s;
+  }
+  .mock-rely-v2 [data-edge="e4"] .fl-edge-live {
+    animation: rv-wire-run-3 10s linear infinite both, rv-wire-lit 10s linear infinite both;
+    animation-delay: -6.6s;
+  }
   .mock-rely-v2 [data-edge="e0"] .fl-edge { animation-delay: -9.3s; }
   .mock-rely-v2 [data-edge="e1"] .fl-edge,
   .mock-rely-v2 [data-edge="e2"] .fl-edge { animation-delay: -8.4s; }
@@ -1035,9 +1069,23 @@
   .mock-rely-v2 [data-node="result"] :is(.fl-ring, .fl-pill) { animation-delay: -6.4s; }
 }
 
-/* recipe-flow-wire-flow (globals.css): the dash travels 18 per 0.85s */
-@keyframes rv-wire-flow {
-  to { stroke-dashoffset: -18; }
+/* recipe-flow-wire-flow (globals.css): the dash travels 18 per 0.85s
+   (21.2/s). Each edge runs from its lighting (0%) until 5s into the run. */
+@keyframes rv-wire-run-0 {
+  0% { stroke-dashoffset: 0; }
+  43%, 100% { stroke-dashoffset: -91.1; }
+}
+@keyframes rv-wire-run-1 {
+  0% { stroke-dashoffset: 0; }
+  34%, 100% { stroke-dashoffset: -72; }
+}
+@keyframes rv-wire-run-2 {
+  0% { stroke-dashoffset: 0; }
+  25%, 100% { stroke-dashoffset: -52.9; }
+}
+@keyframes rv-wire-run-3 {
+  0% { stroke-dashoffset: 0; }
+  16%, 100% { stroke-dashoffset: -33.9; }
 }
 @keyframes rv-wire-lit {
   0% { opacity: 0; }
@@ -1253,4 +1301,13 @@
   .mock-rely-v2 .an-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .mock-rely-v2 .an-plot { grid-template-rows: 180px auto; font-size: 12px; }
   .mock-rely-v2 .an-x span:nth-child(even) { visibility: visible; }
+}
+
+/* ───────────────────────── Pause (motion-toggle.tsx) ─────────────────────────
+   The switch marks its figure; every animation inside the mock holds where it
+   is. !important beats the `animation` shorthands, which reset play-state. */
+[data-motion-paused] .mock-rely-v2 *,
+[data-motion-paused] .mock-rely-v2 *::before,
+[data-motion-paused] .mock-rely-v2 *::after {
+  animation-play-state: paused !important;
 }

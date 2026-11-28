@@ -460,6 +460,9 @@
         "firstPassNote": "OK without rework",
         "volume": "Volume per hour",
         "pieces": "parts"
+      },
+      "motion": {
+        "pause": "Pause animation"
       }
     },
     "origin": "Employment work",

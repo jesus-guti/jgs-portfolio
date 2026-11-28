@@ -377,7 +377,7 @@
         "total": "Total",
         "ok": "OK",
         "ko": "KO",
-        "rework": "Rework",
+        "rework": "Retrabajo",
         "classes": {
           "flange": "brida",
           "hole": "taladro",
@@ -464,6 +464,9 @@
         "firstPassNote": "OK sin retrabajo",
         "volume": "Volumen por hora",
         "pieces": "piezas"
+      },
+      "motion": {
+        "pause": "Pausar animación"
       }
     },
     "origin": "Trabajo en empresa",

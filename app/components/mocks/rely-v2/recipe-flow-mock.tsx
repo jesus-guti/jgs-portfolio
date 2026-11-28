@@ -57,11 +57,15 @@ const stageEdges = [
   { id: "e4", d: "M860 68 H910" },
 ];
 
-/** Narrow chain connectors, drawn in each node's own box (see CSS). */
+/**
+ * Narrow chain connectors, drawn above each node (44px gap, 100px nodes).
+ * They leave the output port under the previous node (y = 10) and end at the
+ * input port: on top of trunk nodes, on the left side of the branch.
+ */
 const narrowWires: Record<string, { readonly d: string; readonly height: number; readonly width: number }> = {
-  straight: { d: "M6 0 V26", height: 28, width: 12 },
-  trunk: { d: "M6 0 V154", height: 156, width: 12 },
-  elbow: { d: "M6 0 V66 Q6 78 18 78 H30", height: 80, width: 32 },
+  straight: { d: "M6 10 V31", height: 44, width: 12 },
+  trunk: { d: "M6 10 V175", height: 188, width: 12 },
+  elbow: { d: "M6 10 V82 Q6 94 18 94 H19", height: 96, width: 32 },
 };
 
 // One idea: a recipe is a no-code flow; a run lights it up node by node, as on the station.

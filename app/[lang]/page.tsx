@@ -9,6 +9,7 @@ import { LabelCanvas } from "../components/label-canvas";
 import { LoopVideo } from "../components/loop-video";
 import { RelyCloudDataGrid } from "../components/mocks/rely-cloud/data-grid";
 import { RelyCloudLabeller } from "../components/mocks/rely-cloud/labeller";
+import { MotionToggle } from "../components/mocks/rely-v2/motion-toggle";
 import { PreviewerMock } from "../components/mocks/rely-v2/previewer-mock";
 import { StreakCromoCard } from "./projects/loadzone/streak-cromo-phone";
 import { localePath } from "@/lib/i18n/config";
@@ -143,7 +144,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                     year={relyProject.year}
                   />
                 </div>
-                <figure>
+                <figure data-motion-scope="">
                   <Link
                     aria-label={hero.cta}
                     className="project-media group block w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-strong"
@@ -157,6 +158,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                       />
                     </div>
                   </Link>
+                  {/* Outside the link: a button cannot live inside an anchor */}
+                  <div className="mt-2 flex justify-end">
+                    <MotionToggle label={dict.rely.mocks.motion.pause} />
+                  </div>
                   <figcaption className="sr-only">{dict.rely.previewCaption}</figcaption>
                 </figure>
               </article>

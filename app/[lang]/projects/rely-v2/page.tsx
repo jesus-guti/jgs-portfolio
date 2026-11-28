@@ -53,7 +53,7 @@ export default async function RelyCaseStudyPage({
           year="2025"
         />
 
-        <MockFigure caption={rely.previewCaption}>
+        <MockFigure caption={rely.previewCaption} pauseLabel={mocks.motion.pause}>
           <PreviewerMock copy={mocks} label={rely.previewAlt} locale={locale} />
         </MockFigure>
 
@@ -68,7 +68,10 @@ export default async function RelyCaseStudyPage({
               </CaseRow>
               {index === RECIPE_DECISION ? (
                 <div className="mt-8">
-                  <MockFigure caption={rely.figures[RECIPE_FIGURE].caption}>
+                  <MockFigure
+                    caption={rely.figures[RECIPE_FIGURE].caption}
+                    pauseLabel={mocks.motion.pause}
+                  >
                     <RecipeFlowMock
                       copy={mocks}
                       label={rely.figures[RECIPE_FIGURE].alt}
