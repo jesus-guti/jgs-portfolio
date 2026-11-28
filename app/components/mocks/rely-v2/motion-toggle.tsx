@@ -25,7 +25,6 @@ export function MotionToggle({ label }: { readonly label: string }): JSX.Element
       className="inline-flex size-8 shrink-0 items-center justify-center rounded border border-border-general text-text-default transition-colors duration-150 hover:text-text-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-strong motion-reduce:hidden"
       onClick={toggle}
       ref={buttonReference}
-      title={label}
       type="button"
     >
       {paused ? (
