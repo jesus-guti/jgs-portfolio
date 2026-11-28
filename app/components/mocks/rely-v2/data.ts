@@ -8,8 +8,6 @@ export const station = {
   line: "L-02",
   recipe: "FL-12",
   version: "v7",
-  inspectionId: "a7c3-91f0",
-  confidence: 0.98,
   counts: { total: 1284, ok: 1251, ko: 21, rework: 12 },
   telemetry: [
     { label: "SSD", value: "62%" },

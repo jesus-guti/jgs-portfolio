@@ -63,11 +63,12 @@
   --logo-ink: #1c3442;
   --logo-accent: #ffac2f;
 
-  /* Beacon (station-robot-semaphore.css, status OK) */
-  --beacon-accent: #39ff14;
-  --beacon-soft: rgba(57, 255, 20, 0.08);
-  --beacon-bezel: linear-gradient(145deg, #1a1a1e 0%, #0a0a0c 30%, #0d0d10 70%, #141418 100%);
-  --beacon-border: rgba(57, 255, 20, 0.4);
+  /* Robot (station-robot-semaphore.css): status accents, bezel and CRT glass */
+  --robot-ok: #39ff14;
+  --robot-ko: #ff2d2d;
+  --robot-rework: #ffaa00;
+  --robot-bezel: linear-gradient(145deg, #1a1a1e 0%, #0a0a0c 30%, #0d0d10 70%, #141418 100%);
+  --robot-screen: radial-gradient(ellipse 70% 60% at center, #405d6c 0%, #385668 50%, #1c3442 100%);
 
   /* Node catalogue colours (flow-engine rely_nodes) */
   --node-inject: #a6bbcf;
@@ -305,11 +306,10 @@
   background: var(--bg-primary);
 }
 .mock-rely-v2 .pc-view-tag {
-  /* Narrow: bottom-left of the image, below every box */
-  position: absolute;
-  bottom: 38px;
-  left: 16px;
+  /* Narrow: its own row above the image, so it never covers a box or label */
+  position: static;
   z-index: 2;
+  justify-self: start;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -364,6 +364,8 @@
   color: var(--success-foreground);
 }
 .mock-rely-v2 .pc-box-label[data-place="below"] { transform: translate(-1px, 1px); }
+.mock-rely-v2 .pc-box-label[data-align="end"] { transform: translate(1px, -100%); }
+.mock-rely-v2 .pc-box-label[data-align="end"][data-place="below"] { transform: translate(1px, 1px); }
 .mock-rely-v2 .pc-box-label[data-verdict="fail"] {
   background: var(--danger-strong);
   color: var(--danger-foreground);
@@ -481,6 +483,11 @@
 }
 .mock-rely-v2 .pc-last-id { color: var(--text-secondary); font-size: 12px; }
 
+/* Very narrow frames: smaller labels so they stay inside the image */
+@container rv-mock (max-width: 359px) {
+  .mock-rely-v2 .pc-box-label { padding: 2px 5px; font-size: 11px; }
+}
+
 @container rv-mock (min-width: 440px) {
   .mock-rely-v2 .pc { padding: 20px; }
   .mock-rely-v2 .pc-window { margin-right: 40px; }
@@ -531,7 +538,7 @@
     border: 1px solid var(--border-tertiary);
     border-radius: 1rem;
   }
-  .mock-rely-v2 .pc-view-tag { top: 20px; bottom: auto; left: 20px; }
+  .mock-rely-v2 .pc-view-tag { position: absolute; top: 20px; left: 20px; }
   .mock-rely-v2 .pc-telemetry {
     display: flex;
     align-items: center;
@@ -809,6 +816,8 @@
   fill: none;
   stroke: var(--flow-wire);
   stroke-width: 2;
+  /* A live edge replaces the idle stroke: its dash gaps show the canvas */
+  opacity: 0;
 }
 .mock-rely-v2 .fl-edge-live {
   fill: none;
@@ -1001,11 +1010,17 @@
       rv-wire-flow 0.85s linear infinite,
       rv-wire-lit 10s linear infinite both;
   }
+  .mock-rely-v2 .fl-edge { animation: rv-wire-idle 10s linear infinite both; }
   .mock-rely-v2 [data-edge="e0"] .fl-edge-live { animation-delay: 0s, -9.3s; }
   .mock-rely-v2 [data-edge="e1"] .fl-edge-live,
   .mock-rely-v2 [data-edge="e2"] .fl-edge-live { animation-delay: 0s, -8.4s; }
   .mock-rely-v2 [data-edge="e3"] .fl-edge-live { animation-delay: 0s, -7.5s; }
   .mock-rely-v2 [data-edge="e4"] .fl-edge-live { animation-delay: 0s, -6.6s; }
+  .mock-rely-v2 [data-edge="e0"] .fl-edge { animation-delay: -9.3s; }
+  .mock-rely-v2 [data-edge="e1"] .fl-edge,
+  .mock-rely-v2 [data-edge="e2"] .fl-edge { animation-delay: -8.4s; }
+  .mock-rely-v2 [data-edge="e3"] .fl-edge { animation-delay: -7.5s; }
+  .mock-rely-v2 [data-edge="e4"] .fl-edge { animation-delay: -6.6s; }
 
   .mock-rely-v2 .fl-ring,
   .mock-rely-v2 .fl-pill-running { animation: rv-node-running 10s linear infinite both; }
@@ -1028,6 +1043,11 @@
   0% { opacity: 0; }
   2%, 85% { opacity: 1; }
   87%, 100% { opacity: 0; }
+}
+@keyframes rv-wire-idle {
+  0% { opacity: 1; }
+  2%, 85% { opacity: 0; }
+  87%, 100% { opacity: 1; }
 }
 @keyframes rv-node-running {
   0% { opacity: 0; }

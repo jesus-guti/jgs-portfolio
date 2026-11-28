@@ -7,7 +7,7 @@ import {
   TreeStructureIcon,
   VideoCameraIcon,
 } from "@phosphor-icons/react/dist/ssr";
-import type { JSX } from "react";
+import type { CSSProperties, JSX } from "react";
 
 import type { Locale } from "@/lib/i18n/config";
 
@@ -16,6 +16,7 @@ import {
   formatInteger,
   inspectionCycle,
   station,
+  type InspectionDetection,
   type RelyMockCopy,
 } from "./data";
 import { PartIllustration } from "./part-illustration";
@@ -30,6 +31,24 @@ type PreviewerMockProperties = {
 };
 
 const countKeys = ["total", "ok", "ko", "rework"] as const;
+
+/** Boxes in the right half of the 400-wide frame hang their label from the right edge. */
+function alignEnd(box: InspectionDetection): boolean {
+  return box.x + box.width / 2 > 200;
+}
+
+/**
+ * Like resolve-overlay-label-placement: the first label sits above its box,
+ * the second (inside the first box) flips below its own box so they never
+ * collide, and a box in the right half anchors its label at its right edge
+ * so the text never runs out of the frame.
+ */
+function labelPosition(box: InspectionDetection, index: number): CSSProperties {
+  const top = `${(index === 0 ? box.y : box.y + box.height) / 2.5}%`;
+  return alignEnd(box)
+    ? { right: `${(400 - box.x - box.width) / 4}%`, top }
+    : { left: `${box.x / 4}%`, top };
+}
 
 // One idea: parts pass under the camera, the station draws what it detects and the robot gives the verdict.
 export function PreviewerMock({
@@ -105,17 +124,12 @@ export function PreviewerMock({
                   {step.detections.map((box, index) => (
                     <span
                       className="pc-box-label rv-mono"
+                      data-align={alignEnd(box) ? "end" : "start"}
                       data-box={index}
+                      data-place={index === 0 ? "above" : "below"}
                       data-verdict={box.verdict}
                       key={box.className}
-                      data-place={index === 0 ? "above" : "below"}
-                      // The first label sits above the box's top-left corner; the second,
-                      // inside the first box, flips below its own box so they never collide
-                      // (resolve-overlay-label-placement flips labels the same way).
-                      style={{
-                        left: `${box.x / 4}%`,
-                        top: `${(index === 0 ? box.y : box.y + box.height) / 2.5}%`,
-                      }}
+                      style={labelPosition(box, index)}
                     >
                       {preview.classes[box.className]} ({formatConfidence(box.confidence)})
                     </span>
