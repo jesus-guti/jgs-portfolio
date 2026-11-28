@@ -370,12 +370,21 @@
       },
       "preview": {
         "view": "Side A",
-        "detection": "flange",
-        "defects": "Defects",
         "total": "Total",
         "ok": "OK",
         "ko": "KO",
-        "rework": "Rework"
+        "rework": "Rework",
+        "classes": {
+          "flange": "flange",
+          "hole": "hole",
+          "plate": "plate",
+          "slot": "slot",
+          "washer": "washer",
+          "crack": "crack",
+          "cap": "cap",
+          "thread": "thread"
+        },
+        "lastInspection": "Last inspection"
       },
       "flow": {
         "undeployed": "Not deployed",
@@ -412,6 +421,10 @@
           "detector": "AI: Detector",
           "segmentation": "AI: Segmentation",
           "beacon": "Beacon: On"
+        },
+        "status": {
+          "running": "Running",
+          "ready": "Ready"
         }
       },
       "overlays": {
@@ -447,6 +460,9 @@
         "firstPassNote": "OK without rework",
         "volume": "Volume per hour",
         "pieces": "parts"
+      },
+      "motion": {
+        "pause": "Pause animation"
       }
     },
     "origin": "Employment work",
@@ -458,8 +474,8 @@
       "title": "How I lead",
       "content": "I assigned and monitored work for around 10 interns and two frontend developers. I designed their tests and training, and decided who stayed."
     },
-    "previewAlt": "Live station view: a flange under the camera with its detection box, the beacon in green, the active recipe and the shift counters",
-    "previewCaption": "The live view. The operator sees the part and a big green or red beacon, sized for touch screens and gloved hands.",
+    "previewAlt": "Station previewer in three layers. At the back, the station window with the Rely logo and the camera, where four invented parts (flange, plate, washer and cap) pass with their detection boxes. In front, the status panel with the station robot, which smiles in green for good parts and shows red X eyes for the cracked washer, plus the shift counters. A small card shows the verdict of the last inspection.",
+    "previewCaption": "The live view. Every part that passes the camera comes out with its detections drawn, and the station robot gives the verdict in large green or red, readable from a distance and with gloves on.",
     "decisions": [
       {
         "title": "Rely first: production and training stay in sync",
