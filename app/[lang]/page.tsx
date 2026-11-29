@@ -11,7 +11,7 @@ import { RelyCloudDataGrid } from "../components/mocks/rely-cloud/data-grid";
 import { RelyCloudLabeller } from "../components/mocks/rely-cloud/labeller";
 import { MotionToggle } from "../components/mocks/rely-v2/motion-toggle";
 import { PreviewerMock } from "../components/mocks/rely-v2/previewer-mock";
-import { StreakCromoCard } from "./projects/loadzone/streak-cromo-phone";
+import { StreakCromoPhone } from "./projects/loadzone/streak-cromo-phone";
 import { localePath } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { requireLocale } from "@/lib/i18n/require-locale";
@@ -254,7 +254,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <h2 className="relative z-10 mb-2 text-heading-section font-semibold text-text-strong">
             {home.personalProduct}
           </h2>
-          <div className="relative z-10 flex flex-col gap-6 py-7 md:flex-row md:items-start">
+          <div className="relative z-10 flex flex-col gap-6 py-7 lg:flex-row lg:items-start">
             <div className="min-w-0 flex-1">
               <ProjectNarrative
                 context={loadzone.context}
@@ -268,8 +268,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 year={loadzone.year}
               />
             </div>
-            <div className="pointer-events-none mx-auto w-full max-w-[18rem] shrink-0 px-3 pb-12 md:mx-0">
-              <StreakCromoCard copy={loadzone.cromo} />
+            <div className="project-media w-full shrink-0 rounded lg:w-[23rem]">
+              <StreakCromoPhone copy={loadzone.cromo} />
             </div>
           </div>
         </section>

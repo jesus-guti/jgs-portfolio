@@ -375,6 +375,18 @@
     width: 100%;
 }
 
+/* On the Home stage the phone sits like the other project media (globals .project-media):
+   same light from above, and the stage's image rule must not reach the cromo's own images. */
+.project-media .player-phone {
+    width: min(100%, 17rem);
+    box-shadow: 0 12px 32px hsl(220 15% 20% / 0.13);
+}
+
+.project-media .player-phone img {
+    border-radius: 0;
+    box-shadow: none;
+}
+
 .player-phone-home {
     width: 6.5rem;
     height: 0.28rem;
