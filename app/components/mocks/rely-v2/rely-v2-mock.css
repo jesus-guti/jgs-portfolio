@@ -922,7 +922,8 @@
 @container rv-mock (min-width: 720px) and (max-width: 879px) {
   .mock-rely-v2 .pv-window { grid-template-rows: auto auto 42px; padding-top: 12px; }
   .mock-rely-v2 .pv-rail { grid-column: 1 / -1; grid-row: 1; padding: 0 0 2px 10px; }
-  .mock-rely-v2 .pv-card { grid-row: 2; }
+  /* No rail to its left here: the card keeps the station gutter on both sides */
+  .mock-rely-v2 .pv-card { grid-row: 2; margin-left: 10px; }
   .mock-rely-v2 .pv-footer { grid-row: 3; }
 }
 
