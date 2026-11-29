@@ -384,7 +384,22 @@
           "cap": "cap",
           "thread": "thread"
         },
-        "lastInspection": "Last inspection"
+        "tabs": {
+          "today": "Today",
+          "lastHour": "Last hour",
+          "sinceReset": "Since reset"
+        },
+        "defects": "Defects",
+        "history": {
+          "title": "History",
+          "id": "ID",
+          "recipe": "Recipe",
+          "result": "Result"
+        },
+        "detections": "Detections",
+        "verdict": "Verdict",
+        "help": "Guide",
+        "batch": "Batch"
       },
       "flow": {
         "undeployed": "Not deployed",
@@ -474,7 +489,7 @@
       "title": "How I lead",
       "content": "I assigned and monitored work for around 10 interns and two frontend developers. I designed their tests and training, and decided who stayed."
     },
-    "previewAlt": "Station previewer in three layers. At the back, the station window with the Rely logo and the camera, where four invented parts (flange, plate, washer and cap) pass with their detection boxes. In front, the status panel with the station robot, which smiles in green for good parts and shows red X eyes for the cracked washer, plus the shift counters. A small card shows the verdict of the last inspection.",
+    "previewAlt": "Station previewer, in floating pieces over a single background. In the middle, the station as in the app: the rail with the Rely logo, the camera where four invented metal parts (flange, plate, washer and cap) pass with their detection boxes and, to its right, the station panel with the robot, the recipe, the part ID and today's counters; below, the machine telemetry. The robot smiles in green for good parts and shows red X eyes for the cracked washer. Two cards float in front: the history, where each part enters at the top and pushes the others down, and the detections of the current part, written line by line.",
     "previewCaption": "The live view. Every part that passes the camera comes out with its detections drawn, and the station robot gives the verdict in large green or red, readable from a distance and with gloves on.",
     "decisions": [
       {

@@ -388,7 +388,22 @@
           "cap": "tapa",
           "thread": "rosca"
         },
-        "lastInspection": "Última inspección"
+        "tabs": {
+          "today": "Hoy",
+          "lastHour": "Última hora",
+          "sinceReset": "Desde reset"
+        },
+        "defects": "Defectos",
+        "history": {
+          "title": "Histórico",
+          "id": "ID",
+          "recipe": "Receta",
+          "result": "Resultado"
+        },
+        "detections": "Detecciones",
+        "verdict": "Veredicto",
+        "help": "Guía",
+        "batch": "Lote"
       },
       "flow": {
         "undeployed": "Sin desplegar",
@@ -478,7 +493,7 @@
       "title": "Cómo lidero",
       "content": "Asignaba y seguía el trabajo de unos 10 becarios y dos desarrolladores frontend. Diseñé sus pruebas y formación, y decidía quién se quedaba."
     },
-    "previewAlt": "Previewer de una estación en tres capas. Detrás, la ventana de la estación con el logo de Rely y la cámara, por la que pasan cuatro piezas inventadas (brida, pletina, arandela y tapa) con sus cajas de detección. Delante, el panel de estado con el robot de la estación, que sonríe en verde con las piezas buenas y pone ojos en X en rojo con la arandela agrietada, y los contadores del turno. Una tarjeta pequeña muestra el veredicto de la última inspección.",
+    "previewAlt": "Previewer de una estación, en piezas flotantes sobre un mismo fondo. En el centro, la estación como en la app: el raíl con el logo de Rely, la cámara por la que pasan cuatro piezas metálicas inventadas (brida, pletina, arandela y tapa) con sus cajas de detección y, a su derecha, el panel de la estación con el robot, la receta, el ID de la pieza y los contadores del día; debajo, la telemetría del equipo. El robot sonríe en verde con las piezas buenas y pone ojos en X en rojo con la arandela agrietada. Dos tarjetas flotan por delante: el histórico, donde cada pieza entra arriba y empuja a las demás, y las detecciones de la pieza actual, que se escriben línea a línea.",
     "previewCaption": "La vista en directo. Cada pieza que pasa por la cámara sale con sus detecciones dibujadas, y el robot de la estación da el veredicto en grande, en verde o en rojo, para leerlo a distancia y con guantes.",
     "decisions": [
       {

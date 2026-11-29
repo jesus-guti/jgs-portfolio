@@ -9,12 +9,14 @@ export const station = {
   recipe: "FL-12",
   version: "v7",
   counts: { total: 1284, ok: 1251, ko: 21, rework: 12 },
+  batch: "L-0412",
+  /** Host telemetry; the tone follows compactRatioTextClass (>50% warning) and the temperature scale. */
   telemetry: [
-    { label: "SSD", value: "62%" },
-    { label: "GPU", value: "71%" },
-    { label: "CPU", value: "24%" },
-    { label: "RAM", value: "58%" },
-    { label: "TEMP", value: "64°C" },
+    { label: "SSD", value: "41%", tone: "default" },
+    { label: "GPU", value: "63%", tone: "warning" },
+    { label: "CPU", value: "24%", tone: "default" },
+    { label: "RAM", value: "46%", tone: "default" },
+    { label: "TEMP", value: "52°C", tone: "info" },
   ],
 } as const;
 
@@ -30,7 +32,7 @@ export type DetectionClass =
 
 export type InspectionDetection = {
   readonly className: DetectionClass;
-  /** Box on the 400×250 camera frame. */
+  /** Box on the 400×300 (4:3) camera frame. */
   readonly x: number;
   readonly y: number;
   readonly width: number;
@@ -63,8 +65,8 @@ export const inspectionCycle: readonly InspectionStep[] = [
     inspectionId: "a7c3-91f0",
     counts: { total: 1284, ok: 1251, ko: 21, rework: 12 },
     detections: [
-      { className: "flange", x: 110, y: 35, width: 180, height: 180, confidence: 0.98, verdict: "pass" },
-      { className: "hole", x: 248, y: 53, width: 24, height: 24, confidence: 0.97, verdict: "pass" },
+      { className: "flange", x: 104, y: 54, width: 192, height: 192, confidence: 0.98, verdict: "pass" },
+      { className: "hole", x: 236, y: 90, width: 24, height: 24, confidence: 0.97, verdict: "pass" },
     ],
   },
   {
@@ -73,8 +75,8 @@ export const inspectionCycle: readonly InspectionStep[] = [
     inspectionId: "b2e8-04d7",
     counts: { total: 1285, ok: 1252, ko: 21, rework: 12 },
     detections: [
-      { className: "plate", x: 62, y: 72, width: 276, height: 108, confidence: 0.96, verdict: "pass" },
-      { className: "slot", x: 228, y: 111, width: 72, height: 30, confidence: 0.94, verdict: "pass" },
+      { className: "plate", x: 54, y: 89, width: 292, height: 122, confidence: 0.96, verdict: "pass" },
+      { className: "slot", x: 226, y: 132, width: 80, height: 36, confidence: 0.94, verdict: "pass" },
     ],
   },
   {
@@ -83,8 +85,8 @@ export const inspectionCycle: readonly InspectionStep[] = [
     inspectionId: "c915-7a2e",
     counts: { total: 1286, ok: 1252, ko: 22, rework: 12 },
     detections: [
-      { className: "washer", x: 116, y: 41, width: 168, height: 168, confidence: 0.95, verdict: "pass" },
-      { className: "crack", x: 250, y: 82, width: 32, height: 44, confidence: 0.91, verdict: "fail" },
+      { className: "washer", x: 106, y: 56, width: 188, height: 188, confidence: 0.95, verdict: "pass" },
+      { className: "crack", x: 226, y: 102, width: 48, height: 36, confidence: 0.91, verdict: "fail" },
     ],
   },
   {
@@ -93,11 +95,27 @@ export const inspectionCycle: readonly InspectionStep[] = [
     inspectionId: "d40b-e63c",
     counts: { total: 1287, ok: 1253, ko: 22, rework: 12 },
     detections: [
-      { className: "cap", x: 124, y: 49, width: 152, height: 152, confidence: 0.97, verdict: "pass" },
-      { className: "thread", x: 174, y: 99, width: 52, height: 52, confidence: 0.93, verdict: "pass" },
+      { className: "cap", x: 108, y: 58, width: 184, height: 184, confidence: 0.97, verdict: "pass" },
+      { className: "thread", x: 172, y: 122, width: 56, height: 56, confidence: 0.93, verdict: "pass" },
     ],
   },
 ];
+
+/**
+ * A value that changes with the cycle, reduced to the distinct values it
+ * takes and, per step, which of them shows. `pattern` names the CSS roll.
+ */
+export function rollOf<T>(values: readonly T[]): {
+  readonly stack: readonly T[];
+  readonly pattern: string;
+} {
+  const stack: T[] = [];
+  const indexes = values.map((value) => {
+    if (stack.at(-1) !== value) stack.push(value);
+    return stack.length - 1;
+  });
+  return { stack, pattern: indexes.join("") };
+}
 
 /** Confidence as the app prints it in overlay labels: `label (97%)`. */
 export function formatConfidence(value: number): string {

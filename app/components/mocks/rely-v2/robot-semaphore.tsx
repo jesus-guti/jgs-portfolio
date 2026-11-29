@@ -19,7 +19,7 @@ const mouthModifier: Record<RobotStatus, string> = {
 type RobotSemaphoreProperties = {
   /**
    * One face per slot of the inspection cycle. Slot 0 is the static face
-   * (reduced motion); the rest cross-fade in step with the previewer.
+   * (reduced motion); the rest switch on the verdict, in step with the previewer.
    */
   readonly faces: readonly RobotStatus[];
 };
@@ -35,7 +35,7 @@ export function RobotSemaphore({ faces }: RobotSemaphoreProperties): JSX.Element
           <div className="rv-robot-screen-bg" />
           {faces.map((status, slot) => (
             <div
-              className="rv-robot-state rv-slot rv-lag"
+              className="rv-robot-state rv-verdict"
               data-slot={slot}
               data-status={status}
               key={`face-${slot}`}
@@ -66,7 +66,7 @@ export function RobotSemaphore({ faces }: RobotSemaphoreProperties): JSX.Element
         </div>
         {faces.map((status, slot) => (
           <div
-            className="rv-robot-ring rv-slot rv-lag"
+            className="rv-robot-ring rv-verdict"
             data-slot={slot}
             data-status={status}
             key={`ring-${slot}`}
