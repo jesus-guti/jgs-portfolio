@@ -24,6 +24,8 @@ type Ids = {
   readonly grain: string;
   readonly brush: string;
   readonly clip: string;
+  readonly grainFade: string;
+  readonly grainMask: string;
 };
 
 const CX = 200;
@@ -281,6 +283,8 @@ export function IndustrialPart({ kind }: IndustrialPartProperties): JSX.Element 
       "grain",
       "brush",
       "clip",
+      "grainFade",
+      "grainMask",
     ].map((name) => [name, `${base}-${name}`]),
   ) as Ids;
   const Part = parts[kind];
@@ -334,10 +338,18 @@ export function IndustrialPart({ kind }: IndustrialPartProperties): JSX.Element 
           <stop className="rv-s-bore0" offset="0.45" />
           <stop className="rv-s-bore1" offset="1" />
         </radialGradient>
-        <radialGradient cx="0.5" cy="0.46" id={ids.bench} r="0.72">
+        {/* Ring-light pool: reaches the bench's edge tone at the frame's sides, so the frame has no seam */}
+        <radialGradient cx="0.5" cy="0.5" id={ids.bench} r="0.5">
           <stop className="rv-s-bench1" offset="0" />
           <stop className="rv-s-bench0" offset="1" />
         </radialGradient>
+        <radialGradient cx="0.5" cy="0.5" id={ids.grainFade} r="0.5">
+          <stop className="rv-s-spec" offset="0.3" />
+          <stop className="rv-s-shade" offset="1" />
+        </radialGradient>
+        <mask id={ids.grainMask}>
+          <rect fill={`url(#${ids.grainFade})`} height="300" width="400" />
+        </mask>
         <filter height="160%" id={ids.shadow} width="160%" x="-30%" y="-30%">
           <feGaussianBlur stdDeviation="8" />
         </filter>
@@ -358,13 +370,9 @@ export function IndustrialPart({ kind }: IndustrialPartProperties): JSX.Element 
         </filter>
       </defs>
 
-      {/* The bench under the ring light, with the guide rails top and bottom */}
+      {/* The bench under the ring light; its edge tone is the view column's, so the frame has no seam */}
       <rect fill={`url(#${ids.bench})`} height="300" width="400" />
-      <rect className="rv-p-grain" filter={`url(#${ids.grain})`} height="300" width="400" />
-      <rect className="rv-p-rail" height="22" width="400" />
-      <rect className="rv-p-rail-edge" height="1.2" width="400" y="21" />
-      <rect className="rv-p-rail" height="22" width="400" y="278" />
-      <rect className="rv-p-rail-edge" height="1.2" width="400" y="278" />
+      <rect className="rv-p-grain" filter={`url(#${ids.grain})`} height="300" mask={`url(#${ids.grainMask})`} width="400" />
 
       <Part ids={ids} />
     </svg>
