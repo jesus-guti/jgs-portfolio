@@ -271,6 +271,7 @@
   .mock-rely-v2 .pv-box-label[data-box="1"] {
     animation-delay: calc(var(--d) + var(--t0) + 0.15s);
   }
+  .mock-rely-v2 .pv-box-label[data-box="1"] { animation-name: rv-label-late; }
 
   /* Detections: the block of the current part is written line by line */
   .mock-rely-v2 .pv-detect-lines:not([data-slot="0"]) { opacity: 1; }
@@ -322,6 +323,12 @@
   12%, 24.99% { opacity: 1; translate: 0 0; }
   25%, 100% { opacity: 0; translate: 0 0; }
 }
+/* The second label starts 150ms later (1.5% of the loop) but leaves with the first */
+@keyframes rv-label-late {
+  0%, 9.5% { opacity: 0; translate: 0 4px; }
+  12%, 23.49% { opacity: 1; translate: 0 0; }
+  23.5%, 100% { opacity: 0; translate: 0 0; }
+}
 /* Typed, not faded: each line appears whole (opacity steps) and settles 3px */
 @keyframes rv-type {
   0%, 9.5% { opacity: 0; translate: 0 3px; }
@@ -335,7 +342,7 @@
    identical first item: an odometer reset, never a roll back or a fade. */
 @keyframes rv-roll-0123 {
   0%, 11% { transform: translateY(calc(-3 * var(--roll-h))); }
-  15.5% { transform: translateY(calc(-4 * var(--roll-h))); }
+  15.5% { transform: translateY(calc(-4 * var(--roll-h))); animation-timing-function: step-end; }
   15.51%, 36% { transform: translateY(0); }
   40.5%, 61% { transform: translateY(calc(-1 * var(--roll-h))); }
   65.5%, 86% { transform: translateY(calc(-2 * var(--roll-h))); }
@@ -343,14 +350,14 @@
 }
 @keyframes rv-roll-0112 {
   0%, 11% { transform: translateY(calc(-2 * var(--roll-h))); }
-  15.5% { transform: translateY(calc(-3 * var(--roll-h))); }
+  15.5% { transform: translateY(calc(-3 * var(--roll-h))); animation-timing-function: step-end; }
   15.51%, 36% { transform: translateY(0); }
   40.5%, 86% { transform: translateY(calc(-1 * var(--roll-h))); }
   90.5%, 100% { transform: translateY(calc(-2 * var(--roll-h))); }
 }
 @keyframes rv-roll-0011 {
   0%, 11% { transform: translateY(calc(-1 * var(--roll-h))); }
-  15.5% { transform: translateY(calc(-2 * var(--roll-h))); }
+  15.5% { transform: translateY(calc(-2 * var(--roll-h))); animation-timing-function: step-end; }
   15.51%, 61% { transform: translateY(0); }
   65.5%, 100% { transform: translateY(calc(-1 * var(--roll-h))); }
 }
