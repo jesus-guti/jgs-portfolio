@@ -10,7 +10,7 @@ type MockFigureProperties = {
 };
 
 /**
- * Same frame as `CaseStudyFigure`, holding a vector mock instead of a capture.
+ * Holds a vector mock instead of a capture; the mock draws its own window frame.
  * An animated mock gets a pause switch beside the caption; the figcaption stays
  * the figure's last child and the grid puts the switch on its row.
  */
@@ -24,9 +24,8 @@ export function MockFigure({
       className="mb-8 grid grid-cols-[minmax(0,1fr)_auto] gap-x-4"
       data-motion-scope={pauseLabel ? "" : undefined}
     >
-      <div className="col-span-2 overflow-hidden rounded border border-border-general">
-        {children}
-      </div>
+      {/* The mock draws its own window frame (rely-v2-mock.css, --arc-*) */}
+      <div className="col-span-2">{children}</div>
       {pauseLabel ? (
         <div className="col-start-2 row-start-2 mt-2">
           <MotionToggle label={pauseLabel} />

@@ -101,10 +101,25 @@
   --flow-wire: oklch(0.62 0.016 235);
   --flow-live: var(--success);
 
+  /* Window frame, Arc-like: a tinted ring of its own colour round the whole
+     interface, so it reads as a window on the cream page. The inner radius
+     follows on its own (CSS: outer radius − border = 18 − 7 = 11px). The 1px
+     light hairline outside keeps the edge on a dark page too. */
+  --arc-frame: oklch(0.4 0.035 245);
+  --arc-ring: oklch(1 0 0 / 0.16);
+  --arc-width: 7px;
+  --arc-radius: 18px;
+  --arc-shadow: 0 0 0 1px var(--arc-ring), 0 1px 2px oklch(0.19 0.012 235 / 0.08),
+    0 12px 28px -8px oklch(0.19 0.012 235 / 0.14), 0 36px 72px -18px oklch(0.19 0.012 235 / 0.2);
+
   container: rv-mock / inline-size;
   display: block;
   width: 100%;
+  overflow: hidden;
+  border: var(--arc-width) solid var(--arc-frame);
+  border-radius: var(--arc-radius);
   background: var(--bg-secondary);
+  box-shadow: var(--arc-shadow);
   color: var(--text-primary);
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   font-size: 13px;
@@ -112,9 +127,15 @@
   text-align: left;
 }
 
-/* On the Home stage the stage itself is the one background: the mock adds no
-   second rectangle, its pieces float straight on it. */
-.project-media .mock-rely-v2 {
+/* Phones: a slimmer frame, same 11px inner radius */
+@media (max-width: 479px) {
+  .mock-rely-v2 { --arc-width: 6px; --arc-radius: 17px; }
+}
+
+/* On the Home card the framed mock is the media itself: its stage gives up its
+   grey block and padding, so there is one background inside one frame. */
+.project-media:has(.mock-rely-v2) {
+  padding: 0;
   background: transparent;
 }
 
