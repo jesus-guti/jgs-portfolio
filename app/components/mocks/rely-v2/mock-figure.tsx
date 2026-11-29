@@ -27,11 +27,11 @@ export function MockFigure({
       {/* The mock draws its own window frame (rely-v2-mock.css, --arc-*) */}
       <div className="col-span-2">{children}</div>
       {pauseLabel ? (
-        <div className="col-start-2 row-start-2 mt-2">
+        <div className="col-start-2 row-start-2 mt-5">
           <MotionToggle label={pauseLabel} />
         </div>
       ) : null}
-      <figcaption className="col-start-1 row-start-2 mt-3 text-caption text-text-weak">
+      <figcaption className="col-start-1 row-start-2 mt-6 text-caption text-text-weak">
         {caption}
       </figcaption>
     </figure>

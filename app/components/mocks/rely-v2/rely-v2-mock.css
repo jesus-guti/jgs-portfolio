@@ -106,6 +106,7 @@
      follows on its own (CSS: outer radius − border = 18 − 7 = 11px). The 1px
      light hairline outside keeps the edge on a dark page too. */
   --arc-frame: oklch(0.4 0.035 245);
+  --arc-frame-hover: oklch(0.3 0.04 245);
   --arc-ring: oklch(1 0 0 / 0.16);
   --arc-width: 7px;
   --arc-radius: 18px;
@@ -137,7 +138,15 @@
 .project-media:has(.mock-rely-v2) {
   padding: 0;
   background: transparent;
+  /* The link's focus outline follows the frame's curve */
+  border-radius: 18px;
 }
+@media (max-width: 479px) {
+  .project-media:has(.mock-rely-v2) { border-radius: 17px; }
+}
+/* Hover on the Home card: the frame deepens instead of the whole window fading */
+.mock-rely-v2 { transition: border-color 150ms ease-out; }
+.project-media:hover .mock-rely-v2 { border-color: var(--arc-frame-hover); }
 
 .mock-rely-v2 *,
 .mock-rely-v2 *::before,
