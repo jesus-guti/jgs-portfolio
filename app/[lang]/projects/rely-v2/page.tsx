@@ -99,7 +99,7 @@ export default async function RelyCaseStudyPage({
 
         <div className="mt-16">
           <CaseSectionLabel>{caseCopy.proof}</CaseSectionLabel>
-          <MockFigure caption={rely.figures[OVERLAYS_FIGURE].caption}>
+          <MockFigure caption={rely.figures[OVERLAYS_FIGURE].caption} pauseLabel={mocks.motion.pause}>
             <OverlaysMock
               copy={mocks}
               label={rely.figures[OVERLAYS_FIGURE].alt}

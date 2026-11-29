@@ -6,7 +6,12 @@ type PartKind = InspectionStep["part"];
 
 type IndustrialPartProperties = {
   readonly kind: PartKind;
+  /** A gas pore on the flange face, for the overlays preview (see `flangePore`). */
+  readonly pore?: boolean;
 };
+
+/** Where the pore sits on the 400×300 frame, so its detection box can frame it. */
+export const flangePore = { cx: 266, cy: 152, r: 3.4 } as const;
 
 type Ids = {
   readonly face: string;
@@ -111,7 +116,19 @@ function Bolt({ ids, cx, cy }: { readonly ids: Ids; readonly cx: number; readonl
   );
 }
 
-function Flange({ ids }: { readonly ids: Ids }): JSX.Element {
+/** A pore with volume: a dark crater, its far rim lit, a faint dent around it. */
+function Pore({ ids }: { readonly ids: Ids }): JSX.Element {
+  const { cx, cy, r } = flangePore;
+  return (
+    <g>
+      <circle className="rv-p-dent" cx={cx} cy={cy} filter={`url(#${ids.soft})`} r={r + 2.6} />
+      <circle cx={cx} cy={cy} fill={`url(#${ids.bore})`} r={r} />
+      <circle cx={cx} cy={cy} fill="none" r={r - 0.5} stroke={`url(#${ids.bevelIn})`} strokeWidth="1.2" />
+    </g>
+  );
+}
+
+function Flange({ ids, pore = false }: { readonly ids: Ids; readonly pore?: boolean }): JSX.Element {
   const radius = 92;
   const bolts = [-135, -45, 45, 135].map((degrees) => polar(68, degrees));
   return (
@@ -130,6 +147,7 @@ function Flange({ ids }: { readonly ids: Ids }): JSX.Element {
       {bolts.map(([cx, cy]) => (
         <Hole cx={cx} cy={cy} ids={ids} key={`${cx}`} r={9} />
       ))}
+      {pore ? <Pore ids={ids} /> : null}
       {/* Raised hub */}
       <circle className="rv-p-cast" cx={CX + 3} cy={CY + 4.5} filter={`url(#${ids.soft})`} r="45" />
       <circle cx={CX} cy={CY} fill={`url(#${ids.boss})`} r="44" />
@@ -255,7 +273,7 @@ function Cap({ ids }: { readonly ids: Ids }): JSX.Element {
   );
 }
 
-const parts: Record<PartKind, (properties: { readonly ids: Ids }) => JSX.Element> = {
+const parts: Record<PartKind, (properties: { readonly ids: Ids; readonly pore?: boolean }) => JSX.Element> = {
   flange: Flange,
   plate: Plate,
   washer: Washer,
@@ -264,7 +282,7 @@ const parts: Record<PartKind, (properties: { readonly ids: Ids }) => JSX.Element
 
 // One idea: what the station camera sees, an invented machined part on a lit bench, drawn in vector.
 // The frame is 400×300 (4:3); detection boxes in data.ts use the same units.
-export function IndustrialPart({ kind }: IndustrialPartProperties): JSX.Element {
+export function IndustrialPart({ kind, pore = false }: IndustrialPartProperties): JSX.Element {
   const base = useId().replace(/:/g, "");
   const ids = Object.fromEntries(
     [
@@ -374,7 +392,7 @@ export function IndustrialPart({ kind }: IndustrialPartProperties): JSX.Element 
       <rect fill={`url(#${ids.bench})`} height="300" width="400" />
       <rect className="rv-p-grain" filter={`url(#${ids.grain})`} height="300" mask={`url(#${ids.grainMask})`} width="400" />
 
-      <Part ids={ids} />
+      <Part ids={ids} pore={pore} />
     </svg>
   );
 }

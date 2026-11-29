@@ -82,14 +82,6 @@
   --node-segmentation: #0d9488;
   --node-beacon: #e6a817;
 
-  /* Invented part, drawn in steel greys */
-  --part-light: oklch(0.86 0.006 235);
-  --part-mid: oklch(0.72 0.008 235);
-  --part-dark: oklch(0.52 0.01 235);
-  --part-shadow: oklch(0.32 0.012 235);
-  --part-bore: oklch(0.2 0.01 235);
-  --part-bench: oklch(0.42 0.012 235);
-
   /* Machined steel for the camera frames (industrial-part.tsx) */
   --metal-0: oklch(0.96 0.004 240);
   --metal-1: oklch(0.83 0.006 240);
@@ -150,28 +142,6 @@
   width: 100%;
   height: 100%;
 }
-.mock-rely-v2 .rv-part-bench { fill: var(--part-bench); }
-.mock-rely-v2 .rv-part-rail { fill: var(--part-shadow); opacity: 0.45; }
-.mock-rely-v2 .rv-part-shadow { fill: var(--part-shadow); opacity: 0.55; }
-.mock-rely-v2 .rv-part-plate { stroke: var(--part-dark); stroke-width: 1; }
-.mock-rely-v2 .rv-part-hub { stroke: var(--part-dark); stroke-width: 1; }
-.mock-rely-v2 .rv-part-ring { fill: none; stroke: var(--part-light); stroke-width: 2; opacity: 0.7; }
-.mock-rely-v2 .rv-part-bore { fill: var(--part-bore); }
-.mock-rely-v2 .rv-part-pore { fill: var(--part-shadow); opacity: 0.85; }
-.mock-rely-v2 .rv-part-hole { fill: var(--part-shadow); }
-.mock-rely-v2 .rv-part-brush { stroke: var(--part-light); stroke-width: 0.6; opacity: 0.35; }
-.mock-rely-v2 .rv-stop-light { stop-color: var(--part-light); }
-.mock-rely-v2 .rv-stop-mid { stop-color: var(--part-mid); }
-.mock-rely-v2 .rv-stop-dark { stop-color: var(--part-dark); }
-.mock-rely-v2 .rv-part-boss { fill: var(--part-mid); stroke: var(--part-dark); stroke-width: 1; }
-.mock-rely-v2 .rv-part-crack {
-  fill: none;
-  stroke: var(--part-bore);
-  stroke-width: 2;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-
 /* Industrial parts (industrial-part.tsx): turned and ground steel under a ring
    light. Stops take their colour here; their opacity stays in the SVG. */
 .mock-rely-v2 .rv-s-m0 { stop-color: var(--metal-0); }
@@ -192,6 +162,7 @@
 .mock-rely-v2 .rv-p-sheen-hi { fill: var(--spec); opacity: 0.5; }
 .mock-rely-v2 .rv-p-sheen-lo { fill: var(--spec); opacity: 0.18; }
 .mock-rely-v2 .rv-p-sheen-dim { fill: var(--shade); opacity: 0.12; }
+.mock-rely-v2 .rv-p-dent { fill: var(--shade); opacity: 0.28; }
 .mock-rely-v2 .rv-p-glint { fill: var(--spec); opacity: 0.8; }
 .mock-rely-v2 .rv-p-wall { fill: none; stroke: var(--spec); stroke-width: 1.4; stroke-linecap: round; opacity: 0.28; }
 .mock-rely-v2 .rv-p-brush { fill: var(--spec); opacity: 0.22; }
@@ -215,27 +186,6 @@
 
 .mock-rely-v2 .rv-logo-ink { fill: var(--logo-ink); }
 .mock-rely-v2 .rv-logo-accent { fill: var(--logo-accent); }
-
-/* Detection box over the image (preview-detection-overlay) */
-.mock-rely-v2 .rv-box {
-  position: absolute;
-  border: 2px solid var(--success);
-  border-radius: 2px;
-}
-.mock-rely-v2 .rv-box-label {
-  position: absolute;
-  left: -2px;
-  bottom: 100%;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35em;
-  padding: 1px 6px;
-  white-space: nowrap;
-  font-size: 12px;
-  line-height: 16px;
-  background: var(--success-strong);
-  color: var(--success-foreground);
-}
 
 /* ───────────────────────── Shared: inspection cycle ─────────────────────────
    Four parts, 2.5s each (10s loop). Slot 0 is the static frame: with reduced
@@ -1459,45 +1409,80 @@
 .mock-rely-v2 .ov-image {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   border-radius: 0.5rem;
   overflow: hidden;
-  background: var(--part-bench);
+  background: var(--bench-0);
 }
-.mock-rely-v2 .ov-roi {
+
+/* Overlay boxes (detection-overlay-seam): ROI dashed in info, the defect solid
+   in danger, the operator's box dashed in warning. Each draws through its mask. */
+.mock-rely-v2 .ov-boxes {
   position: absolute;
-  inset: 8%;
-  border: 2px dashed var(--info);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
-.mock-rely-v2 .ov-roi .rv-box-label {
-  top: auto;
-  bottom: -2px;
-  left: auto;
-  right: -2px;
-  background: var(--info-strong);
-  color: var(--neutral-50);
+.mock-rely-v2 .ov-box { fill: none; stroke-width: 1.6; }
+.mock-rely-v2 .ov-box[data-box="roi"] { stroke: var(--info); stroke-dasharray: 6 4; }
+.mock-rely-v2 .ov-box[data-box="defect"] { stroke: var(--danger); }
+.mock-rely-v2 .ov-box[data-box="human"] { stroke: var(--warning); stroke-dasharray: 5 3; }
+.mock-rely-v2 .ov-draw {
+  fill: none;
+  stroke: var(--spec);
+  stroke-width: 8;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
 }
-.mock-rely-v2 .ov-defect {
-  left: 63%;
-  top: 43%;
-  width: 9%;
-  height: 14%;
-  border-color: var(--danger);
+.mock-rely-v2 .ov-label {
+  position: absolute;
+  padding: 3px 8px;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 1;
 }
-.mock-rely-v2 .ov-defect .rv-box-label { background: var(--danger-strong); color: var(--danger-foreground); }
-.mock-rely-v2 .ov-human {
-  /* Frames the bottom-left bolt hole (140, 185 on the 400×250 drawing) */
-  left: 30.5%;
-  top: 66.8%;
-  width: 9%;
-  height: 14.4%;
-  border: 2px dashed var(--warning);
+.mock-rely-v2 .ov-label[data-place="above"] { transform: translate(-1px, -100%); }
+.mock-rely-v2 .ov-label[data-place="below"] { transform: translate(-1px, 1px); }
+.mock-rely-v2 .ov-label[data-place="inside-end"] { transform: translate(-2px, -2px); }
+.mock-rely-v2 .ov-label[data-box="roi"] { background: var(--info-strong); color: var(--neutral-50); }
+.mock-rely-v2 .ov-label[data-box="defect"] { background: var(--danger-strong); color: var(--danger-foreground); }
+.mock-rely-v2 .ov-label[data-box="human"] { background: var(--warning-strong); color: var(--neutral-50); }
+
+/* Drawn box by box on an 8s loop (1% = 80ms): the ROI first, the pore 0.5s
+   later, the operator's box at 0.9s; each label rises once its box is closed;
+   everything fades out together at the end and draws again. */
+.mock-rely-v2 [data-box="roi"] { --ov-d: 0s; }
+.mock-rely-v2 [data-box="defect"] { --ov-d: 0.5s; }
+.mock-rely-v2 [data-box="human"] { --ov-d: 0.9s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mock-rely-v2 .ov-draw {
+    animation: rv-ov-draw 8s cubic-bezier(0.33, 1, 0.68, 1) infinite both;
+    animation-delay: var(--ov-d);
+  }
+  .mock-rely-v2 .ov-box {
+    animation: rv-ov-hold 8s ease-in-out infinite both;
+    animation-delay: var(--ov-d);
+  }
+  .mock-rely-v2 .ov-label {
+    animation: rv-ov-label 8s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+    animation-delay: var(--ov-d);
+  }
 }
-.mock-rely-v2 .ov-human .rv-box-label {
-  top: 100%;
-  bottom: auto;
-  background: var(--warning-strong);
-  color: var(--neutral-50);
+
+@keyframes rv-ov-draw {
+  0%, 3% { stroke-dashoffset: 1; }
+  10%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes rv-ov-hold {
+  0%, 88% { opacity: 1; }
+  93%, 100% { opacity: 0; }
+}
+@keyframes rv-ov-label {
+  0%, 10% { opacity: 0; translate: 0 4px; }
+  13.5%, 88% { opacity: 1; translate: 0 0; }
+  93%, 100% { opacity: 0; translate: 0 0; }
 }
 
 .mock-rely-v2 .ov-settings {
