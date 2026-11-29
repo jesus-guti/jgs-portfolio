@@ -1,5 +1,5 @@
 /* Rely v2 mocks. Tokens copied from hub/ui/src/styles/design-tokens.css
-   (light mode) and scoped to `.mock-rely-v2`, so nothing leaks into the
+   (light mode by default, `.dark` under `html.dark`) and scoped to `.mock-rely-v2`, so nothing leaks into the
    portfolio. Each mock sizes itself with container queries: the same piece
    fits the 1072px case column, the Home card and a 375px phone. */
 
@@ -106,6 +106,57 @@
   line-height: 1.4;
   text-align: left;
 }
+
+/* Dark: the product's `.dark` tokens (design-tokens.css), behind the document's
+   single dark signal, `html.dark`. The portfolio is light, so this stays off.
+   The robot's bezel and CRT glass are hardware and stay dark in both themes.
+   The -strong tones exist only to reach AA on the light canvas; on the dark
+   canvas the product's base tone already reads, so they take it. */
+:root.dark .mock-rely-v2 {
+  --bg-primary: oklch(0.17 0.023 235.5);
+  --bg-secondary: oklch(0.205 0.027 235.5);
+  --bg-tertiary: oklch(0.25 0.03 235.5);
+  --bg-quaternary: oklch(0.298 0.032 235.5);
+  --text-primary: var(--neutral-50);
+  --text-secondary: oklch(0.82 0.012 235);
+  --text-tertiary: oklch(0.62 0.014 235);
+  --border-primary: oklch(0.38 0.03 235.5);
+  --border-secondary: oklch(0.32 0.025 235.5);
+  --border-tertiary: oklch(0.27 0.02 235.5);
+  --brand: oklch(0.78 0.075 235.5);
+  --brand-foreground: oklch(0.128 0.015 235.5);
+  --brand-subtle: oklch(0.265 0.034 235.5);
+  --success: oklch(0.76 0.13 155);
+  --success-strong: var(--success);
+  --success-foreground: oklch(0.18 0.02 155);
+  --success-subtle: oklch(0.32 0.062 155);
+  --success-subtle-foreground: oklch(0.88 0.075 155);
+  --warning: oklch(0.83 0.15 60);
+  --warning-strong: var(--warning);
+  --warning-subtle: oklch(0.35 0.08 60);
+  --warning-subtle-foreground: oklch(0.91 0.105 60);
+  --danger: oklch(0.715 0.18 25);
+  --danger-foreground: oklch(0.18 0.02 25);
+  --danger-strong: var(--danger);
+  --danger-subtle: oklch(0.34 0.11 25);
+  --danger-subtle-foreground: oklch(0.89 0.08 25);
+  --info: oklch(0.745 0.14 245);
+  --info-strong: var(--info);
+  --info-subtle: oklch(0.33 0.085 245);
+  --info-subtle-foreground: oklch(0.89 0.075 245);
+  --info-foreground: oklch(0.18 0.02 245);
+  --warning-foreground: oklch(0.22 0.04 55);
+  --surface-flow-node: oklch(0.187 0.025 235.5);
+  --recipe-flow-node-pastel-mix: #2a2e34;
+  --elevation-soft: 0 1px 2px oklch(0.02 0 0 / 0.32), 0 12px 28px oklch(0.02 0 0 / 0.22);
+  --elevation-elevated: 0 2px 6px oklch(0.02 0 0 / 0.26), 0 18px 44px oklch(0.02 0 0 / 0.32);
+  --elevation-floating: 0 10px 24px oklch(0.02 0 0 / 0.28), 0 28px 68px oklch(0.02 0 0 / 0.38);
+  /* public/rely_logo_white.svg: white ink, same orange square. */
+  --logo-ink: white;
+}
+/* On the lighter dark tones the overlay labels take the product's dark ink. */
+:root.dark .mock-rely-v2 .ov-roi .rv-box-label { color: var(--info-foreground); }
+:root.dark .mock-rely-v2 .ov-human .rv-box-label { color: var(--warning-foreground); }
 
 /* On the Home stage it sits like the other project media (globals .project-media img). */
 .project-media .mock-rely-v2 {
@@ -1195,7 +1246,7 @@
   width: 34px;
   height: 20px;
   border-radius: 999px;
-  background: var(--neutral-300);
+  background: var(--border-primary);
 }
 .mock-rely-v2 .ov-switch::after {
   content: "";
@@ -1251,7 +1302,7 @@
 .mock-rely-v2 .an-kpi-note { color: var(--text-tertiary); font-size: 12px; }
 .mock-rely-v2 .an-kpi-value-danger { color: var(--danger-strong); }
 .mock-rely-v2 .an-ring { width: 64px; height: 64px; flex-shrink: 0; transform: rotate(-90deg); }
-.mock-rely-v2 .an-ring-track { fill: none; stroke: var(--neutral-300); stroke-width: 7; }
+.mock-rely-v2 .an-ring-track { fill: none; stroke: var(--border-primary); stroke-width: 7; }
 .mock-rely-v2 .an-ring-value { fill: none; stroke: var(--success); stroke-width: 5; }
 .mock-rely-v2 .an-chart { padding: 14px; }
 .mock-rely-v2 .an-chart-head {

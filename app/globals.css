@@ -67,6 +67,9 @@ html[data-theme="apple"] {
   --font-rounded: var(--font-m-plus-rounded-1c);
 }
 
+/* The site is light. If it ever turns dark, add the class `dark` to <html>: it is
+   the single signal the product mocks (app/components/mocks) follow to switch to
+   each product's own dark tokens. `data-theme` is typography only. */
 html {
   color-scheme: light;
   scrollbar-color: var(--color-border-general) var(--color-surface-root);

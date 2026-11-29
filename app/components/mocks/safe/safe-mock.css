@@ -3,6 +3,7 @@
  * safe-app (origin/dev 93719523): src/styles/globals.css, tailwind.config.ts,
  * src/components/charts/lib/charts.utils.ts (graphicsColors) and the Tremor
  * chart colours. See the encargo's evidencia/fuentes.md for the mapping.
+ * Light by default; the product's `.dark` applies under `html.dark`.
  */
 .mock-safe {
   --safe-background: hsl(0 0% 98.43%);
@@ -37,6 +38,25 @@
   line-height: 1.4;
   -webkit-font-smoothing: antialiased;
 }
+
+/*
+ * Dark: the product's `.dark` tokens (globals.css), behind the document's
+ * single dark signal, `html.dark`. The portfolio is light, so this stays off.
+ * Series and band colours are the same literals in both product themes.
+ */
+:root.dark .mock-safe {
+  --safe-background: hsl(225 6.06% 12.94%);
+  --safe-foreground: hsl(0 0% 100%);
+  --safe-secondary: hsl(220 10% 16%);
+  --safe-muted: hsl(222 10% 19.61%);
+  --safe-muted-foreground: hsl(228 2% 63%);
+  --safe-border: hsl(225 10% 24%);
+  --safe-primary: hsl(22.03 95.95% 48.43%);
+  --safe-destructive: hsl(9 92% 57%);
+  --safe-chart-1: hsl(38 80% 60%);
+}
+/* Dark --primary-foreground: dark ink on the orange button. */
+:root.dark .mock-safe .ms-btn-primary { color: hsl(225 6% 13%); }
 
 /* ---- Edit bar (charts-header.tsx + layout-selector + layout-controller) ---- */
 
