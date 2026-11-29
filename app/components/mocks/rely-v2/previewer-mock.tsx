@@ -64,8 +64,8 @@ function Roll({
   return (
     <span className={`pv-roll ${className}`}>
       <span className="pv-roll-stack" data-roll={pattern}>
-        {stack.map((value) => (
-          <span className="pv-roll-item" key={value}>
+        {stack.map((value, index) => (
+          <span className="pv-roll-item" key={index}>
             {value}
           </span>
         ))}

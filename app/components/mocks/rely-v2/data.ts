@@ -114,6 +114,9 @@ export function rollOf<T>(values: readonly T[]): {
     if (stack.at(-1) !== value) stack.push(value);
     return stack.length - 1;
   });
+  // Closing the loop rolls forward onto a copy of the first value, then
+  // swaps to the identical original: an odometer reset, never a roll back.
+  if (stack.length > 1) stack.push(stack[0]);
   return { stack, pattern: indexes.join("") };
 }
 
