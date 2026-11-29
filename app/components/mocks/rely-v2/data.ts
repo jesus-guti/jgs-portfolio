@@ -63,7 +63,7 @@ export const inspectionCycle: readonly InspectionStep[] = [
     part: "flange",
     verdict: "OK",
     inspectionId: "a7c3-91f0",
-    counts: { total: 1284, ok: 1251, ko: 21, rework: 12 },
+    counts: { total: 1, ok: 1, ko: 0, rework: 0 },
     detections: [
       { className: "flange", x: 104, y: 54, width: 192, height: 192, confidence: 0.98, verdict: "pass" },
       { className: "hole", x: 236, y: 90, width: 24, height: 24, confidence: 0.97, verdict: "pass" },
@@ -73,7 +73,7 @@ export const inspectionCycle: readonly InspectionStep[] = [
     part: "plate",
     verdict: "OK",
     inspectionId: "b2e8-04d7",
-    counts: { total: 1285, ok: 1252, ko: 21, rework: 12 },
+    counts: { total: 2, ok: 2, ko: 0, rework: 0 },
     detections: [
       { className: "plate", x: 54, y: 89, width: 292, height: 122, confidence: 0.96, verdict: "pass" },
       { className: "slot", x: 226, y: 132, width: 80, height: 36, confidence: 0.94, verdict: "pass" },
@@ -83,7 +83,7 @@ export const inspectionCycle: readonly InspectionStep[] = [
     part: "washer",
     verdict: "KO",
     inspectionId: "c915-7a2e",
-    counts: { total: 1286, ok: 1252, ko: 22, rework: 12 },
+    counts: { total: 3, ok: 2, ko: 1, rework: 0 },
     detections: [
       { className: "washer", x: 106, y: 56, width: 188, height: 188, confidence: 0.95, verdict: "pass" },
       { className: "crack", x: 226, y: 102, width: 48, height: 36, confidence: 0.91, verdict: "fail" },
@@ -93,13 +93,30 @@ export const inspectionCycle: readonly InspectionStep[] = [
     part: "cap",
     verdict: "OK",
     inspectionId: "d40b-e63c",
-    counts: { total: 1287, ok: 1253, ko: 22, rework: 12 },
+    counts: { total: 4, ok: 3, ko: 1, rework: 0 },
     detections: [
       { className: "cap", x: 108, y: 58, width: 184, height: 184, confidence: 0.97, verdict: "pass" },
       { className: "thread", x: 172, y: 122, width: 56, height: 56, confidence: 0.93, verdict: "pass" },
     ],
   },
 ];
+
+/**
+ * A batch counter: counts since the batch was reset, so it only goes up
+ * within a batch. The stack starts at zero; when the loop closes a new batch
+ * starts and the counter visibly returns to zero (`rv-count-*` in the CSS).
+ */
+export function counterOf(values: readonly number[]): {
+  readonly stack: readonly number[];
+  readonly pattern: string;
+} {
+  const stack: number[] = [0];
+  const indexes = values.map((value) => {
+    if (stack.at(-1) !== value) stack.push(value);
+    return stack.length - 1;
+  });
+  return { stack, pattern: indexes.join("") };
+}
 
 /**
  * A value that changes with the cycle, reduced to the distinct values it

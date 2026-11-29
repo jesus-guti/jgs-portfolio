@@ -17,6 +17,7 @@ import {
   formatConfidence,
   formatInteger,
   inspectionCycle,
+  counterOf,
   rollOf,
   station,
   type InspectionDetection,
@@ -67,6 +68,22 @@ function Roll({
         {stack.map((value, index) => (
           <span className="pv-roll-item" key={index}>
             {value}
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+}
+
+/** A batch counter: rolls up with each verdict, back to zero when a new batch starts (`rv-count-*`). */
+function Count({ values, locale }: { readonly values: readonly number[]; readonly locale: Locale }): JSX.Element {
+  const { stack, pattern } = counterOf(values);
+  return (
+    <span className="pv-roll pv-metric-value rv-mono">
+      <span className="pv-roll-stack" data-count={pattern}>
+        {stack.map((value) => (
+          <span className="pv-roll-item" key={value}>
+            {formatInteger(locale, value)}
           </span>
         ))}
       </span>
@@ -139,17 +156,15 @@ export function PreviewerMock({
                       viewBox="0 0 400 300"
                     >
                       {step.detections.map((box, index) => (
-                        <rect
+                        <g
                           className="pv-box"
                           data-box={index}
                           data-verdict={box.verdict}
-                          height={box.height}
                           key={box.className}
-                          pathLength={1}
-                          width={box.width}
-                          x={box.x}
-                          y={box.y}
-                        />
+                        >
+                          <rect className="rv-box-outline" height={box.height} pathLength={1} width={box.width} x={box.x} y={box.y} />
+                          <rect className="rv-box-color" height={box.height} pathLength={1} width={box.width} x={box.x} y={box.y} />
+                        </g>
                       ))}
                     </svg>
                     {step.detections.map((box, index) => (
@@ -234,11 +249,11 @@ export function PreviewerMock({
 
                 <div className="pv-summary">
                   <div className="pv-tabs">
-                    <span className="pv-tab" data-active="">
-                      {preview.tabs.today}
-                    </span>
+                    <span className="pv-tab">{preview.tabs.today}</span>
                     <span className="pv-tab">{preview.tabs.lastHour}</span>
-                    <span className="pv-tab">{preview.tabs.sinceReset}</span>
+                    <span className="pv-tab" data-active="">
+                      {preview.tabs.sinceReset}
+                    </span>
                   </div>
                   <div className="pv-metrics">
                     {countKeys.map((key) => (
@@ -263,12 +278,13 @@ export function PreviewerMock({
                             <span className="pv-dot" data-metric={key} />
                           )}
                           {countLabels[key]}
+                          {key === "total" ? (
+                            <span className="pv-new-batch">{preview.newBatch}</span>
+                          ) : null}
                         </span>
-                        <Roll
-                          className="pv-metric-value rv-mono"
-                          values={inspectionCycle.map((step) =>
-                            formatInteger(locale, step.counts[key]),
-                          )}
+                        <Count
+                          locale={locale}
+                          values={inspectionCycle.map((step) => step.counts[key])}
                         />
                       </div>
                     ))}
@@ -291,32 +307,6 @@ export function PreviewerMock({
                     {stat.value}
                   </span>
                 </span>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Level 2, outside the window and over it: the history; each new part enters at the top and pushes the rest down */}
-        <div className="pv-float pv-history">
-          <div className="pv-float-head">{preview.history.title}</div>
-          <div className="pv-history-cols">
-            <span>{preview.history.id}</span>
-            <span>{preview.history.recipe}</span>
-            <span>{preview.history.result}</span>
-          </div>
-          <div className="pv-history-window">
-            <div className="pv-history-list">
-              {[...historyRows, ...historyRows].map((step, index) => (
-                <div
-                  className="pv-history-row"
-                  key={`${step.inspectionId}-${index}`}
-                >
-                  <span className="rv-mono">{step.inspectionId}</span>
-                  <span className="pv-history-recipe">{station.recipe}</span>
-                  <span className="pv-badge" data-verdict={step.verdict}>
-                    {verdictLabel(step.verdict)}
-                  </span>
-                </div>
               ))}
             </div>
           </div>
@@ -359,6 +349,32 @@ export function PreviewerMock({
                 </div>
               </dl>
             ))}
+          </div>
+        </div>
+
+        {/* Level 2, outside the window and over it: the history; each new part enters at the top and pushes the rest down */}
+        <div className="pv-float pv-history">
+          <div className="pv-float-head">{preview.history.title}</div>
+          <div className="pv-history-cols">
+            <span>{preview.history.id}</span>
+            <span>{preview.history.recipe}</span>
+            <span>{preview.history.result}</span>
+          </div>
+          <div className="pv-history-window">
+            <div className="pv-history-list">
+              {[...historyRows, ...historyRows].map((step, index) => (
+                <div
+                  className="pv-history-row"
+                  key={`${step.inspectionId}-${index}`}
+                >
+                  <span className="rv-mono">{step.inspectionId}</span>
+                  <span className="pv-history-recipe">{station.recipe}</span>
+                  <span className="pv-badge" data-verdict={step.verdict}>
+                    {verdictLabel(step.verdict)}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>

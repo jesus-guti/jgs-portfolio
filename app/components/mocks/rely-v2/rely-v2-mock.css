@@ -131,10 +131,10 @@
   .mock-rely-v2 { --arc-width: 6px; --arc-radius: 17px; }
 }
 
-/* The previewer is a stage, not a window: its light background is the one
-   background, the frame goes round the app inside it (.pv-window) and the
-   floating cards stay outside the frame, over it. */
+/* The page background reaches the station frame and its floating cards. */
 .mock-rely-v2.rv-stage {
+  overflow: visible;
+  background: transparent;
   border: 0;
   border-radius: 12px;
   box-shadow: none;
@@ -149,9 +149,6 @@
   border-radius: 12px;
 }
 /* Hover on the Home card: the window's frame deepens instead of everything fading */
-@media (prefers-reduced-motion: no-preference) {
-  .mock-rely-v2 .pv-window { transition: border-color 150ms ease-out; }
-}
 .project-media:hover .pv-window { border-color: var(--arc-frame-hover); }
 
 .mock-rely-v2 *,
@@ -283,6 +280,18 @@
   .mock-rely-v2 .pv-line[data-line="2"] { animation-delay: calc(var(--d) + var(--t0) + 160ms); }
 
   /* Odometer values: each roll pattern names the stack index per step */
+  .mock-rely-v2 .pv-roll-stack[data-count],
+  .mock-rely-v2 .pv-new-batch {
+    animation-duration: 10s;
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+    animation-delay: var(--t0);
+  }
+  .mock-rely-v2 .pv-roll-stack[data-count="1234"] { animation-name: rv-count-total; }
+  .mock-rely-v2 .pv-roll-stack[data-count="1223"] { animation-name: rv-count-ok; }
+  .mock-rely-v2 .pv-roll-stack[data-count="0011"] { animation-name: rv-count-ko; }
+  .mock-rely-v2 .pv-new-batch { animation-name: rv-new-batch; }
+
   .mock-rely-v2 .pv-roll-stack[data-roll="0123"] { animation: rv-roll-0123 10s cubic-bezier(0.65, 0, 0.35, 1) infinite both; animation-delay: var(--t0); }
   .mock-rely-v2 .pv-roll-stack[data-roll="0112"] { animation: rv-roll-0112 10s cubic-bezier(0.65, 0, 0.35, 1) infinite both; animation-delay: var(--t0); }
   .mock-rely-v2 .pv-roll-stack[data-roll="0011"] { animation: rv-roll-0011 10s cubic-bezier(0.65, 0, 0.35, 1) infinite both; animation-delay: var(--t0); }
@@ -361,6 +370,32 @@
   15.51%, 61% { transform: translateY(0); }
   65.5%, 100% { transform: translateY(calc(-1 * var(--roll-h))); }
 }
+/* Reset the previous batch at the verdict boundary. Then count the first
+   result of the new batch while the reset label is visible. */
+@keyframes rv-count-total {
+  0%, 11% { transform: translateY(calc(-4 * var(--roll-h))); animation-timing-function: step-end; }
+  11.01%, 12% { transform: translateY(0); }
+  15.5%, 36% { transform: translateY(calc(-1 * var(--roll-h))); }
+  40.5%, 61% { transform: translateY(calc(-2 * var(--roll-h))); }
+  65.5%, 86% { transform: translateY(calc(-3 * var(--roll-h))); }
+  90.5%, 100% { transform: translateY(calc(-4 * var(--roll-h))); }
+}
+@keyframes rv-count-ok {
+  0%, 11% { transform: translateY(calc(-3 * var(--roll-h))); animation-timing-function: step-end; }
+  11.01%, 12% { transform: translateY(0); }
+  15.5%, 36% { transform: translateY(calc(-1 * var(--roll-h))); }
+  40.5%, 86% { transform: translateY(calc(-2 * var(--roll-h))); }
+  90.5%, 100% { transform: translateY(calc(-3 * var(--roll-h))); }
+}
+@keyframes rv-count-ko {
+  0%, 11% { transform: translateY(calc(-1 * var(--roll-h))); animation-timing-function: step-end; }
+  11.01%, 61% { transform: translateY(0); }
+  65.5%, 100% { transform: translateY(calc(-1 * var(--roll-h))); }
+}
+@keyframes rv-new-batch {
+  0%, 11%, 26%, 100% { opacity: 0; }
+  11.01%, 23% { opacity: 1; }
+}
 @keyframes rv-active-1101 {
   0%, 61% { opacity: 1; }
   66%, 86% { opacity: 0; }
@@ -412,7 +447,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  /* Narrow: room at the bottom for the history to overlap the frame, not the telemetry */
+  /* Narrow: room at the bottom for detections to overlap the frame, not the telemetry */
   padding: 10px 10px 18px;
   border: var(--arc-width) solid var(--arc-frame);
   border-radius: var(--arc-radius);
@@ -520,10 +555,23 @@
 .mock-rely-v2 .pv-box {
   fill: none;
   stroke: var(--success);
-  /* 400×300 units, drawn 4:3 like the frame: 1.6 units ≈ 2.5px at 620px wide */
-  stroke-width: 1.6;
+  stroke-width: 2;
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
+}
+/* The opaque backing creates an edge against the metal while preserving
+   the contrast between the semantic color and the dark outline. */
+.mock-rely-v2 .ov-box .rv-box-outline,
+.mock-rely-v2 .ov-box .rv-box-color {
+  vector-effect: non-scaling-stroke;
+}
+.mock-rely-v2 .rv-box-outline {
+  stroke: #101419;
+  stroke-width: 4;
+}
+@container rv-mock (max-width: 479px) {
+  .mock-rely-v2 .pv-box { stroke-width: 3; }
+  .mock-rely-v2 .pv-box .rv-box-outline { stroke-width: 6; }
 }
 .mock-rely-v2 .pv-box[data-verdict="fail"] { stroke: var(--danger); }
 .mock-rely-v2 .pv-box-label {
@@ -603,6 +651,14 @@
 }
 .mock-rely-v2 .pv-roll-stack { display: flex; flex-direction: column; }
 .mock-rely-v2 .pv-roll-item { display: block; height: var(--roll-h); white-space: nowrap; }
+
+.mock-rely-v2 .pv-roll-stack[data-count^="1"] {
+  transform: translateY(calc(-1 * var(--roll-h)));
+}
+.mock-rely-v2 .pv-new-batch {
+  margin-inline-start: auto;
+  opacity: 0;
+}
 
 /* Summary (station-preview-summary-section): tabs, then the 2-column metrics */
 .mock-rely-v2 .pv-summary {
@@ -766,7 +822,7 @@
 
 .mock-rely-v2 .pv-history {
   z-index: 2;
-  margin: -12px 28px 0 0;
+  margin: 8px 28px 0 0;
   padding-bottom: 24px;
   box-shadow: var(--depth-2);
 }
@@ -808,7 +864,7 @@
 
 .mock-rely-v2 .pv-detect {
   z-index: 3;
-  margin: -20px 0 0 28px;
+  margin: -12px 0 0 28px;
   box-shadow: var(--depth-3);
 }
 .mock-rely-v2 .pv-detect-body { display: grid; padding: 8px 16px 12px; }
@@ -1527,7 +1583,7 @@
   height: 100%;
   overflow: visible;
 }
-.mock-rely-v2 .ov-box { fill: none; stroke-width: 1.6; }
+.mock-rely-v2 .ov-box { fill: none; stroke-width: 2; }
 .mock-rely-v2 .ov-box[data-box="roi"] { stroke: var(--info); stroke-dasharray: 6 4; }
 .mock-rely-v2 .ov-box[data-box="defect"] { stroke: var(--danger); }
 .mock-rely-v2 .ov-box[data-box="human"] { stroke: var(--warning); stroke-dasharray: 5 3; }

@@ -399,7 +399,8 @@
         "detections": "Detections",
         "verdict": "Verdict",
         "help": "Guide",
-        "batch": "Batch"
+        "batch": "Batch",
+        "newBatch": "New batch"
       },
       "flow": {
         "undeployed": "Not deployed",

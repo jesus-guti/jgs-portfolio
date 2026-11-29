@@ -145,7 +145,7 @@ function Flange({ ids, pore = false }: { readonly ids: Ids; readonly pore?: bool
       <circle cx={CX} cy={CY} fill="none" r={radius - 1.2} stroke={`url(#${ids.bevel})`} strokeWidth="2.4" />
       <circle className="rv-p-edge" cx={CX} cy={CY} r={radius} />
       {bolts.map(([cx, cy]) => (
-        <Hole cx={cx} cy={cy} ids={ids} key={`${cx}`} r={9} />
+        <Hole cx={cx} cy={cy} ids={ids} key={`${cx}-${cy}`} r={9} />
       ))}
       {pore ? <Pore ids={ids} /> : null}
       {/* Raised hub */}

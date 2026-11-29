@@ -403,7 +403,8 @@
         "detections": "Detecciones",
         "verdict": "Veredicto",
         "help": "Guía",
-        "batch": "Lote"
+        "batch": "Lote",
+        "newBatch": "Tanda nueva"
       },
       "flow": {
         "undeployed": "Sin desplegar",

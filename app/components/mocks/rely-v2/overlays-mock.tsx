@@ -94,16 +94,15 @@ export function OverlaysMock({ copy, label, locale }: OverlaysMockProperties): J
                 ))}
               </defs>
               {boxes.map((box) => (
-                <rect
+                <g
                   className="ov-box"
                   data-box={box.key}
-                  height={box.height}
                   key={box.key}
                   mask={`url(#${base}-${box.key})`}
-                  width={box.width}
-                  x={box.x}
-                  y={box.y}
-                />
+                >
+                  <rect className="rv-box-outline" height={box.height} width={box.width} x={box.x} y={box.y} />
+                  <rect className="rv-box-color" height={box.height} width={box.width} x={box.x} y={box.y} />
+                </g>
               ))}
             </svg>
             {boxes.map((box) => (
