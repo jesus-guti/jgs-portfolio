@@ -387,6 +387,38 @@
     box-shadow: none;
 }
 
+/* The Home page scrolls past the cromo: a vertical swipe scrolls it; a mouse still tilts it. */
+.project-media .cromo-rotator {
+    touch-action: pan-y;
+}
+
+/* Streak data stays legible at Home size (11px floor); tighter padding and tracking
+   keep "LOADZONE" and the day count whole beside the team name on a 272px phone. */
+.project-media .cromo-chip {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+.project-media .cromo-chip > span:not([aria-hidden]) {
+    padding-inline: 0.25rem;
+}
+
+.project-media .cromo-chip > span[aria-hidden] {
+    width: 0.5rem;
+}
+
+/* On narrow phones the team name drops below the chip before the day count truncates. */
+.project-media .cromo-chip-row {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.375rem;
+}
+
+/* The cromo tilts but does not click. */
+.project-media .cromo-rotator {
+    cursor: default;
+}
+
 .player-phone-home {
     width: 6.5rem;
     height: 0.28rem;

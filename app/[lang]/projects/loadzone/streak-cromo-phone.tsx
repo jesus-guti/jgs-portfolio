@@ -229,7 +229,7 @@ export function StreakCromoCard({
                         />
                       </div>
                     </div>
-                    <div className="flex items-center justify-between">
+                    <div className="cromo-chip-row flex items-center justify-between">
                       <div className="cromo-chip flex w-fit min-w-24 items-stretch overflow-hidden rounded-[4px] border border-current text-[0.45rem] font-bold uppercase tracking-[0.08em] opacity-80">
                         <span className="relative z-[1] shrink-0 px-1.5 py-1">
                           LOADZONE
