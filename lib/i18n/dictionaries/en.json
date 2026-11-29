@@ -386,8 +386,8 @@
         },
         "tabs": {
           "today": "Today",
-          "lastHour": "Last hour",
-          "sinceReset": "Since reset"
+          "lastHour": "1 h",
+          "sinceReset": "Reset"
         },
         "defects": "Defects",
         "history": {

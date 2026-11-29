@@ -101,17 +101,15 @@
   --flow-wire: oklch(0.62 0.016 235);
   --flow-live: var(--success);
 
-  /* Window frame, Arc-like: a tinted ring of its own colour round the whole
-     interface, so it reads as a window on the cream page. The inner radius
-     follows on its own (CSS: outer radius − border = 18 − 7 = 11px). The 1px
-     light hairline outside keeps the edge on a dark page too. */
-  --arc-frame: oklch(0.4 0.035 245);
-  --arc-frame-hover: oklch(0.3 0.04 245);
-  --arc-ring: oklch(1 0 0 / 0.16);
+  /* Window frame, Arc-like, round the app interface only: a soft neutral grey,
+     low contrast on purpose (a finish, not a boundary to read). The inner
+     radius follows on its own (outer − border = 18 − 7 = 11px). */
+  --arc-frame: oklch(0.875 0.003 250);
+  --arc-frame-hover: oklch(0.81 0.004 250);
   --arc-width: 7px;
   --arc-radius: 18px;
-  --arc-shadow: 0 0 0 1px var(--arc-ring), 0 1px 2px oklch(0.19 0.012 235 / 0.08),
-    0 12px 28px -8px oklch(0.19 0.012 235 / 0.14), 0 36px 72px -18px oklch(0.19 0.012 235 / 0.2);
+  --arc-shadow: 0 1px 2px oklch(0.19 0.012 235 / 0.06), 0 8px 20px -6px oklch(0.19 0.012 235 / 0.1),
+    0 28px 56px -16px oklch(0.19 0.012 235 / 0.14);
 
   container: rv-mock / inline-size;
   display: block;
@@ -133,20 +131,28 @@
   .mock-rely-v2 { --arc-width: 6px; --arc-radius: 17px; }
 }
 
-/* On the Home card the framed mock is the media itself: its stage gives up its
-   grey block and padding, so there is one background inside one frame. */
+/* The previewer is a stage, not a window: its light background is the one
+   background, the frame goes round the app inside it (.pv-window) and the
+   floating cards stay outside the frame, over it. */
+.mock-rely-v2.rv-stage {
+  border: 0;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+/* On the Home card the stage is the media itself: the card's own grey block
+   and padding give way, so there is one background. */
 .project-media:has(.mock-rely-v2) {
   padding: 0;
   background: transparent;
-  /* The link's focus outline follows the frame's curve */
-  border-radius: 18px;
+  /* The link's focus outline follows the stage's corners */
+  border-radius: 12px;
 }
-@media (max-width: 479px) {
-  .project-media:has(.mock-rely-v2) { border-radius: 17px; }
+/* Hover on the Home card: the window's frame deepens instead of everything fading */
+@media (prefers-reduced-motion: no-preference) {
+  .mock-rely-v2 .pv-window { transition: border-color 150ms ease-out; }
 }
-/* Hover on the Home card: the frame deepens instead of the whole window fading */
-.mock-rely-v2 { transition: border-color 150ms ease-out; }
-.project-media:hover .mock-rely-v2 { border-color: var(--arc-frame-hover); }
+.project-media:hover .pv-window { border-color: var(--arc-frame-hover); }
 
 .mock-rely-v2 *,
 .mock-rely-v2 *::before,
@@ -318,22 +324,30 @@
   34.51%, 100% { opacity: 0; translate: 0 0; }
 }
 
+/* Closing the loop the figure does not roll back: it fades out just before the
+   verdict, swaps while invisible and fades in with it (150 + 300ms) */
 @keyframes rv-roll-0123 {
-  0%, 10.99% { transform: translateY(calc(-3 * var(--roll-h))); }
-  11%, 36% { transform: translateY(0); }
+  0%, 9.5% { transform: translateY(calc(-3 * var(--roll-h))); opacity: 1; }
+  10.99% { transform: translateY(calc(-3 * var(--roll-h))); opacity: 0; }
+  11% { transform: translateY(0); opacity: 0; }
+  14%, 36% { transform: translateY(0); opacity: 1; }
   40.5%, 61% { transform: translateY(calc(-1 * var(--roll-h))); }
   65.5%, 86% { transform: translateY(calc(-2 * var(--roll-h))); }
   90.5%, 100% { transform: translateY(calc(-3 * var(--roll-h))); }
 }
 @keyframes rv-roll-0112 {
-  0%, 10.99% { transform: translateY(calc(-2 * var(--roll-h))); }
-  11%, 36% { transform: translateY(0); }
+  0%, 9.5% { transform: translateY(calc(-2 * var(--roll-h))); opacity: 1; }
+  10.99% { transform: translateY(calc(-2 * var(--roll-h))); opacity: 0; }
+  11% { transform: translateY(0); opacity: 0; }
+  14%, 36% { transform: translateY(0); opacity: 1; }
   40.5%, 86% { transform: translateY(calc(-1 * var(--roll-h))); }
   90.5%, 100% { transform: translateY(calc(-2 * var(--roll-h))); }
 }
 @keyframes rv-roll-0011 {
-  0%, 10.99% { transform: translateY(calc(-1 * var(--roll-h))); }
-  11%, 61% { transform: translateY(0); }
+  0%, 9.5% { transform: translateY(calc(-1 * var(--roll-h))); opacity: 1; }
+  10.99% { transform: translateY(calc(-1 * var(--roll-h))); opacity: 0; }
+  11% { transform: translateY(0); opacity: 0; }
+  14%, 61% { transform: translateY(0); opacity: 1; }
   65.5%, 100% { transform: translateY(calc(-1 * var(--roll-h))); }
 }
 @keyframes rv-active-1101 {
@@ -378,6 +392,21 @@
   padding: 16px;
   font-size: 14px;
   line-height: 20px;
+}
+
+/* The app window: the station chrome inside a soft grey Arc-like frame */
+.mock-rely-v2 .pv-window {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  /* Narrow: room at the bottom for the history to overlap the frame, not the telemetry */
+  padding: 10px 10px 18px;
+  border: var(--arc-width) solid var(--arc-frame);
+  border-radius: var(--arc-radius);
+  background: var(--bg-secondary);
+  box-shadow: var(--arc-shadow);
 }
 
 /* Rail: station-chrome aside + station-nav-item */
@@ -726,7 +755,7 @@
 
 .mock-rely-v2 .pv-history {
   z-index: 2;
-  margin: 16px 28px 0 0;
+  margin: -12px 28px 0 0;
   padding-bottom: 24px;
   box-shadow: var(--depth-2);
 }
@@ -810,10 +839,14 @@
 /* Medium and wide: the app layout, views and info panel side by side */
 @container rv-mock (min-width: 720px) {
   .mock-rely-v2 .pv {
+    display: block;
+    padding: 48px 24px 96px 24px;
+  }
+  .mock-rely-v2 .pv-window {
     display: grid;
     grid-template-columns: 0 minmax(0, 1fr);
     grid-template-rows: auto 42px;
-    padding: 48px 24px 96px 24px;
+    padding: 0;
   }
   .mock-rely-v2 .pv-card {
     grid-column: 2;
@@ -859,18 +892,44 @@
   .mock-rely-v2 .pv-detect {
     position: absolute;
     top: 12px;
-    right: calc(24px + 10px + 256px + 28px);
+    right: calc(24px + var(--arc-width) + 10px + 256px + 28px);
     width: 236px;
     margin: 0;
   }
 }
 
+/* Below 880: a compact rail, as the app's top bar would be on a narrow screen:
+   the real logo at 28px and the active section as a pill, inside the frame */
+@container rv-mock (max-width: 879px) {
+  .mock-rely-v2 .pv-rail {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 0 12px;
+  }
+  .mock-rely-v2 .pv-logo { width: 28px; }
+  .mock-rely-v2 .pv-nav { flex-direction: row; }
+  .mock-rely-v2 .pv-nav-item:not([data-active]) { display: none; }
+  .mock-rely-v2 .pv-nav-item[data-active] {
+    flex-direction: row;
+    width: auto;
+    min-height: 0;
+    gap: 6px;
+    padding: 6px 12px 6px 8px;
+  }
+  .mock-rely-v2 .pv-nav-icon { width: 18px; height: 18px; }
+}
+@container rv-mock (min-width: 720px) and (max-width: 879px) {
+  .mock-rely-v2 .pv-window { grid-template-rows: auto auto 42px; padding-top: 12px; }
+  .mock-rely-v2 .pv-rail { grid-column: 1 / -1; grid-row: 1; padding: 0 0 2px 10px; }
+  .mock-rely-v2 .pv-card { grid-row: 2; }
+  .mock-rely-v2 .pv-footer { grid-row: 3; }
+}
+
 /* Wide: the rail joins, flat on the background like station-chrome */
 @container rv-mock (min-width: 880px) {
-  .mock-rely-v2 .pv {
-    grid-template-columns: 140px minmax(0, 1fr);
-    padding-left: 16px;
-  }
+  .mock-rely-v2 .pv { padding-left: 16px; }
+  .mock-rely-v2 .pv-window { grid-template-columns: 140px minmax(0, 1fr); }
   .mock-rely-v2 .pv-rail {
     grid-column: 1;
     grid-row: 1;
@@ -1330,7 +1389,9 @@
 .mock-rely-v2 .fl-item[data-kind="segmentation"] { --accent: var(--node-segmentation); }
 .mock-rely-v2 .fl-item[data-kind="beacon"] { --accent: var(--node-beacon); }
 
-@container (min-width: 1060px) {
+/* The mock's inner width at the 1072px case column is 1058px (7px frame each
+   side): the catalog shows from 1040px, so it stays at 1280 */
+@container rv-mock (min-width: 1040px) {
   .mock-rely-v2 .fl-body { grid-template-columns: minmax(0, 1fr) 200px; }
   .mock-rely-v2 .fl-panel { display: block; }
 }

@@ -390,8 +390,8 @@
         },
         "tabs": {
           "today": "Hoy",
-          "lastHour": "Última hora",
-          "sinceReset": "Desde reset"
+          "lastHour": "1 h",
+          "sinceReset": "Reset"
         },
         "defects": "Defectos",
         "history": {
