@@ -35,13 +35,13 @@
      * AA departures, light staff only (the product's tokens miss 4.5:1 on its own light
      * surfaces at mock text sizes). Small tertiary text takes text-secondary; good-tone
      * text takes the product's --text-brand; bad- and watch-tone text keep the chroma
-     * and hue of --danger / --premium with L lowered (0.61 → 0.56, 0.75 → 0.55).
+     * and hue of --danger / --premium with L lowered (0.61 → 0.57, 0.75 → 0.555).
      * Dark and player keep the product tokens.
      */
     --lz-text-faint: var(--lz-text-secondary);
     --lz-good-ink: oklch(0.46 0.105 160);
-    --lz-bad-ink: oklch(0.56 0.19 28);
-    --lz-watch-ink: oklch(0.55 0.12 86);
+    --lz-bad-ink: oklch(0.57 0.19 28);
+    --lz-watch-ink: oklch(0.555 0.12 86);
     --lz-radius: 0.25rem;
 
     container: lz / inline-size;
@@ -73,6 +73,12 @@
     --lz-elevation-soft:
         0 2px 8px oklch(0.2 0.02 160 / 0.03),
         0 18px 40px oklch(0.2 0.02 160 / 0.05);
+    --lz-elevation-elevated:
+        0 4px 14px oklch(0.2 0.02 160 / 0.06),
+        0 20px 48px oklch(0.2 0.02 160 / 0.09);
+    --lz-elevation-floating:
+        0 10px 28px oklch(0.2 0.02 160 / 0.08),
+        0 28px 72px oklch(0.2 0.02 160 / 0.12);
     --lz-text-faint: var(--lz-text-tertiary);
     --lz-good-ink: var(--lz-success);
     --lz-bad-ink: var(--lz-danger);
@@ -133,6 +139,12 @@
     --lz-elevation-soft:
         0 2px 10px oklch(0.02 0 0 / 0.18),
         0 18px 42px oklch(0.02 0 0 / 0.18);
+    --lz-elevation-elevated:
+        0 4px 14px oklch(0.02 0 0 / 0.2),
+        0 24px 56px oklch(0.02 0 0 / 0.24);
+    --lz-elevation-floating:
+        0 12px 28px oklch(0.02 0 0 / 0.22),
+        0 30px 76px oklch(0.02 0 0 / 0.3);
     --lz-text-faint: var(--lz-text-tertiary);
     --lz-good-ink: var(--lz-success);
 }
