@@ -400,7 +400,7 @@
         "verdict": "Verdict",
         "help": "Guide",
         "batch": "Batch",
-        "newBatch": "New batch"
+        "counterReset": "Counters reset"
       },
       "flow": {
         "undeployed": "Not deployed",

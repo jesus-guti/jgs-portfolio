@@ -100,6 +100,7 @@ export function OverlaysMock({ copy, label, locale }: OverlaysMockProperties): J
                   key={box.key}
                   mask={`url(#${base}-${box.key})`}
                 >
+                  <rect className="rv-box-halo" height={box.height} width={box.width} x={box.x} y={box.y} />
                   <rect className="rv-box-outline" height={box.height} width={box.width} x={box.x} y={box.y} />
                   <rect className="rv-box-color" height={box.height} width={box.width} x={box.x} y={box.y} />
                 </g>

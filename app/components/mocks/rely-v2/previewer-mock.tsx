@@ -162,6 +162,7 @@ export function PreviewerMock({
                           data-verdict={box.verdict}
                           key={box.className}
                         >
+                          <rect className="rv-box-halo" height={box.height} pathLength={1} width={box.width} x={box.x} y={box.y} />
                           <rect className="rv-box-outline" height={box.height} pathLength={1} width={box.width} x={box.x} y={box.y} />
                           <rect className="rv-box-color" height={box.height} pathLength={1} width={box.width} x={box.x} y={box.y} />
                         </g>
@@ -279,7 +280,7 @@ export function PreviewerMock({
                           )}
                           {countLabels[key]}
                           {key === "total" ? (
-                            <span className="pv-new-batch">{preview.newBatch}</span>
+                            <span className="pv-counter-reset">{preview.counterReset}</span>
                           ) : null}
                         </span>
                         <Count

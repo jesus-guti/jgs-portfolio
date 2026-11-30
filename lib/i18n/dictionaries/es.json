@@ -404,7 +404,7 @@
         "verdict": "Veredicto",
         "help": "Guía",
         "batch": "Lote",
-        "newBatch": "Tanda nueva"
+        "counterReset": "Contadores a cero"
       },
       "flow": {
         "undeployed": "Sin desplegar",

@@ -281,7 +281,7 @@
 
   /* Odometer values: each roll pattern names the stack index per step */
   .mock-rely-v2 .pv-roll-stack[data-count],
-  .mock-rely-v2 .pv-new-batch {
+  .mock-rely-v2 .pv-counter-reset {
     animation-duration: 10s;
     animation-iteration-count: infinite;
     animation-fill-mode: both;
@@ -290,7 +290,7 @@
   .mock-rely-v2 .pv-roll-stack[data-count="1234"] { animation-name: rv-count-total; }
   .mock-rely-v2 .pv-roll-stack[data-count="1223"] { animation-name: rv-count-ok; }
   .mock-rely-v2 .pv-roll-stack[data-count="0011"] { animation-name: rv-count-ko; }
-  .mock-rely-v2 .pv-new-batch { animation-name: rv-new-batch; }
+  .mock-rely-v2 .pv-counter-reset { animation-name: rv-counter-reset; }
 
   .mock-rely-v2 .pv-roll-stack[data-roll="0123"] { animation: rv-roll-0123 10s cubic-bezier(0.65, 0, 0.35, 1) infinite both; animation-delay: var(--t0); }
   .mock-rely-v2 .pv-roll-stack[data-roll="0112"] { animation: rv-roll-0112 10s cubic-bezier(0.65, 0, 0.35, 1) infinite both; animation-delay: var(--t0); }
@@ -392,7 +392,7 @@
   11.01%, 61% { transform: translateY(0); }
   65.5%, 100% { transform: translateY(calc(-1 * var(--roll-h))); }
 }
-@keyframes rv-new-batch {
+@keyframes rv-counter-reset {
   0%, 11%, 26%, 100% { opacity: 0; }
   11.01%, 23% { opacity: 1; }
 }
@@ -447,7 +447,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  /* Narrow: room at the bottom for detections to overlap the frame, not the telemetry */
+  /* The floating cards cross the frame without covering the rail or telemetry. */
   padding: 10px 10px 18px;
   border: var(--arc-width) solid var(--arc-frame);
   border-radius: var(--arc-radius);
@@ -559,11 +559,15 @@
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
 }
-/* The opaque backing creates an edge against the metal while preserving
-   the contrast between the semantic color and the dark outline. */
+/* Light and dark bands keep the detection edge visible across metal tones. */
+.mock-rely-v2 .ov-box .rv-box-halo,
 .mock-rely-v2 .ov-box .rv-box-outline,
 .mock-rely-v2 .ov-box .rv-box-color {
   vector-effect: non-scaling-stroke;
+}
+.mock-rely-v2 .rv-box-halo {
+  stroke: #fff;
+  stroke-width: 7;
 }
 .mock-rely-v2 .rv-box-outline {
   stroke: #101419;
@@ -572,6 +576,7 @@
 @container rv-mock (max-width: 479px) {
   .mock-rely-v2 .pv-box { stroke-width: 3; }
   .mock-rely-v2 .pv-box .rv-box-outline { stroke-width: 6; }
+  .mock-rely-v2 .pv-box .rv-box-halo { stroke-width: 9; }
 }
 .mock-rely-v2 .pv-box[data-verdict="fail"] { stroke: var(--danger); }
 .mock-rely-v2 .pv-box-label {
@@ -655,7 +660,7 @@
 .mock-rely-v2 .pv-roll-stack[data-count^="1"] {
   transform: translateY(calc(-1 * var(--roll-h)));
 }
-.mock-rely-v2 .pv-new-batch {
+.mock-rely-v2 .pv-counter-reset {
   margin-inline-start: auto;
   opacity: 0;
 }
@@ -822,7 +827,7 @@
 
 .mock-rely-v2 .pv-history {
   z-index: 2;
-  margin: 8px 28px 0 0;
+  margin: -12px 28px 0 0;
   padding-bottom: 24px;
   box-shadow: var(--depth-2);
 }
@@ -864,7 +869,7 @@
 
 .mock-rely-v2 .pv-detect {
   z-index: 3;
-  margin: -12px 0 0 28px;
+  margin: 0 0 -12px 28px;
   box-shadow: var(--depth-3);
 }
 .mock-rely-v2 .pv-detect-body { display: grid; padding: 8px 16px 12px; }
@@ -901,6 +906,11 @@
 /* Very narrow frames: smaller box labels so they stay inside the image */
 @container rv-mock (max-width: 359px) {
   .mock-rely-v2 .pv-box-label { padding: 2px 5px; font-size: 11px; }
+}
+
+/* On narrow stages the two cards cross opposite edges of the window. */
+@container rv-mock (max-width: 719px) {
+  .mock-rely-v2 .pv-detect { order: -1; }
 }
 
 /* Medium and wide: the app layout, views and info panel side by side */
@@ -1590,7 +1600,7 @@
 .mock-rely-v2 .ov-draw {
   fill: none;
   stroke: var(--spec);
-  stroke-width: 8;
+  stroke-width: 12;
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
 }
