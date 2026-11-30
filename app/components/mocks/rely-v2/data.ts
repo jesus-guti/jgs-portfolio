@@ -26,7 +26,7 @@ type PhotoDetection = {
   readonly kind: DetectionClass;
   /** Bounds on the 480px-wide photo, before the image is fitted in its frame. */
   readonly bounds: readonly [x: number, y: number, width: number, height: number];
-  readonly label: "above" | "below";
+  readonly label: "above" | "above-start" | "below" | "inside";
 };
 
 export type CameraView = {
@@ -40,7 +40,9 @@ export const cameraViews: readonly CameraView[] = [
   {
     name: "vista-1-frontal-ovalo", height: 535, maxWidth: 1200,
     detections: [
-      { kind: "ojo", bounds: [236, 238, 52, 149], label: "above" },
+      { kind: "ojo", bounds: [241, 240, 40, 38], label: "above" },
+      { kind: "ojo", bounds: [239, 290, 49, 47], label: "above-start" },
+      { kind: "ojo", bounds: [239, 345, 47, 43], label: "above-start" },
       { kind: "union_fria", bounds: [230, 387, 84, 27], label: "below" },
     ],
   },
@@ -49,7 +51,7 @@ export const cameraViews: readonly CameraView[] = [
     detections: [
       { kind: "ojo", bounds: [337, 71, 42, 42], label: "above" },
       { kind: "union_fria", bounds: [20, 232, 73, 64], label: "above" },
-      { kind: "falta_llenado_6375", bounds: [47, 315, 47, 48], label: "above" },
+      { kind: "falta_llenado_6375", bounds: [47, 315, 47, 48], label: "inside" },
       { kind: "union_fria", bounds: [61, 379, 64, 42], label: "below" },
     ],
   },
@@ -57,7 +59,7 @@ export const cameraViews: readonly CameraView[] = [
     name: "vista-3-boca-lateral", height: 360, maxWidth: 1200,
     detections: [
       { kind: "union_fria", bounds: [176, 27, 117, 49], label: "below" },
-      { kind: "ojo", bounds: [365, 236, 45, 43], label: "below" },
+      { kind: "ojo", bounds: [365, 236, 45, 43], label: "above" },
     ],
   },
   {
@@ -69,8 +71,10 @@ export const cameraViews: readonly CameraView[] = [
   {
     name: "vista-5-taladros", height: 523, maxWidth: 1200,
     detections: [
-      { kind: "ojo", bounds: [191, 47, 56, 292], label: "below" },
-      { kind: "defecto_superficial", bounds: [415, 63, 47, 108], label: "below" },
+      { kind: "ojo", bounds: [192, 49, 52, 45], label: "above" },
+      { kind: "ojo", bounds: [195, 148, 52, 44], label: "above" },
+      { kind: "ojo", bounds: [197, 292, 54, 47], label: "above" },
+      { kind: "defecto_superficial", bounds: [415, 63, 47, 108], label: "above" },
     ],
   },
 ];
