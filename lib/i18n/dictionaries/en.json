@@ -376,6 +376,30 @@
         "rework": "Rework",
         "camera": "Camera",
         "noDefects": "No defects",
+        "panel": {
+          "clock": "Wed 24 Sept · 12:19",
+          "reference": "Casting_part_A",
+          "production": "In production",
+          "date": "Date",
+          "summary": "Summary",
+          "tabs": [
+            "Batch",
+            "Last 10m",
+            "1h",
+            "24h"
+          ],
+          "lastReset": "Last reset",
+          "from": "From",
+          "to": "To",
+          "batchDefects": "Batch defects",
+          "noImage": "No image",
+          "cameras": [
+            "Front",
+            "Top",
+            "Side",
+            "Profile"
+          ]
+        },
         "cameraViews": [
           "Cast metal part, front view",
           "Cast metal part, top opening",

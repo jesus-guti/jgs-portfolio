@@ -88,10 +88,6 @@ export const inspections = [
   { id: "d40b-e63c", verdict: "OK", views: goodViews.slice(2) },
 ] as const;
 
-export const inspectionViews = inspections.flatMap(({ id, verdict, views }) =>
-  views.map((view, camera) => ({ view, camera: camera + 1, id, verdict, defects: view.detections.filter(({ kind }) => kind !== "ojo").length })),
-);
-
 export const historyRows = [
   ...inspections.toReversed(),
   { id: "e382-0bc1", verdict: "OK" },

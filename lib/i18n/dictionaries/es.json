@@ -380,6 +380,30 @@
         "rework": "Retrabajo",
         "camera": "Cámara",
         "noDefects": "Sin defectos",
+        "panel": {
+          "clock": "Mié 24 sept · 12:19",
+          "reference": "Pieza_fundicion_A",
+          "production": "En producción",
+          "date": "Fecha",
+          "summary": "Resumen",
+          "tabs": [
+            "Lote",
+            "Últ. 10 min",
+            "1 h",
+            "24 h"
+          ],
+          "lastReset": "Último reinicio",
+          "from": "Desde",
+          "to": "Hasta",
+          "batchDefects": "Defectos del lote",
+          "noImage": "Sin imagen",
+          "cameras": [
+            "Frontal",
+            "Cenital",
+            "Lateral",
+            "Perfil"
+          ]
+        },
         "cameraViews": [
           "Pieza metálica de fundición, vista frontal",
           "Pieza metálica de fundición, boca superior",

@@ -7,19 +7,17 @@ export function CameraPhoto({
   alt,
   sizes,
   priority = false,
-  thumbnail = false,
   lazy = false,
 }: {
   readonly view: CameraView;
   readonly alt: string;
   readonly sizes: string;
   readonly priority?: boolean;
-  readonly thumbnail?: boolean;
   readonly lazy?: boolean;
 }): JSX.Element {
   const collection = view.name.startsWith("ok-") ? "buenas" : "piezas";
   const base = `/projects/rely-v2/${collection}/${view.name}`;
-  const widths = thumbnail ? [480] : view.maxWidth === 800 ? [480, 800] : [480, 800, 1200];
+  const widths = view.maxWidth === 800 ? [480, 800] : [480, 800, 1200];
   return (
     // These optimized images already have a fixed set of responsive variants.
     // eslint-disable-next-line @next/next/no-img-element
