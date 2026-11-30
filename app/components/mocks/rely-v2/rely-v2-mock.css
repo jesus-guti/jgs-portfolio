@@ -187,8 +187,6 @@
   --pv-pass: #c3fb9d;
   --pv-pass-edge: #80f72e;
   --pv-pill: #d9d9d9;
-  --pv-cycle: 12.5s;
-  --pv-start: -1.6s;
   --row-h: calc(40 * var(--s));
   color: var(--pv-ink);
   padding: calc(24 * var(--s));
@@ -337,14 +335,17 @@
   color: var(--danger-subtle-foreground);
 }
 .mock-rely-v2 .pv-chip .pv-camera-result { padding: 0 calc(6 * var(--s)); }
-.mock-rely-v2 .pv-camera-empty {
-  display: grid;
-  justify-items: center;
-  gap: calc(6 * var(--s));
-  color: #d5d5d5;
+.mock-rely-v2 .pv-chip[data-position="end"] {
+  left: auto;
+  right: calc(16 * var(--s));
 }
-.mock-rely-v2 .pv-camera-empty span:first-of-type { color: #fbfbfb; font-weight: 600; }
-.mock-rely-v2 .pv-camera-empty svg { width: max(20px, calc(28 * var(--s))); height: auto; }
+.mock-rely-v2 .pv-photo[data-detail] {
+  width: max(100cqw, calc(100cqh * var(--photo-ratio)));
+}
+.mock-rely-v2 .pv-photo[data-detail] img {
+  transform: scale(1.75);
+  transform-origin: var(--detail-position);
+}
 
 .mock-rely-v2 .pv-boxes { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .mock-rely-v2 .pv-box { fill: none; stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 0; }
@@ -412,8 +413,6 @@
 .mock-rely-v2 .pv-facts dt { display: flex; align-items: center; gap: calc(9 * var(--s)); color: var(--pv-muted); }
 .mock-rely-v2 .pv-facts dt svg { color: var(--pv-ink); }
 .mock-rely-v2 .pv-facts dd { margin: 0; color: var(--pv-data); }
-.mock-rely-v2 .pv-swap { display: inline-grid; }
-.mock-rely-v2 .pv-swap > * { grid-area: 1 / 1; }
 .mock-rely-v2 .pv-summary { display: grid; gap: calc(8 * var(--s)); }
 .mock-rely-v2 .pv-tabs {
   display: grid;
@@ -447,9 +446,7 @@
 }
 .mock-rely-v2 .pv-counter[data-count="ok"] { background: var(--pv-pass); border-color: var(--pv-pass-edge); }
 .mock-rely-v2 .pv-roll { display: block; height: var(--roll-h); overflow: hidden; font-size: max(17px, calc(24 * var(--s))); }
-.mock-rely-v2 .pv-roll-stack { display: flex; flex-direction: column; }
-.mock-rely-v2 .pv-roll-item { height: var(--roll-h); line-height: var(--roll-h); }
-.mock-rely-v2 .pv-counter[data-count="ko"] .pv-roll-stack { transform: translateY(calc(-1 * var(--roll-h))); }
+.mock-rely-v2 .pv-roll-item { display: block; height: var(--roll-h); line-height: var(--roll-h); }
 .mock-rely-v2 .pv-reset {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -469,16 +466,19 @@
   box-shadow: 0 1px 2px #00000026;
   color: var(--pv-surface);
 }
-.mock-rely-v2 .pv-counter-reset { grid-column: 1 / -1; opacity: 0; color: var(--pv-muted); }
+.mock-rely-v2 .pv-counter-reset { grid-column: 1 / -1; visibility: hidden; color: var(--pv-muted); }
+.mock-rely-v2 .pv-counter-reset[data-visible] { visibility: visible; }
 
 .mock-rely-v2 .pv-status { display: grid; gap: calc(12 * var(--s)); }
 .mock-rely-v2 .pv-semaphore { width: min(100%, 108px); justify-self: center; }
-.mock-rely-v2 .pv-breakdown { display: grid; gap: calc(7 * var(--s)); }
+.mock-rely-v2 .pv-breakdown { display: grid; gap: calc(7 * var(--s)); visibility: hidden; }
+.mock-rely-v2 .pv-breakdown[data-visible] { visibility: visible; }
 .mock-rely-v2 .pv-defect { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: calc(4 * var(--s)); }
 .mock-rely-v2 .pv-defect-track { grid-column: 1 / -1; height: max(3px, calc(6 * var(--s))); border-radius: 999px; background: var(--pv-secondary); overflow: hidden; }
 .mock-rely-v2 .pv-defect-track span { display: block; height: 100%; border-radius: inherit; background: var(--detection-label); }
 
-.mock-rely-v2 .pv-history {
+.mock-rely-v2 .pv-history,
+.mock-rely-v2 .pv-detections {
   position: relative;
   z-index: 2;
   width: min(100%, 272px);
@@ -488,6 +488,31 @@
   border-radius: calc(12 * var(--s));
   background: var(--pv-surface);
   box-shadow: 0 2px 4px #0000000a, 0 12px 28px -10px #00000029;
+}
+.mock-rely-v2 .pv-detections {
+  width: min(100%, 236px);
+  margin: 0 calc(200 * var(--s)) -11px auto;
+}
+.mock-rely-v2 .pv-detections-body {
+  display: grid;
+  align-content: start;
+  min-height: calc(80px + 24 * var(--s));
+  padding: calc(8 * var(--s)) calc(14 * var(--s));
+  border-top: 1px solid var(--pv-divider);
+}
+.mock-rely-v2 .pv-detection-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 20px;
+}
+.mock-rely-v2 .pv-detection-item > span:first-child { display: flex; align-items: center; gap: 6px; }
+.mock-rely-v2 .pv-detection-item > span:first-child::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--detection-label);
+  content: "";
 }
 .mock-rely-v2 .pv-history-title { padding: calc(11 * var(--s)) calc(14 * var(--s)); font-weight: 700; }
 .mock-rely-v2 .pv-history-cols,
@@ -501,10 +526,10 @@
 }
 .mock-rely-v2 .pv-history-cols { color: var(--pv-muted); }
 .mock-rely-v2 .pv-history-window { height: calc(3 * var(--row-h)); overflow: hidden; }
-.mock-rely-v2 .pv-history-list { transform: translateY(calc(-3 * var(--row-h))); }
 
 @container rv-mock (max-width: 699px) {
   .mock-rely-v2 .pv { --s: .76px; }
+  .mock-rely-v2 .pv-detections { margin-inline-end: 14px; }
   .mock-rely-v2 .pv-window {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas: "rail toolbar" "cameras cameras" "info info" "foot foot";
@@ -532,61 +557,24 @@
   .mock-rely-v2 .pv { padding: calc(12 * var(--s)); }
   .mock-rely-v2 .pv-cameras-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .mock-rely-v2 .pv-toolbar { gap: 5px; }
+  .mock-rely-v2 .pv-chip[data-position="end"] {
+    inset: auto auto calc(12 * var(--s)) calc(16 * var(--s));
+  }
   .mock-rely-v2 .pv-rail-group span { width: 22px; }
 }
 
-.mock-rely-v2 .pv [data-slot="0"] { --d: 0s; }
-.mock-rely-v2 .pv [data-slot="1"] { --d: -10s; }
-.mock-rely-v2 .pv [data-slot="2"] { --d: -7.5s; }
-.mock-rely-v2 .pv [data-slot="3"] { --d: -5s; }
-.mock-rely-v2 .pv [data-slot="4"] { --d: -2.5s; }
-.mock-rely-v2 .pv-camera-frame:not([data-slot="0"]),
-.mock-rely-v2 .pv-reading:not([data-slot="0"]),
-.mock-rely-v2 .pv .rv-verdict[data-status="OK"] { opacity: 0; }
-
 @media (prefers-reduced-motion: no-preference) {
-  .mock-rely-v2 .pv-camera-frame { animation: rv-grid-camera var(--pv-cycle) ease-out calc(var(--d) + var(--pv-start)) infinite both; }
-  .mock-rely-v2 .pv-reading { animation: rv-grid-reading var(--pv-cycle) step-end calc(var(--d) + var(--pv-start)) infinite both; }
-  .mock-rely-v2 .pv-box { animation: rv-grid-box var(--pv-cycle) ease-out calc(var(--d) + var(--pv-start) + var(--box-delay)) infinite both; }
-  .mock-rely-v2 .pv-box-label { animation: rv-grid-label var(--pv-cycle) ease-out calc(var(--d) + var(--pv-start) + var(--box-delay)) infinite both; }
-  .mock-rely-v2 .pv .rv-verdict[data-status="KO"] { animation: rv-grid-ko var(--pv-cycle) step-end var(--pv-start) infinite both; }
-  .mock-rely-v2 .pv .rv-verdict[data-status="OK"] { animation: rv-grid-ok var(--pv-cycle) step-end var(--pv-start) infinite both; }
-  .mock-rely-v2 .pv-counter[data-count="ok"] .pv-roll-stack { animation: rv-grid-count-ok var(--pv-cycle) ease-in-out var(--pv-start) infinite both; }
-  .mock-rely-v2 .pv-counter[data-count="ko"] .pv-roll-stack { animation: rv-grid-count-ko var(--pv-cycle) ease-in-out var(--pv-start) infinite both; }
-  .mock-rely-v2 .pv-counter-reset { animation: rv-grid-reset var(--pv-cycle) ease-out var(--pv-start) infinite both; }
-  .mock-rely-v2 .pv-breakdown { animation: rv-grid-breakdown var(--pv-cycle) ease-out var(--pv-start) infinite both; }
-  .mock-rely-v2 .pv-history-list { animation: rv-grid-history var(--pv-cycle) ease-in-out var(--pv-start) infinite both; }
+  .mock-rely-v2 .pv-box {
+    animation: rv-frame-draw 420ms ease-out var(--box-delay) both;
+  }
+  .mock-rely-v2 .pv-box-label {
+    animation: rv-frame-label 160ms ease-out calc(420ms + var(--box-delay)) both;
+  }
+  .mock-rely-v2 .pv-roll-item { animation: rv-count-enter 210ms ease-out both; }
 }
-@keyframes rv-grid-camera {
-  0% { opacity: 0; transform: translateX(4px) scale(1.02); }
-  2.8%, 20% { opacity: 1; transform: none; }
-  22.8%, 100% { opacity: 0; transform: none; }
-}
-@keyframes rv-grid-reading { 0% { opacity: 1; } 20%, 100% { opacity: 0; } }
-@keyframes rv-grid-box { 0%, 2% { stroke-dashoffset: 1; } 5.2%, 100% { stroke-dashoffset: 0; } }
-@keyframes rv-grid-label {
-  0%, 5.2% { opacity: 0; translate: 0 3px; }
-  6.5%, 19% { opacity: 1; translate: 0 0; }
-  20%, 100% { opacity: 0; }
-}
-@keyframes rv-grid-ko { 0% { opacity: 1; } 40%, 100% { opacity: 0; } }
-@keyframes rv-grid-ok { 0% { opacity: 0; } 40%, 100% { opacity: 1; } }
-@keyframes rv-grid-count-ko { 0%, 7% { transform: translateY(0); } 10%, 100% { transform: translateY(calc(-1 * var(--roll-h))); } }
-@keyframes rv-grid-count-ok {
-  0%, 47% { transform: translateY(0); }
-  50%, 67% { transform: translateY(calc(-1 * var(--roll-h))); }
-  70%, 87% { transform: translateY(calc(-2 * var(--roll-h))); }
-  90%, 100% { transform: translateY(calc(-3 * var(--roll-h))); }
-}
-@keyframes rv-grid-reset { 0%, 7% { opacity: 1; } 10%, 100% { opacity: 0; } }
-@keyframes rv-grid-breakdown { 0%, 7% { opacity: 0; } 10%, 100% { opacity: 1; } }
-@keyframes rv-grid-history {
-  0%, 7% { transform: translateY(calc(-4 * var(--row-h))); }
-  10%, 47% { transform: translateY(calc(-3 * var(--row-h))); }
-  50%, 67% { transform: translateY(calc(-2 * var(--row-h))); }
-  70%, 87% { transform: translateY(calc(-1 * var(--row-h))); }
-  90%, 100% { transform: translateY(0); }
-}
+@keyframes rv-frame-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes rv-frame-label { from { opacity: 0; translate: 0 3px; } to { opacity: 1; translate: 0 0; } }
+@keyframes rv-count-enter { from { transform: translateY(22%); } to { transform: translateY(0); } }
 
 /* ───────────────────────── 2 · Recipe flow ─────────────────────────
    Rebuilt from hub/ui recipes: flow-canvas-surface (dot grid, 16px snap,

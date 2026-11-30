@@ -396,7 +396,8 @@
           "from": "Desde",
           "to": "Hasta",
           "batchDefects": "Defectos del lote",
-          "noImage": "Sin imagen",
+          "reset": "Reiniciar",
+          "details": ["Detalle superior", "Detalle central", "Detalle inferior"],
           "cameras": [
             "Frontal",
             "Cenital",

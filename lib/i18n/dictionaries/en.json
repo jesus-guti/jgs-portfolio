@@ -392,7 +392,8 @@
           "from": "From",
           "to": "To",
           "batchDefects": "Batch defects",
-          "noImage": "No image",
+          "reset": "Reset",
+          "details": ["Upper detail", "Center detail", "Lower detail"],
           "cameras": [
             "Front",
             "Top",

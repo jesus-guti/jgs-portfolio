@@ -1,3 +1,5 @@
+"use client";
+
 import {
   BellIcon,
   BroadcastIcon,
@@ -15,11 +17,11 @@ import {
   WarningIcon,
   WrenchIcon,
 } from "@phosphor-icons/react/dist/ssr";
-import type { CSSProperties, JSX } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type JSX } from "react";
 
 import type { Locale } from "@/lib/i18n/config";
 
-import { CameraPhoto } from "./camera-photo";
+import { CameraPhoto, cameraPhotoSources } from "./camera-photo";
 import {
   cameraViews,
   formatInteger,
@@ -41,10 +43,111 @@ type PreviewerMockProperties = {
 
 const [front, top, side, alternate, profile] = cameraViews;
 const phases = [
-  { inspection: inspections[0], cameras: [front, top, side, profile] },
-  { inspection: inspections[0], cameras: [front, top, side, alternate] },
-  ...inspections.slice(1).map((inspection) => ({ inspection, cameras: [inspection.views[0]] })),
+  { inspection: inspections[0], cameras: [front, top, side, profile], ok: 0, ko: 1, reset: false },
+  { inspection: inspections[0], cameras: [front, top, side, alternate], ok: 0, ko: 1, reset: false },
+  ...inspections.slice(1).map((inspection, index) => ({
+    inspection, cameras: Array<CameraView>(4).fill(inspection.views[0]), ok: index + 1, ko: 1, reset: false,
+  })),
+  { inspection: inspections[3], cameras: Array<CameraView>(4).fill(inspections[3].views[0]), ok: 0, ko: 0, reset: true },
 ];
+
+const photoSizes = "(max-width: 479px) calc(100vw - 78px), (max-width: 780px) calc(50vw - 44px), (max-width: 1120px) calc(46vw - 150px), 365px";
+const detailPositions = ["50% 50%", "50% 18%", "50% 50%", "50% 82%"] as const;
+
+function useInspectionCycle() {
+  const stage = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const element = stage.current;
+    if (!element) return;
+
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    const scope = element.closest("[data-motion-scope]");
+    let onscreen = false;
+    let active = false;
+    let disposed = false;
+    let cursor = 0;
+    let remaining = 900;
+    let started = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let ready: Promise<unknown> | undefined;
+    let prepared = -1;
+    let generation = 0;
+
+    function pause() {
+      if (!active) return;
+      active = false;
+      generation++;
+      clearTimeout(timer);
+      remaining = Math.max(0, remaining - (performance.now() - started));
+    }
+
+    function schedule() {
+      if (active || disposed || !motion.matches || !onscreen || scope?.hasAttribute("data-motion-paused")) return;
+      const next = (cursor + 1) % phases.length;
+      if (prepared !== next) {
+        prepared = next;
+        ready = Promise.all([...new Set(phases[next].cameras)].map(view => {
+          const image = new Image();
+          const { src, srcSet } = cameraPhotoSources(view);
+          image.sizes = photoSizes;
+          image.srcset = srcSet;
+          image.src = src;
+          return image.decode();
+        })).catch(() => undefined);
+      }
+      active = true;
+      started = performance.now();
+      const scheduled = ++generation;
+      timer = setTimeout(async () => {
+        await ready;
+        if (disposed || scheduled !== generation || !active || !motion.matches) return;
+        active = false;
+        cursor = next;
+        setIndex(next);
+        remaining = phases[next].reset ? 700 : 2500;
+        schedule();
+      }, remaining);
+    }
+
+    function refresh() {
+      if (motion.matches && onscreen && !scope?.hasAttribute("data-motion-paused")) schedule();
+      else pause();
+    }
+
+    function onMotionChange() {
+      pause();
+      if (!motion.matches) {
+        cursor = 0;
+        remaining = 900;
+        prepared = -1;
+        ready = undefined;
+        setIndex(0);
+      }
+      refresh();
+    }
+
+    const intersection = new IntersectionObserver(([entry]) => {
+      onscreen = entry.isIntersecting;
+      refresh();
+    });
+    intersection.observe(element);
+
+    const mutation = new MutationObserver(refresh);
+    if (scope) mutation.observe(scope, { attributes: true, attributeFilter: ["data-motion-paused"] });
+    motion.addEventListener("change", onMotionChange);
+    return () => {
+      disposed = true;
+      pause();
+      intersection.disconnect();
+      mutation.disconnect();
+      motion.removeEventListener("change", onMotionChange);
+    };
+  }, []);
+
+  return { stage, phase: phases[index], index };
+}
 
 const photoViews = [...cameraViews, ...inspections.slice(1).map(({ views }) => views[0])];
 
@@ -60,11 +163,13 @@ function CameraFrame({
   name,
   copy,
   priority,
+  detail,
 }: {
   readonly view: CameraView;
   readonly name: string;
   readonly copy: RelyMockCopy["preview"];
   readonly priority: boolean;
+  readonly detail: number;
 }): JSX.Element {
   const defects = view.detections.some(({ kind }) => kind !== "ojo");
   const altIndex = photoViews.indexOf(view);
@@ -81,11 +186,11 @@ function CameraFrame({
   } as CSSProperties;
   return (
     <>
-      <div className="pv-photo" style={framing}>
+      <div className="pv-photo" data-detail={detail || undefined} style={{ ...framing, "--detail-position": detailPositions[detail] } as CSSProperties}>
         <CameraPhoto
-          alt={copy.cameraViews[altIndex]}
+          alt={detail ? `${name} · ${copy.cameraViews[altIndex]}` : copy.cameraViews[altIndex]}
           priority={priority}
-          sizes="(max-width: 479px) 90vw, (max-width: 699px) 47vw, 36vw"
+          sizes={photoSizes}
           view={view}
         />
         <svg aria-hidden="true" className="pv-boxes" viewBox={`0 0 480 ${view.height}`}>
@@ -120,7 +225,7 @@ function CameraFrame({
           );
         })}
       </div>
-      <span className="pv-chip rv-mono">
+      <span className="pv-chip rv-mono" data-position={view === side ? "end" : undefined}>
         <VideoCameraIcon weight="fill" />
         {name}
         <span className="pv-camera-result" data-verdict={defects ? "KO" : "OK"}>{defects ? copy.ko : copy.ok}</span>
@@ -132,9 +237,34 @@ function CameraFrame({
 export function PreviewerMock({ copy, label, locale }: PreviewerMockProperties): JSX.Element {
   const { preview, nav } = copy;
   const panel = preview.panel;
+  const { stage, phase, index } = useInspectionCycle();
+  const { inspection, cameras, ok, ko, reset } = phase;
+  const isGood = inspection.verdict === "OK";
+  const inspectionIndex = inspections.indexOf(inspection);
+  const history = historyRows.slice(inspections.length - 1 - inspectionIndex, inspections.length + 2 - inspectionIndex);
+  const captureDate = new Intl.DateTimeFormat(locale, { dateStyle: "short", timeStyle: "short", timeZone: "UTC" });
+  const resetDate = new Intl.DateTimeFormat(locale, {
+    day: "numeric", month: "numeric", hour: "numeric", minute: "2-digit", timeZone: "UTC",
+  });
+  const startDate = new Date("2025-09-24T12:00:00Z");
+  const endDate = new Date("2025-09-24T12:19:00Z");
+  const activeDetections = (["ojo", ...defectClasses] as const).flatMap(kind => {
+    const count = cameras.reduce((sum, camera) => sum + camera.detections.filter(box => box.kind === kind).length, 0);
+    return count ? [{ kind, count }] : [];
+  });
   return (
-    <div aria-label={label} className="mock-rely-v2 rv-stage" role="img">
+    <div aria-label={label} className="mock-rely-v2 rv-stage" ref={stage} role="img">
       <div className="pv">
+        <div className="pv-detections">
+          <div className="pv-history-title">{preview.detections}</div>
+          <div className="pv-detections-body">
+            {activeDetections.length ? activeDetections.map(({ kind, count }) => (
+              <div className="pv-detection-item" data-kind={kind} key={kind}>
+                <span>{preview.classes[kind]}</span><span className="rv-mono">{count}</span>
+              </div>
+            )) : <span>{preview.noDefects}</span>}
+          </div>
+        </div>
         <div className="pv-window">
           <div className="pv-rail">
             <RelyLogo className="pv-logo" />
@@ -154,26 +284,16 @@ export function PreviewerMock({ copy, label, locale }: PreviewerMockProperties):
             <time dateTime="2025-09-24T12:19">{panel.clock}</time>
           </div>
           <div className="pv-cameras-grid">
-            {panel.cameras.map((name, camera) => (
-              <div className="pv-camera-cell" key={name}>
-                {phases.map(({ cameras }, slot) => {
-                  const view = cameras[camera];
-                  return (
-                    <div className="pv-camera-frame" data-slot={slot} key={slot}>
-                      {view ? (
-                        <CameraFrame copy={preview} name={name} priority={slot === 0 && camera === 0} view={view} />
-                      ) : (
-                        <div className="pv-camera-empty">
-                          <VideoCameraIcon />
-                          <span>{name}</span>
-                          <span>{panel.noImage}</span>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            ))}
+            {cameras.map((view, cell) => {
+              const name = isGood ? (cell === 0 ? (view.name === "ok-3" ? panel.cameras[1] : panel.cameras[0]) : panel.details[cell - 1]) : panel.cameras[cell];
+              return (
+                <div className="pv-camera-cell" key={cell}>
+                  <div className="pv-camera-frame" key={view.name}>
+                    <CameraFrame copy={preview} detail={isGood ? cell : 0} name={name} priority={index === 0 && cell === 0} view={view} />
+                  </div>
+                </div>
+              );
+            })}
           </div>
           <div className="pv-info">
             <div className="pv-ref">
@@ -187,19 +307,10 @@ export function PreviewerMock({ copy, label, locale }: PreviewerMockProperties):
               <span className="pv-section-chip">{panel.production}</span>
               <dl className="pv-facts">
                 <dt><IdentificationCardIcon />ID</dt>
-                <dd className="pv-swap">
-                  {phases.map(({ inspection }, slot) => (
-                    <span className="pv-reading rv-mono" data-slot={slot} key={slot}>{inspection.id}</span>
-                  ))}
-                </dd>
+                <dd className="rv-mono">{inspection.id}</dd>
                 <dt><PackageIcon />{preview.batch}</dt><dd>{station.batch}</dd>
-                <dt><CalendarBlankIcon />{panel.date}</dt><dd>24/09/2025 · 12:19</dd>
-                <dt><WarningIcon />{preview.defects}</dt>
-                <dd className="pv-swap">
-                  {phases.map(({ inspection }, slot) => (
-                    <span className="pv-reading" data-slot={slot} key={slot}>{inspection.verdict === "KO" ? defectTotal : 0}</span>
-                  ))}
-                </dd>
+                <dt><CalendarBlankIcon />{panel.date}</dt><dd>{captureDate.format(endDate)}</dd>
+                <dt><WarningIcon />{preview.defects}</dt><dd>{isGood ? 0 : defectTotal}</dd>
               </dl>
               <div className="pv-summary">
                 <span className="pv-section-chip">{panel.summary}</span>
@@ -210,11 +321,7 @@ export function PreviewerMock({ copy, label, locale }: PreviewerMockProperties):
                   <div className="pv-counter" data-count={key} key={key}>
                     <span>{preview[key]}</span>
                     <span className="pv-roll rv-mono">
-                      <span className="pv-roll-stack">
-                        {Array.from({ length: key === "ok" ? 4 : 2 }, (_, value) => (
-                          <span className="pv-roll-item" key={value}>{formatInteger(locale, value)}</span>
-                        ))}
-                      </span>
+                      <span className="pv-roll-item" key={key === "ok" ? ok : ko}>{formatInteger(locale, key === "ok" ? ok : ko)}</span>
                     </span>
                   </div>
                 ))}
@@ -222,15 +329,15 @@ export function PreviewerMock({ copy, label, locale }: PreviewerMockProperties):
               <div className="pv-reset">
                 <strong>{panel.lastReset}</strong>
                 <dl>
-                  <dt>{panel.from}</dt><dd>24/09 · 12:00</dd>
-                  <dt>{panel.to}</dt><dd>24/09 · 12:19</dd>
+                  <dt>{panel.from}</dt><dd>{resetDate.format(startDate)}</dd>
+                  <dt>{panel.to}</dt><dd>{resetDate.format(endDate)}</dd>
                 </dl>
-                <span className="pv-reset-button rv-mono">RESET</span>
-                <span className="pv-counter-reset">{preview.counterReset}</span>
+                <span className="pv-reset-button rv-mono">{panel.reset}</span>
+                <span className="pv-counter-reset" data-visible={reset ? "" : undefined}>{preview.counterReset}</span>
               </div>
               <div className="pv-status">
-                <div className="pv-semaphore"><RobotSemaphore faces={["KO", "OK"]} /></div>
-                <div className="pv-breakdown">
+                <div className="pv-semaphore"><RobotSemaphore faces={[inspection.verdict]} /></div>
+                <div className="pv-breakdown" data-visible={ko > 0 ? "" : undefined}>
                   <strong>{panel.batchDefects}</strong>
                   {batchDefects.map(({ kind, count }) => (
                     <div className="pv-defect" data-kind={kind} key={kind}>
@@ -252,7 +359,7 @@ export function PreviewerMock({ copy, label, locale }: PreviewerMockProperties):
           </div>
           <div className="pv-history-window">
             <div className="pv-history-list">
-              {historyRows.map(({ id, verdict }) => (
+              {history.map(({ id, verdict }) => (
                 <div className="pv-history-row" key={id}>
                   <span className="rv-mono">{id}</span>
                   <span>{station.recipe}</span>
