@@ -149,7 +149,7 @@
     "role": "Frontend Lead & Product Designer",
     "stack": "React, TypeScript, Vite, MobX, Konva.js, TanStack, FastAPI, ClearML",
     "thesis": "Rely Cloud is where we label factory images and train the vision models that run on the line. I designed it end to end and led its frontend.",
-    "previewAlt": "Reconstruction of a Rely Cloud dataset view: a grid of surface images with coloured label boxes and validation tags, under the breadcrumb of the superficie_defectos dataset and the Train button. On wide screens the sidebar also shows the DemoAcabados project and the active dataset",
+    "previewAlt": "Station preview with a four-camera grid. Colored boxes mark detections on the photos. For passing inspections, the Detail cells are enlarged crops of the same shot. The inspection panel shows the ID, batch, defects, and OK and KO counts, with a robot indicator for the result. Two floating cards show the on-screen detections and inspection history.",
     "previewCaption": "A dataset's data. Each image shows its labels, and the sidebar always says which project and dataset you are in.",
     "decisions": [
       {
@@ -429,7 +429,7 @@
           "recipe": "Recipe",
           "result": "Result"
         },
-        "detections": "Detections",
+        "detections": "On-screen detections",
         "verdict": "Verdict",
         "help": "Guide",
         "batch": "Batch",
@@ -522,7 +522,7 @@
       "title": "How I lead",
       "content": "I assigned and monitored work for around 10 interns and two frontend developers. I designed their tests and training, and decided who stayed."
     },
-    "previewAlt": "Station previewer, in floating pieces over a single background. In the middle, the station as in the app: the rail with the Rely logo, the camera where four invented metal parts (flange, plate, washer and cap) pass with their detection boxes and, to its right, the station panel with the robot, the recipe, the part ID and today's counters; below, the machine telemetry. The robot smiles in green for good parts and shows red X eyes for the cracked washer. Two cards float in front: the history, where each part enters at the top and pushes the others down, and the detections of the current part, written line by line.",
+    "previewAlt": "Station preview with a four-camera grid. Colored boxes mark detections on the photos. For passing inspections, the Detail cells are enlarged crops of the same shot. The inspection panel shows the ID, batch, defects, and OK and KO counts, with a robot indicator for the result. Two floating cards show the on-screen detections and inspection history.",
     "previewCaption": "The live view. Every part that passes the camera comes out with its detections drawn, and the station robot gives the verdict in large green or red, readable from a distance and with gloves on.",
     "decisions": [
       {

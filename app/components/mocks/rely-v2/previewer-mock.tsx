@@ -10,6 +10,7 @@ import {
   GearIcon,
   IdentificationCardIcon,
   StackIcon,
+  MagnifyingGlassPlusIcon,
   MonitorIcon,
   PackageIcon,
   SlidersHorizontalIcon,
@@ -226,7 +227,7 @@ function CameraFrame({
         })}
       </div>
       <span className="pv-chip rv-mono" data-position={view === side ? "end" : undefined}>
-        <VideoCameraIcon weight="fill" />
+        {detail ? <MagnifyingGlassPlusIcon weight="bold" /> : <VideoCameraIcon weight="fill" />}
         {name}
         <span className="pv-camera-result" data-verdict={defects ? "KO" : "OK"}>{defects ? copy.ko : copy.ok}</span>
       </span>

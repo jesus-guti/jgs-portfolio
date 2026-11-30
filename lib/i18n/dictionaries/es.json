@@ -149,7 +149,7 @@
     "role": "Frontend Lead y Product Designer",
     "stack": "React, TypeScript, Vite, MobX, Konva.js, TanStack, FastAPI, ClearML",
     "thesis": "Rely Cloud es donde etiquetamos imágenes de fábrica y entrenamos los modelos de visión que luego funcionan en la línea. La diseñé de punta a punta y lideré su frontend.",
-    "previewAlt": "Reconstrucción de la vista de un dataset en Rely Cloud: una cuadrícula de imágenes de superficies con sus cajas de etiqueta de colores y marcas de validación, bajo las migas del dataset superficie_defectos y el botón Entrenar. En pantallas anchas, el sidebar muestra además el proyecto DemoAcabados y el dataset activo",
+    "previewAlt": "Previewer de una estación de inspección con una rejilla de cuatro cámaras. Las cajas de colores marcan las detecciones sobre las fotos. En las inspecciones OK, las celdas «Detalle» son recortes ampliados de la misma toma. El panel muestra el ID, el lote, los defectos y los contadores OK y KO, junto al robot que indica el resultado. Dos tarjetas flotantes resumen las detecciones en pantalla y el histórico de inspecciones.",
     "previewCaption": "Los datos de un dataset. Cada imagen muestra sus etiquetas, y el sidebar siempre dice en qué proyecto y dataset estás.",
     "decisions": [
       {
@@ -433,7 +433,7 @@
           "recipe": "Receta",
           "result": "Resultado"
         },
-        "detections": "Detecciones",
+        "detections": "Detecciones en pantalla",
         "verdict": "Veredicto",
         "help": "Guía",
         "batch": "Lote",
@@ -526,7 +526,7 @@
       "title": "Cómo lidero",
       "content": "Asignaba y seguía el trabajo de unos 10 becarios y dos desarrolladores frontend. Diseñé sus pruebas y formación, y decidía quién se quedaba."
     },
-    "previewAlt": "Previewer de una estación, en piezas flotantes sobre un mismo fondo. En el centro, la estación como en la app: el raíl con el logo de Rely, la cámara por la que pasan cuatro piezas metálicas inventadas (brida, pletina, arandela y tapa) con sus cajas de detección y, a su derecha, el panel de la estación con el robot, la receta, el ID de la pieza y los contadores del día; debajo, la telemetría del equipo. El robot sonríe en verde con las piezas buenas y pone ojos en X en rojo con la arandela agrietada. Dos tarjetas flotan por delante: el histórico, donde cada pieza entra arriba y empuja a las demás, y las detecciones de la pieza actual, que se escriben línea a línea.",
+    "previewAlt": "Previewer de una estación de inspección con una rejilla de cuatro cámaras. Las cajas de colores marcan las detecciones sobre las fotos. En las inspecciones OK, las celdas «Detalle» son recortes ampliados de la misma toma. El panel muestra el ID, el lote, los defectos y los contadores OK y KO, junto al robot que indica el resultado. Dos tarjetas flotantes resumen las detecciones en pantalla y el histórico de inspecciones.",
     "previewCaption": "La vista en directo. Cada pieza que pasa por la cámara sale con sus detecciones dibujadas, y el robot de la estación da el veredicto en grande, en verde o en rojo, para leerlo a distancia y con guantes.",
     "decisions": [
       {
