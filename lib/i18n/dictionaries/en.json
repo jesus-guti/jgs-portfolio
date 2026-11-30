@@ -149,7 +149,7 @@
     "role": "Frontend Lead & Product Designer",
     "stack": "React, TypeScript, Vite, MobX, Konva.js, TanStack, FastAPI, ClearML",
     "thesis": "Rely Cloud is where we label factory images and train the vision models that run on the line. I designed it end to end and led its frontend.",
-    "previewAlt": "Station preview with a four-camera grid. Colored boxes mark detections on the photos. For passing inspections, the Detail cells are enlarged crops of the same shot. The inspection panel shows the ID, batch, defects, and OK and KO counts, with a robot indicator for the result. Two floating cards show the on-screen detections and inspection history.",
+    "previewAlt": "Reconstruction of a Rely Cloud dataset view: a grid of surface images with coloured label boxes and validation tags, under the breadcrumb of the superficie_defectos dataset and the Train button. On wide screens the sidebar also shows the DemoAcabados project and the active dataset",
     "previewCaption": "A dataset's data. Each image shows its labels, and the sidebar always says which project and dataset you are in.",
     "decisions": [
       {
