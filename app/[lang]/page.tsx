@@ -150,7 +150,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                     className="project-media group block w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-strong"
                     href={localePath(locale, relyProject.href)}
                   >
-                    <div className="transition-opacity duration-150 ease-out group-hover:opacity-90 motion-reduce:transition-none">
+                    {/* Hover deepens the mock's own frame (rely-v2-mock.css) */}
+                    <div>
                       <PreviewerMock
                         copy={dict.rely.mocks}
                         label={dict.rely.previewAlt}
@@ -159,7 +160,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                     </div>
                   </Link>
                   {/* Outside the link: a button cannot live inside an anchor */}
-                  <div className="mt-2 flex justify-end">
+                  <div className="mt-5 flex justify-end">
                     <MotionToggle label={dict.rely.mocks.motion.pause} />
                   </div>
                   <figcaption className="sr-only">{dict.rely.previewCaption}</figcaption>

@@ -374,17 +374,66 @@
         "ok": "OK",
         "ko": "KO",
         "rework": "Rework",
-        "classes": {
-          "flange": "flange",
-          "hole": "hole",
-          "plate": "plate",
-          "slot": "slot",
-          "washer": "washer",
-          "crack": "crack",
-          "cap": "cap",
-          "thread": "thread"
+        "camera": "Camera",
+        "noDefects": "No defects",
+        "panel": {
+          "clock": "Wed 24 Sept · 12:19",
+          "reference": "Casting_part_A",
+          "production": "In production",
+          "date": "Date",
+          "summary": "Summary",
+          "tabs": [
+            "Batch",
+            "Last 10m",
+            "1h",
+            "24h"
+          ],
+          "lastReset": "Last reset",
+          "from": "From",
+          "to": "To",
+          "batchDefects": "Batch defects",
+          "reset": "Reset",
+          "details": ["Upper detail", "Center detail", "Lower detail"],
+          "cameras": [
+            "Front",
+            "Top",
+            "Side",
+            "Profile"
+          ]
         },
-        "lastInspection": "Last inspection"
+        "cameraViews": [
+          "Cast metal part, front view",
+          "Cast metal part, top opening",
+          "Cast metal part, side opening",
+          "Cast metal part, U-shaped slot",
+          "Cast metal part, face with holes",
+          "Cast metal part, accepted front view",
+          "Cast metal part, accepted front view",
+          "Cast metal part, accepted top opening"
+        ],
+        "classes": {
+          "ojo": "Eye",
+          "union_fria": "Cold shut",
+          "falta_llenado_6375": "Underfill",
+          "defecto_superficial": "Surface defect"
+        },
+        "tabs": {
+          "today": "Today",
+          "lastHour": "1 h",
+          "sinceReset": "Reset"
+        },
+        "defects": "Defects",
+        "history": {
+          "title": "History",
+          "id": "ID",
+          "recipe": "Recipe",
+          "result": "Result"
+        },
+        "detections": "On-screen detections",
+        "verdict": "Verdict",
+        "help": "Guide",
+        "batch": "Batch",
+        "counterReset": "Counters reset"
       },
       "flow": {
         "undeployed": "Not deployed",
@@ -429,7 +478,6 @@
       },
       "overlays": {
         "title": "Overlays",
-        "defect": "pore",
         "human": "manual",
         "roi": "roi",
         "settings": [
@@ -474,7 +522,7 @@
       "title": "How I lead",
       "content": "I assigned and monitored work for around 10 interns and two frontend developers. I designed their tests and training, and decided who stayed."
     },
-    "previewAlt": "Station previewer in three layers. At the back, the station window with the Rely logo and the camera, where four invented parts (flange, plate, washer and cap) pass with their detection boxes. In front, the status panel with the station robot, which smiles in green for good parts and shows red X eyes for the cracked washer, plus the shift counters. A small card shows the verdict of the last inspection.",
+    "previewAlt": "Station preview with a four-camera grid. Colored boxes mark detections on the photos. For passing inspections, the Detail cells are enlarged crops of the same shot. The inspection panel shows the ID, batch, defects, and OK and KO counts, with a robot indicator for the result. Two floating cards show the on-screen detections and inspection history.",
     "previewCaption": "The live view. Every part that passes the camera comes out with its detections drawn, and the station robot gives the verdict in large green or red, readable from a distance and with gloves on.",
     "decisions": [
       {

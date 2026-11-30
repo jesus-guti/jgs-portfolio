@@ -378,17 +378,66 @@
         "ok": "OK",
         "ko": "KO",
         "rework": "Retrabajo",
-        "classes": {
-          "flange": "brida",
-          "hole": "taladro",
-          "plate": "pletina",
-          "slot": "ranura",
-          "washer": "arandela",
-          "crack": "grieta",
-          "cap": "tapa",
-          "thread": "rosca"
+        "camera": "Cámara",
+        "noDefects": "Sin defectos",
+        "panel": {
+          "clock": "Mié 24 sept · 12:19",
+          "reference": "Pieza_fundicion_A",
+          "production": "En producción",
+          "date": "Fecha",
+          "summary": "Resumen",
+          "tabs": [
+            "Lote",
+            "Últ. 10 min",
+            "1 h",
+            "24 h"
+          ],
+          "lastReset": "Último reinicio",
+          "from": "Desde",
+          "to": "Hasta",
+          "batchDefects": "Defectos del lote",
+          "reset": "Reiniciar",
+          "details": ["Detalle superior", "Detalle central", "Detalle inferior"],
+          "cameras": [
+            "Frontal",
+            "Cenital",
+            "Lateral",
+            "Perfil"
+          ]
         },
-        "lastInspection": "Última inspección"
+        "cameraViews": [
+          "Pieza metálica de fundición, vista frontal",
+          "Pieza metálica de fundición, boca superior",
+          "Pieza metálica de fundición, boca lateral",
+          "Pieza metálica de fundición, ranura en U",
+          "Pieza metálica de fundición, cara de taladros",
+          "Pieza metálica de fundición, frontal conforme",
+          "Pieza metálica de fundición, frontal conforme",
+          "Pieza metálica de fundición, boca superior conforme"
+        ],
+        "classes": {
+          "ojo": "Ojo",
+          "union_fria": "Unión fría",
+          "falta_llenado_6375": "Falta de llenado",
+          "defecto_superficial": "Defecto superficial"
+        },
+        "tabs": {
+          "today": "Hoy",
+          "lastHour": "1 h",
+          "sinceReset": "Reset"
+        },
+        "defects": "Defectos",
+        "history": {
+          "title": "Histórico",
+          "id": "ID",
+          "recipe": "Receta",
+          "result": "Resultado"
+        },
+        "detections": "Detecciones en pantalla",
+        "verdict": "Veredicto",
+        "help": "Guía",
+        "batch": "Lote",
+        "counterReset": "Contadores a cero"
       },
       "flow": {
         "undeployed": "Sin desplegar",
@@ -433,7 +482,6 @@
       },
       "overlays": {
         "title": "Overlays",
-        "defect": "poro",
         "human": "manual",
         "roi": "roi",
         "settings": [
@@ -478,7 +526,7 @@
       "title": "Cómo lidero",
       "content": "Asignaba y seguía el trabajo de unos 10 becarios y dos desarrolladores frontend. Diseñé sus pruebas y formación, y decidía quién se quedaba."
     },
-    "previewAlt": "Previewer de una estación en tres capas. Detrás, la ventana de la estación con el logo de Rely y la cámara, por la que pasan cuatro piezas inventadas (brida, pletina, arandela y tapa) con sus cajas de detección. Delante, el panel de estado con el robot de la estación, que sonríe en verde con las piezas buenas y pone ojos en X en rojo con la arandela agrietada, y los contadores del turno. Una tarjeta pequeña muestra el veredicto de la última inspección.",
+    "previewAlt": "Previewer de una estación de inspección con una rejilla de cuatro cámaras. Las cajas de colores marcan las detecciones sobre las fotos. En las inspecciones OK, las celdas «Detalle» son recortes ampliados de la misma toma. El panel muestra el ID, el lote, los defectos y los contadores OK y KO, junto al robot que indica el resultado. Dos tarjetas flotantes resumen las detecciones en pantalla y el histórico de inspecciones.",
     "previewCaption": "La vista en directo. Cada pieza que pasa por la cámara sale con sus detecciones dibujadas, y el robot de la estación da el veredicto en grande, en verde o en rojo, para leerlo a distancia y con guantes.",
     "decisions": [
       {
