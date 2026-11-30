@@ -378,15 +378,23 @@
         "ok": "OK",
         "ko": "KO",
         "rework": "Retrabajo",
+        "camera": "Cámara",
+        "noDefects": "Sin defectos",
+        "cameraViews": [
+          "Pieza metálica de fundición, vista frontal",
+          "Pieza metálica de fundición, boca superior",
+          "Pieza metálica de fundición, boca lateral",
+          "Pieza metálica de fundición, ranura en U",
+          "Pieza metálica de fundición, cara de taladros",
+          "Pieza metálica de fundición, frontal conforme",
+          "Pieza metálica de fundición, frontal conforme",
+          "Pieza metálica de fundición, boca superior conforme"
+        ],
         "classes": {
-          "flange": "brida",
-          "hole": "taladro",
-          "plate": "pletina",
-          "slot": "ranura",
-          "washer": "arandela",
-          "crack": "grieta",
-          "cap": "tapa",
-          "thread": "rosca"
+          "ojo": "Ojo",
+          "union_fria": "Unión fría",
+          "falta_llenado_6375": "Falta de llenado",
+          "defecto_superficial": "Defecto superficial"
         },
         "tabs": {
           "today": "Hoy",
@@ -449,7 +457,6 @@
       },
       "overlays": {
         "title": "Overlays",
-        "defect": "poro",
         "human": "manual",
         "roi": "roi",
         "settings": [

@@ -168,250 +168,127 @@
   border-radius: 1rem;
 }
 
-/* ───────────────────────── Shared: part illustration ───────────────────────── */
-
-.mock-rely-v2 .rv-part {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-/* Industrial parts (industrial-part.tsx): turned and ground steel under a ring
-   light. Stops take their colour here; their opacity stays in the SVG. */
-.mock-rely-v2 .rv-s-m0 { stop-color: var(--metal-0); }
-.mock-rely-v2 .rv-s-m1 { stop-color: var(--metal-1); }
-.mock-rely-v2 .rv-s-m2 { stop-color: var(--metal-2); }
-.mock-rely-v2 .rv-s-m3 { stop-color: var(--metal-3); }
-.mock-rely-v2 .rv-s-spec { stop-color: var(--spec); }
-.mock-rely-v2 .rv-s-shade { stop-color: var(--shade); }
-.mock-rely-v2 .rv-s-bore0 { stop-color: var(--bore-0); }
-.mock-rely-v2 .rv-s-bore1 { stop-color: var(--bore-1); }
-.mock-rely-v2 .rv-s-bench0 { stop-color: var(--bench-0); }
-.mock-rely-v2 .rv-s-bench1 { stop-color: var(--bench-1); }
-.mock-rely-v2 .rv-p-grain { opacity: 0.07; }
-.mock-rely-v2 .rv-p-cast { fill: var(--shade); opacity: 0.6; }
-.mock-rely-v2 .rv-p-edge { fill: none; stroke: var(--metal-edge); stroke-width: 0.8; }
-.mock-rely-v2 .rv-p-turn-light { stroke: var(--spec); stroke-width: 0.6; opacity: 0.09; }
-.mock-rely-v2 .rv-p-turn-dark { stroke: var(--shade); stroke-width: 0.6; opacity: 0.07; }
-.mock-rely-v2 .rv-p-sheen-hi { fill: var(--spec); opacity: 0.5; }
-.mock-rely-v2 .rv-p-sheen-lo { fill: var(--spec); opacity: 0.18; }
-.mock-rely-v2 .rv-p-sheen-dim { fill: var(--shade); opacity: 0.12; }
-.mock-rely-v2 .rv-p-dent { fill: var(--shade); opacity: 0.28; }
-.mock-rely-v2 .rv-p-glint { fill: var(--spec); opacity: 0.8; }
-.mock-rely-v2 .rv-p-wall { fill: none; stroke: var(--spec); stroke-width: 1.4; stroke-linecap: round; opacity: 0.28; }
-.mock-rely-v2 .rv-p-brush { fill: var(--spec); opacity: 0.22; }
-.mock-rely-v2 .rv-p-thread-dark { stroke: var(--shade); stroke-width: 1.1; opacity: 0.35; }
-.mock-rely-v2 .rv-p-thread-light { stroke: var(--spec); stroke-width: 0.8; opacity: 0.3; }
-.mock-rely-v2 .rv-p-crack {
-  fill: none;
-  stroke: var(--bore-0);
-  stroke-width: 1.3;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-.mock-rely-v2 .rv-p-crack-halo { fill: none; stroke: var(--shade); stroke-width: 4; opacity: 0.3; }
-.mock-rely-v2 .rv-p-crack-lip {
-  fill: none;
-  stroke: var(--spec);
-  stroke-width: 0.8;
-  stroke-linejoin: round;
-  opacity: 0.55;
-}
-
 .mock-rely-v2 .rv-logo-ink { fill: var(--logo-ink); }
 .mock-rely-v2 .rv-logo-accent { fill: var(--logo-accent); }
 
-/* ───────────────────────── Shared: inspection cycle ─────────────────────────
-   Four parts, 2.5s each (10s loop). Slot 0 is the static frame: with reduced
-   motion only it shows, boxes drawn, robot in OK. Every slot runs the same
-   10s keyframes, shifted by --d (negative, so the loop is already under way
-   on load). Within a step (percentages of 10s, 1% = 100ms):
-     0–7%     the part cross-fades in, sliding 14px and settling from 104%
-     4.5–9.5% first box draws its stroke; the second 150ms later
-     9.5–12%  each label fades up once its box is closed
-     11%      verdict: robot, ID, defects, counters roll, history pushes,
-              detections are rewritten line by line (80ms apart)
-     25–31%   the part fades out under the next one
-   Only opacity, transform/translate and stroke-dashoffset animate. */
-
-/* On load the loop starts 1.5s into the first step (overlays: 2s), with the
-   scene settled, rather than mid-transition */
-.mock-rely-v2 { --t0: -1.5s; --ov-t0: -2s; }
+/* Eight views at 2s each. The first five share one inspection. */
+.mock-rely-v2 { --inspection-cycle: 16s; --t0: -1.5s; --ov-t0: -2s; }
 .mock-rely-v2 [data-slot="0"] { --d: 0s; }
-.mock-rely-v2 [data-slot="1"] { --d: -7.5s; }
-.mock-rely-v2 [data-slot="2"] { --d: -5s; }
-.mock-rely-v2 [data-slot="3"] { --d: -2.5s; }
+.mock-rely-v2 [data-slot="1"] { --d: -14s; }
+.mock-rely-v2 [data-slot="2"] { --d: -12s; }
+.mock-rely-v2 [data-slot="3"] { --d: -10s; }
+.mock-rely-v2 [data-slot="4"] { --d: -8s; }
+.mock-rely-v2 [data-slot="5"] { --d: -6s; }
+.mock-rely-v2 [data-slot="6"] { --d: -4s; }
+.mock-rely-v2 [data-slot="7"] { --d: -2s; }
 
 .mock-rely-v2 .rv-slot:not([data-slot="0"]),
-.mock-rely-v2 .rv-verdict:not([data-slot="0"]),
-.mock-rely-v2 .pv-detect-lines:not([data-slot="0"]) {
-  opacity: 0;
-}
+.mock-rely-v2 .pv-detect-lines:not([data-slot="0"]),
+.mock-rely-v2 .pv-reading:not([data-slot="0"]),
+.mock-rely-v2 .pv-camera:not([data-slot="0"])::after,
+.mock-rely-v2 .pv-inspection-ok,
+.mock-rely-v2 .rv-verdict[data-status="OK"] { opacity: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .mock-rely-v2 .rv-slot {
-    animation: rv-frame 10s infinite both;
-    animation-delay: calc(var(--d) + var(--t0));
+  .mock-rely-v2 .rv-slot,
+  .mock-rely-v2 .pv-box,
+  .mock-rely-v2 .pv-box-label,
+  .mock-rely-v2 .pv-detect-lines,
+  .mock-rely-v2 .pv-reading,
+  .mock-rely-v2 .pv-camera::after {
+    animation-duration: var(--inspection-cycle);
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+    animation-delay: calc(var(--d) + var(--t0) + var(--box-delay, 0s));
   }
-  .mock-rely-v2 .rv-verdict {
-    animation: rv-verdict 10s step-end infinite both;
-    animation-delay: calc(var(--d) + var(--t0));
+  .mock-rely-v2 .rv-slot { animation-name: rv-frame; }
+  .mock-rely-v2 .pv-box { animation-name: rv-draw; }
+  .mock-rely-v2 .pv-box-label { animation-name: rv-label; }
+  .mock-rely-v2 .pv-detect-lines,
+  .mock-rely-v2 .pv-reading,
+  .mock-rely-v2 .pv-camera::after {
+    animation-name: rv-camera-active;
+    animation-timing-function: step-end;
   }
-  .mock-rely-v2 .pv-box {
-    animation: rv-draw 10s cubic-bezier(0.33, 1, 0.68, 1) infinite both;
-    animation-delay: calc(var(--d) + var(--t0));
-  }
-  .mock-rely-v2 .pv-box-label {
-    animation: rv-label 10s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
-    animation-delay: calc(var(--d) + var(--t0));
-  }
-  .mock-rely-v2 .pv-box[data-box="1"],
-  .mock-rely-v2 .pv-box-label[data-box="1"] {
-    animation-delay: calc(var(--d) + var(--t0) + 0.15s);
-  }
-  .mock-rely-v2 .pv-box-label[data-box="1"] { animation-name: rv-label-late; }
 
-  /* Detections: the block of the current part is written line by line */
-  .mock-rely-v2 .pv-detect-lines:not([data-slot="0"]) { opacity: 1; }
-  .mock-rely-v2 .pv-line {
-    animation: rv-type 10s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
-    animation-delay: calc(var(--d) + var(--t0));
-  }
-  .mock-rely-v2 .pv-line[data-line="1"] { animation-delay: calc(var(--d) + var(--t0) + 80ms); }
-  .mock-rely-v2 .pv-line[data-line="2"] { animation-delay: calc(var(--d) + var(--t0) + 160ms); }
-
-  /* Odometer values: each roll pattern names the stack index per step */
   .mock-rely-v2 .pv-roll-stack[data-count],
-  .mock-rely-v2 .pv-counter-reset {
-    animation-duration: 10s;
+  .mock-rely-v2 .pv-counter-reset,
+  .mock-rely-v2 .pv-history-list,
+  .mock-rely-v2 .pv-inspection-ko,
+  .mock-rely-v2 .pv-inspection-ok,
+  .mock-rely-v2 .pv-cameras,
+  .mock-rely-v2 .rv-verdict {
+    animation-duration: var(--inspection-cycle);
     animation-iteration-count: infinite;
     animation-fill-mode: both;
     animation-delay: var(--t0);
   }
-  .mock-rely-v2 .pv-roll-stack[data-count="1234"] { animation-name: rv-count-total; }
-  .mock-rely-v2 .pv-roll-stack[data-count="1223"] { animation-name: rv-count-ok; }
-  .mock-rely-v2 .pv-roll-stack[data-count="0011"] { animation-name: rv-count-ko; }
+  .mock-rely-v2 .pv-inspection-ko,
+  .mock-rely-v2 .pv-cameras,
+  .mock-rely-v2 .rv-verdict[data-status="KO"] { animation: rv-inspection-ko var(--inspection-cycle) step-end var(--t0) infinite both; }
+  .mock-rely-v2 .pv-inspection-ok,
+  .mock-rely-v2 .rv-verdict[data-status="OK"] { animation: rv-inspection-ok var(--inspection-cycle) step-end var(--t0) infinite both; }
+  .mock-rely-v2 .pv-roll-stack[data-count="total"] { animation-name: rv-count-total; }
+  .mock-rely-v2 .pv-roll-stack[data-count="ok"] { animation-name: rv-count-ok; }
+  .mock-rely-v2 .pv-roll-stack[data-count="ko"] { animation-name: rv-count-ko; }
   .mock-rely-v2 .pv-counter-reset { animation-name: rv-counter-reset; }
-
-  .mock-rely-v2 .pv-roll-stack[data-roll="0123"] { animation: rv-roll-0123 10s cubic-bezier(0.65, 0, 0.35, 1) infinite both; animation-delay: var(--t0); }
-  .mock-rely-v2 .pv-roll-stack[data-roll="0112"] { animation: rv-roll-0112 10s cubic-bezier(0.65, 0, 0.35, 1) infinite both; animation-delay: var(--t0); }
-  .mock-rely-v2 .pv-roll-stack[data-roll="0011"] { animation: rv-roll-0011 10s cubic-bezier(0.65, 0, 0.35, 1) infinite both; animation-delay: var(--t0); }
-
-  /* The metric of the current verdict lights up (transition-all 500ms in the app) */
-  .mock-rely-v2 .pv-metric[data-active="1101"]::before { animation: rv-active-1101 10s ease-in-out infinite both; animation-delay: var(--t0); }
-  .mock-rely-v2 .pv-metric[data-active="0010"]::before { animation: rv-active-0010 10s ease-in-out infinite both; animation-delay: var(--t0); }
-  .mock-rely-v2 .pv-metric[data-active="1101"] .pv-dot::after { animation: rv-active-1101 10s ease-in-out infinite both; animation-delay: var(--t0); }
-  .mock-rely-v2 .pv-metric[data-active="0010"] .pv-dot::after { animation: rv-active-0010 10s ease-in-out infinite both; animation-delay: var(--t0); }
-
-  /* History: the new row slides in at the top and pushes the rest (400ms) */
-  .mock-rely-v2 .pv-history-list { animation: rv-push 10s cubic-bezier(0.65, 0, 0.35, 1) infinite both; animation-delay: var(--t0); }
+  .mock-rely-v2 .pv-history-list { animation-name: rv-history-inspection; }
 }
 
 @keyframes rv-frame {
-  0% {
-    opacity: 0;
-    transform: translate3d(14px, 0, 0) scale(1.04);
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  7% { opacity: 1; transform: none; }
-  25% { opacity: 1; transform: none; animation-timing-function: ease-in-out; }
-  31%, 100% { opacity: 0; transform: none; }
+  0% { opacity: 0; transform: translateX(8px) scale(1.02); }
+  2.5%, 12.5% { opacity: 1; transform: none; }
+  15%, 100% { opacity: 0; transform: none; }
 }
-@keyframes rv-verdict {
+@keyframes rv-camera-active {
+  0% { opacity: 1; }
+  12.5%, 100% { opacity: 0; }
+}
+@keyframes rv-inspection-ko {
+  0% { opacity: 1; }
+  62.5%, 100% { opacity: 0; }
+}
+@keyframes rv-inspection-ok {
   0% { opacity: 0; }
-  11% { opacity: 1; }
-  36%, 100% { opacity: 0; }
+  62.5%, 100% { opacity: 1; }
 }
 @keyframes rv-draw {
-  0%, 4.5% { stroke-dashoffset: 1; }
-  9.5%, 100% { stroke-dashoffset: 0; }
+  0%, 1% { stroke-dashoffset: 1; }
+  3.5%, 100% { stroke-dashoffset: 0; }
 }
-/* Labels fade up once their box is closed, and leave at once when their part
-   starts to fade out: the outgoing part crosses without text */
 @keyframes rv-label {
-  0%, 9.5% { opacity: 0; translate: 0 4px; }
-  12%, 24.99% { opacity: 1; translate: 0 0; }
-  25%, 100% { opacity: 0; translate: 0 0; }
+  0%, 3.5% { opacity: 0; translate: 0 3px; }
+  4.5%, 11% { opacity: 1; translate: 0 0; }
+  12.5%, 100% { opacity: 0; }
 }
-/* The second label starts 150ms later (1.5% of the loop) but leaves with the first */
-@keyframes rv-label-late {
-  0%, 9.5% { opacity: 0; translate: 0 4px; }
-  12%, 23.49% { opacity: 1; translate: 0 0; }
-  23.5%, 100% { opacity: 0; translate: 0 0; }
-}
-/* Typed, not faded: each line appears whole (opacity steps) and settles 3px */
-@keyframes rv-type {
-  0%, 9.5% { opacity: 0; translate: 0 3px; }
-  9.51% { opacity: 1; translate: 0 3px; }
-  11.5%, 34.5% { opacity: 1; translate: 0 0; }
-  34.51%, 100% { opacity: 0; translate: 0 0; }
-}
-
-/* Closing the loop the figure rolls forward onto a copy of the first value
-   (last item of the stack) with the verdict, then swaps, unseen, to the
-   identical first item: an odometer reset, never a roll back or a fade. */
-@keyframes rv-roll-0123 {
-  0%, 11% { transform: translateY(calc(-3 * var(--roll-h))); }
-  15.5% { transform: translateY(calc(-4 * var(--roll-h))); animation-timing-function: step-end; }
-  15.51%, 36% { transform: translateY(0); }
-  40.5%, 61% { transform: translateY(calc(-1 * var(--roll-h))); }
-  65.5%, 86% { transform: translateY(calc(-2 * var(--roll-h))); }
-  90.5%, 100% { transform: translateY(calc(-3 * var(--roll-h))); }
-}
-@keyframes rv-roll-0112 {
-  0%, 11% { transform: translateY(calc(-2 * var(--roll-h))); }
-  15.5% { transform: translateY(calc(-3 * var(--roll-h))); animation-timing-function: step-end; }
-  15.51%, 36% { transform: translateY(0); }
-  40.5%, 86% { transform: translateY(calc(-1 * var(--roll-h))); }
-  90.5%, 100% { transform: translateY(calc(-2 * var(--roll-h))); }
-}
-@keyframes rv-roll-0011 {
-  0%, 11% { transform: translateY(calc(-1 * var(--roll-h))); }
-  15.5% { transform: translateY(calc(-2 * var(--roll-h))); animation-timing-function: step-end; }
-  15.51%, 61% { transform: translateY(0); }
-  65.5%, 100% { transform: translateY(calc(-1 * var(--roll-h))); }
-}
-/* Reset the previous batch at the verdict boundary. Then count the first
-   result of the new batch while the reset label is visible. */
+/* Count each inspection once. At the wrap, the reset notice accompanies zero. */
 @keyframes rv-count-total {
-  0%, 11% { transform: translateY(calc(-4 * var(--roll-h))); animation-timing-function: step-end; }
-  11.01%, 12% { transform: translateY(0); }
-  15.5%, 36% { transform: translateY(calc(-1 * var(--roll-h))); }
-  40.5%, 61% { transform: translateY(calc(-2 * var(--roll-h))); }
-  65.5%, 86% { transform: translateY(calc(-3 * var(--roll-h))); }
-  90.5%, 100% { transform: translateY(calc(-4 * var(--roll-h))); }
+  0%, 5% { transform: translateY(0); }
+  8%, 67% { transform: translateY(calc(-1 * var(--roll-h))); }
+  70%, 79.5% { transform: translateY(calc(-2 * var(--roll-h))); }
+  82.5%, 92% { transform: translateY(calc(-3 * var(--roll-h))); }
+  95%, 100% { transform: translateY(calc(-4 * var(--roll-h))); }
 }
 @keyframes rv-count-ok {
-  0%, 11% { transform: translateY(calc(-3 * var(--roll-h))); animation-timing-function: step-end; }
-  11.01%, 12% { transform: translateY(0); }
-  15.5%, 36% { transform: translateY(calc(-1 * var(--roll-h))); }
-  40.5%, 86% { transform: translateY(calc(-2 * var(--roll-h))); }
-  90.5%, 100% { transform: translateY(calc(-3 * var(--roll-h))); }
+  0%, 67% { transform: translateY(0); }
+  70%, 79.5% { transform: translateY(calc(-1 * var(--roll-h))); }
+  82.5%, 92% { transform: translateY(calc(-2 * var(--roll-h))); }
+  95%, 100% { transform: translateY(calc(-3 * var(--roll-h))); }
 }
 @keyframes rv-count-ko {
-  0%, 11% { transform: translateY(calc(-1 * var(--roll-h))); animation-timing-function: step-end; }
-  11.01%, 61% { transform: translateY(0); }
-  65.5%, 100% { transform: translateY(calc(-1 * var(--roll-h))); }
+  0%, 5% { transform: translateY(0); }
+  8%, 100% { transform: translateY(calc(-1 * var(--roll-h))); }
 }
 @keyframes rv-counter-reset {
-  0%, 11%, 26%, 100% { opacity: 0; }
-  11.01%, 23% { opacity: 1; }
+  0%, 5% { opacity: 1; }
+  8%, 100% { opacity: 0; }
 }
-@keyframes rv-active-1101 {
-  0%, 61% { opacity: 1; }
-  66%, 86% { opacity: 0; }
-  91%, 100% { opacity: 1; }
-}
-@keyframes rv-active-0010 {
-  0%, 61% { opacity: 0; }
-  66%, 86% { opacity: 1; }
-  91%, 100% { opacity: 0; }
-}
-@keyframes rv-push {
-  0%, 11% { transform: translateY(calc(-4 * var(--row-h))); }
-  15%, 36% { transform: translateY(calc(-3 * var(--row-h))); }
-  40%, 61% { transform: translateY(calc(-2 * var(--row-h))); }
-  65%, 86% { transform: translateY(calc(-1 * var(--row-h))); }
-  90%, 100% { transform: translateY(0); }
+@keyframes rv-history-inspection {
+  0%, 5% { transform: translateY(calc(-4 * var(--row-h))); }
+  8%, 67% { transform: translateY(calc(-3 * var(--row-h))); }
+  70%, 79.5% { transform: translateY(calc(-2 * var(--row-h))); }
+  82.5%, 92% { transform: translateY(calc(-1 * var(--row-h))); }
+  95%, 100% { transform: translateY(0); }
 }
 
 /* ───────────────────────── 1 · Previewer ─────────────────────────
@@ -517,11 +394,64 @@
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
+  container-type: size;
   overflow: hidden;
   /* The bench tone, so a cross-fade never shows a lighter gap */
   background: var(--bench-0);
 }
-.mock-rely-v2 .pv-frame { position: absolute; inset: 0; transform-origin: 50% 55%; }
+.mock-rely-v2 .pv-frame {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform-origin: 50% 55%;
+}
+.mock-rely-v2 .pv-photo {
+  position: relative;
+  width: min(100cqw, calc(100cqh * var(--photo-ratio)));
+  aspect-ratio: var(--photo-ratio);
+}
+.mock-rely-v2 .pv-photo img,
+.mock-rely-v2 .pv-camera img,
+.mock-rely-v2 .ov-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.mock-rely-v2 .pv-cameras {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  padding: 8px;
+  background: var(--bg-secondary);
+}
+.mock-rely-v2 .pv-camera {
+  position: relative;
+  height: clamp(42px, 6cqw, 64px);
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--bench-0);
+}
+.mock-rely-v2 .pv-camera::after {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--info);
+  border-radius: inherit;
+  content: "";
+}
+.mock-rely-v2 .pv-camera span {
+  position: absolute;
+  inset: auto auto 3px 3px;
+  min-width: 16px;
+  border-radius: 4px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+}
 .mock-rely-v2 .pv-chip {
   position: absolute;
   top: 16px;
@@ -589,13 +519,19 @@
   background: var(--success-strong);
   color: var(--success-foreground);
 }
-.mock-rely-v2 .pv-box-label[data-place="below"] { transform: translate(-1px, 1px); }
-.mock-rely-v2 .pv-box-label[data-align="end"] { transform: translate(1px, -100%); }
-.mock-rely-v2 .pv-box-label[data-align="end"][data-place="below"] { transform: translate(1px, 1px); }
-.mock-rely-v2 .pv-box-label[data-verdict="fail"] {
-  background: var(--danger-strong);
-  color: var(--danger-foreground);
-}
+.mock-rely-v2 .pv-box-label[data-align="end"] { transform: translateX(-100%); }
+.mock-rely-v2 .pv-box-label[data-place="above"] { transform: translateY(-100%); }
+.mock-rely-v2 .pv-box-label[data-align="end"][data-place="above"] { transform: translate(-100%, -100%); }
+
+.mock-rely-v2 [data-kind="ojo"] { --detection-ink: #e9b34f; --detection-label: #633b0c; }
+.mock-rely-v2 [data-kind="union_fria"] { --detection-ink: #68bcff; --detection-label: #174a79; }
+.mock-rely-v2 [data-kind="falta_llenado_6375"] { --detection-ink: #f392cb; --detection-label: #762452; }
+.mock-rely-v2 [data-kind="defecto_superficial"] { --detection-ink: #d6d657; --detection-label: #515510; }
+.mock-rely-v2 .pv-box[data-kind],
+.mock-rely-v2 .ov-box[data-kind] { stroke: var(--detection-ink); }
+.mock-rely-v2 .pv-box-label[data-kind],
+.mock-rely-v2 .ov-label[data-kind] { background: var(--detection-label); color: #fff; }
+.mock-rely-v2 .pv-detection-dot { background: var(--detection-label); }
 
 /* Info panel (station-previewer aside): semaphore p-3, sections px-5 */
 .mock-rely-v2 .pv-info {
@@ -657,7 +593,7 @@
 .mock-rely-v2 .pv-roll-stack { display: flex; flex-direction: column; }
 .mock-rely-v2 .pv-roll-item { display: block; height: var(--roll-h); white-space: nowrap; }
 
-.mock-rely-v2 .pv-roll-stack[data-count^="1"] {
+.mock-rely-v2 .pv-roll-stack:is([data-count="total"], [data-count="ko"]) {
   transform: translateY(calc(-1 * var(--roll-h)));
 }
 .mock-rely-v2 .pv-counter-reset {
@@ -873,7 +809,7 @@
   box-shadow: var(--depth-3);
 }
 .mock-rely-v2 .pv-detect-body { display: grid; padding: 8px 16px 12px; }
-.mock-rely-v2 .pv-detect-lines { grid-area: 1 / 1; display: grid; margin: 0; }
+.mock-rely-v2 .pv-detect-lines { grid-area: 1 / 1; display: grid; align-content: start; margin: 0; }
 .mock-rely-v2 .pv-line {
   display: flex;
   align-items: center;
@@ -908,22 +844,19 @@
   .mock-rely-v2 .pv-box-label { padding: 2px 5px; font-size: 11px; }
 }
 
-/* On narrow stages the two cards cross opposite edges of the window. */
-@container rv-mock (max-width: 719px) {
-  .mock-rely-v2 .pv-detect { order: -1; }
-}
+/* The two cards cross opposite edges, away from the camera and its strip. */
+.mock-rely-v2 .pv-detect { order: -1; }
 
 /* Medium and wide: the app layout, views and info panel side by side */
 @container rv-mock (min-width: 720px) {
   .mock-rely-v2 .pv {
-    display: block;
-    padding: 48px 24px 96px 24px;
+    padding: 12px 24px 16px;
   }
   .mock-rely-v2 .pv-window {
     display: grid;
     grid-template-columns: 0 minmax(0, 1fr);
     grid-template-rows: auto 42px;
-    padding: 0;
+    padding: 0 0 6px;
   }
   .mock-rely-v2 .pv-card {
     grid-column: 2;
@@ -958,20 +891,16 @@
   .mock-rely-v2 .pv-stat-label { font-size: 10px; }
 
   .mock-rely-v2 .pv-history {
-    position: absolute;
-    left: 8px;
-    bottom: 12px;
+    align-self: flex-start;
     width: 296px;
-    margin: 0;
+    margin-inline-start: -8px;
     padding-bottom: 0;
   }
   .mock-rely-v2 .pv-history-row:last-child { border-bottom: 0; }
   .mock-rely-v2 .pv-detect {
-    position: absolute;
-    top: 12px;
-    right: calc(24px + var(--arc-width) + 10px + 256px + 28px);
+    align-self: flex-end;
     width: 236px;
-    margin: 0;
+    margin-inline-end: calc(256px + 24px);
   }
 }
 
@@ -1577,15 +1506,15 @@
 }
 .mock-rely-v2 .ov-image {
   position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
+  width: min(100%, 420px);
+  aspect-ratio: 480 / 535;
   border-radius: 0.5rem;
   overflow: hidden;
   background: var(--bench-0);
 }
 
-/* Overlay boxes (detection-overlay-seam): ROI dashed in info, the defect solid
-   in danger, the operator's box dashed in warning. Each draws through its mask. */
+/* Overlay boxes (detection-overlay-seam): ROI dashed in info, the detected feature solid
+   in success, the operator's box dashed in warning. Each draws through its mask. */
 .mock-rely-v2 .ov-boxes {
   position: absolute;
   inset: 0;
@@ -1595,12 +1524,11 @@
 }
 .mock-rely-v2 .ov-box { fill: none; stroke-width: 2; }
 .mock-rely-v2 .ov-box[data-box="roi"] { stroke: var(--info); stroke-dasharray: 6 4; }
-.mock-rely-v2 .ov-box[data-box="defect"] { stroke: var(--danger); }
 .mock-rely-v2 .ov-box[data-box="human"] { stroke: var(--warning); stroke-dasharray: 5 3; }
 .mock-rely-v2 .ov-draw {
   fill: none;
   stroke: var(--spec);
-  stroke-width: 12;
+  stroke-width: 18;
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
 }
@@ -1615,15 +1543,13 @@
 .mock-rely-v2 .ov-label[data-place="below"] { transform: translate(-1px, 1px); }
 .mock-rely-v2 .ov-label[data-place="inside-end"] { transform: translate(-2px, -2px); }
 .mock-rely-v2 .ov-label[data-box="roi"] { background: var(--info-strong); color: var(--neutral-50); }
-.mock-rely-v2 .ov-label[data-box="defect"] { background: var(--danger-strong); color: var(--danger-foreground); }
 .mock-rely-v2 .ov-label[data-box="human"] { background: var(--warning-strong); color: var(--neutral-50); }
 
-/* Drawn box by box on an 8s loop (1% = 80ms): the ROI first, the pore 0.5s
-   later, the operator's box at 0.9s; each label rises once its box is closed;
-   everything fades out together at the end and draws again. */
+/* The ROI draws first, followed by the two detections and the manual annotation. */
 .mock-rely-v2 [data-box="roi"] { --ov-d: 0s; }
-.mock-rely-v2 [data-box="defect"] { --ov-d: 0.5s; }
-.mock-rely-v2 [data-box="human"] { --ov-d: 0.9s; }
+.mock-rely-v2 [data-box="ojo"] { --ov-d: 0.35s; }
+.mock-rely-v2 [data-box="union_fria"] { --ov-d: 0.7s; }
+.mock-rely-v2 [data-box="human"] { --ov-d: 1s; }
 
 @media (prefers-reduced-motion: no-preference) {
   .mock-rely-v2 .ov-draw {

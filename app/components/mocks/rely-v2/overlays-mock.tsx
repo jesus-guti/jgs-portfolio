@@ -2,8 +2,8 @@ import { useId, type CSSProperties, type JSX } from "react";
 
 import type { Locale } from "@/lib/i18n/config";
 
-import { formatScore, overlayDetections, type RelyMockCopy } from "./data";
-import { flangePore, IndustrialPart } from "./industrial-part";
+import { cameraViews, formatScore, overlayDetections, type DetectionClass, type RelyMockCopy } from "./data";
+import { CameraPhoto } from "./camera-photo";
 import "./rely-v2-mock.css";
 
 type OverlaysMockProperties = {
@@ -16,8 +16,9 @@ type OverlaysMockProperties = {
 const switches = [false, true, true, true] as const;
 
 type OverlayBox = {
-  readonly key: "roi" | "defect" | "human";
-  /** On the 400×300 camera frame. */
+  readonly key: "roi" | "ojo" | "union_fria" | "human";
+  readonly kind?: DetectionClass;
+  /** On the 480×535 camera frame. */
   readonly x: number;
   readonly y: number;
   readonly width: number;
@@ -27,26 +28,20 @@ type OverlayBox = {
 };
 
 const boxes: readonly OverlayBox[] = [
-  // Region of interest: 8% in from each edge
-  { key: "roi", x: 32, y: 24, width: 336, height: 252, place: "inside-end" },
-  // The pore on the flange face
-  {
-    key: "defect",
-    x: flangePore.cx - 12,
-    y: flangePore.cy - 12,
-    width: 24,
-    height: 24,
-    place: "above",
-  },
-  // The bottom-left bolt hole, annotated by an operator
-  { key: "human", x: 138, y: 184, width: 28, height: 28, place: "below" },
+  { key: "roi", x: 24, y: 18, width: 432, height: 474, place: "inside-end" },
+  ...cameraViews[0].detections.map(({ kind, bounds: [x, y, width, height], label }) => ({
+    key: kind === "ojo" ? "ojo" as const : "union_fria" as const,
+    kind,
+    x, y, width, height, place: label,
+  })),
+  { key: "human", x: 151, y: 23, width: 218, height: 93, place: "below" },
 ];
 
 function labelPosition(box: OverlayBox): CSSProperties {
-  const percentX = (value: number): string => `${(value / 400) * 100}%`;
-  const percentY = (value: number): string => `${(value / 300) * 100}%`;
+  const percentX = (value: number): string => `${(value / 480) * 100}%`;
+  const percentY = (value: number): string => `${(value / 535) * 100}%`;
   if (box.place === "inside-end") {
-    return { right: percentX(400 - box.x - box.width), bottom: percentY(300 - box.y - box.height) };
+    return { right: percentX(480 - box.x - box.width), bottom: percentY(535 - box.y - box.height) };
   }
   return { left: percentX(box.x), top: percentY(box.place === "above" ? box.y : box.y + box.height) };
 }
@@ -57,7 +52,8 @@ export function OverlaysMock({ copy, label, locale }: OverlaysMockProperties): J
   const base = useId().replace(/:/g, "");
   const labels = {
     roi: overlays.roi,
-    defect: `${overlays.defect} ${formatScore(locale, overlayDetections.defectScore)}`,
+    ojo: `${copy.preview.classes.ojo} ${formatScore(locale, overlayDetections.referenceScore)}`,
+    union_fria: copy.preview.classes.union_fria,
     human: overlays.human,
   };
 
@@ -67,17 +63,17 @@ export function OverlaysMock({ copy, label, locale }: OverlaysMockProperties): J
         <div className="ov-title">{overlays.title}</div>
         <div className="ov-stage">
           <div className="ov-image">
-            <IndustrialPart kind="flange" pore />
+            <CameraPhoto alt={copy.preview.cameraViews[0]} lazy sizes="(max-width: 719px) 82vw, 420px" view={cameraViews[0]} />
             {/* Each box shows through a mask whose solid stroke draws round it, so dashed boxes draw too */}
-            <svg aria-hidden="true" className="ov-boxes" preserveAspectRatio="none" viewBox="0 0 400 300">
+            <svg aria-hidden="true" className="ov-boxes" preserveAspectRatio="none" viewBox="0 0 480 535">
               <defs>
                 {boxes.map((box) => (
                   <mask
-                    height="300"
+                    height="535"
                     id={`${base}-${box.key}`}
                     key={box.key}
                     maskUnits="userSpaceOnUse"
-                    width="400"
+                    width="480"
                     x="0"
                     y="0"
                   >
@@ -97,6 +93,7 @@ export function OverlaysMock({ copy, label, locale }: OverlaysMockProperties): J
                 <g
                   className="ov-box"
                   data-box={box.key}
+                  data-kind={box.kind}
                   key={box.key}
                   mask={`url(#${base}-${box.key})`}
                 >
@@ -110,6 +107,7 @@ export function OverlaysMock({ copy, label, locale }: OverlaysMockProperties): J
               <span
                 className="ov-label rv-mono"
                 data-box={box.key}
+                data-kind={box.kind}
                 data-place={box.place}
                 key={box.key}
                 style={labelPosition(box)}

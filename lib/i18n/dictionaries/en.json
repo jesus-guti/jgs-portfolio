@@ -374,15 +374,23 @@
         "ok": "OK",
         "ko": "KO",
         "rework": "Rework",
+        "camera": "Camera",
+        "noDefects": "No defects",
+        "cameraViews": [
+          "Cast metal part, front view",
+          "Cast metal part, top opening",
+          "Cast metal part, side opening",
+          "Cast metal part, U-shaped slot",
+          "Cast metal part, face with holes",
+          "Cast metal part, accepted front view",
+          "Cast metal part, accepted front view",
+          "Cast metal part, accepted top opening"
+        ],
         "classes": {
-          "flange": "flange",
-          "hole": "hole",
-          "plate": "plate",
-          "slot": "slot",
-          "washer": "washer",
-          "crack": "crack",
-          "cap": "cap",
-          "thread": "thread"
+          "ojo": "Eye",
+          "union_fria": "Cold shut",
+          "falta_llenado_6375": "Underfill",
+          "defecto_superficial": "Surface defect"
         },
         "tabs": {
           "today": "Today",
@@ -445,7 +453,6 @@
       },
       "overlays": {
         "title": "Overlays",
-        "defect": "pore",
         "human": "manual",
         "roi": "roi",
         "settings": [

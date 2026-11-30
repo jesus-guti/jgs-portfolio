@@ -14,16 +14,14 @@ import type { CSSProperties, JSX } from "react";
 import type { Locale } from "@/lib/i18n/config";
 
 import {
-  formatConfidence,
   formatInteger,
-  inspectionCycle,
-  counterOf,
-  rollOf,
+  cameraViews,
+  historyRows,
+  inspectionViews,
   station,
-  type InspectionDetection,
   type RelyMockCopy,
 } from "./data";
-import { IndustrialPart } from "./industrial-part";
+import { CameraPhoto } from "./camera-photo";
 import { RelyLogo } from "./rely-logo";
 import { RobotSemaphore } from "./robot-semaphore";
 import "./rely-v2-mock.css";
@@ -34,65 +32,9 @@ type PreviewerMockProperties = {
   readonly locale: Locale;
 };
 
+const countMax = { total: 4, ok: 3, ko: 1, rework: 0 } as const;
 const countKeys = ["total", "ok", "ko", "rework"] as const;
 
-/** Boxes in the right half of the 400-wide frame hang their label from the right edge. */
-function alignEnd(box: InspectionDetection): boolean {
-  return box.x + box.width / 2 > 200;
-}
-
-/**
- * Like resolve-overlay-label-placement: the first label sits above its box,
- * the second flips below its own box so they never collide, and a box in the
- * right half anchors its label at its right edge so the text stays in frame.
- */
-function labelPosition(box: InspectionDetection, index: number): CSSProperties {
-  const top = `${((index === 0 ? box.y : box.y + box.height) / 300) * 100}%`;
-  return alignEnd(box)
-    ? { right: `${((400 - box.x - box.width) / 400) * 100}%`, top }
-    : { left: `${(box.x / 400) * 100}%`, top };
-}
-
-/** A value that rolls to its next figure when the verdict lands (`rv-roll-*` in the CSS). */
-function Roll({
-  values,
-  className,
-}: {
-  readonly values: readonly string[];
-  readonly className: string;
-}): JSX.Element {
-  const { stack, pattern } = rollOf(values);
-  return (
-    <span className={`pv-roll ${className}`}>
-      <span className="pv-roll-stack" data-roll={pattern}>
-        {stack.map((value, index) => (
-          <span className="pv-roll-item" key={index}>
-            {value}
-          </span>
-        ))}
-      </span>
-    </span>
-  );
-}
-
-/** A batch counter: rolls up with each verdict, back to zero when a new batch starts (`rv-count-*`). */
-function Count({ values, locale }: { readonly values: readonly number[]; readonly locale: Locale }): JSX.Element {
-  const { stack, pattern } = counterOf(values);
-  return (
-    <span className="pv-roll pv-metric-value rv-mono">
-      <span className="pv-roll-stack" data-count={pattern}>
-        {stack.map((value) => (
-          <span className="pv-roll-item" key={value}>
-            {formatInteger(locale, value)}
-          </span>
-        ))}
-      </span>
-    </span>
-  );
-}
-
-// One idea: the station as the operator sees it, in floating pieces: parts pass the camera,
-// the boxes draw, the robot gives the verdict and the history takes the new row.
 export function PreviewerMock({
   copy,
   label,
@@ -111,11 +53,6 @@ export function PreviewerMock({
     ko: preview.ko,
     rework: preview.rework,
   };
-  const verdictLabel = (verdict: "OK" | "KO"): string =>
-    verdict === "OK" ? preview.ok : preview.ko;
-  // Newest first, then the same four again: when the loop wraps, the list looks identical.
-  const historyRows = [...inspectionCycle].reverse();
-
   return (
     <div aria-label={label} className="mock-rely-v2 rv-stage" role="img">
       <div className="pv">
@@ -142,60 +79,64 @@ export function PreviewerMock({
           <div className="pv-card">
             <div className="pv-views">
               <div className="pv-image">
-                {inspectionCycle.map((step, slot) => (
-                  <div
-                    className="pv-frame rv-slot"
-                    data-slot={slot}
-                    key={step.inspectionId}
-                  >
-                    <IndustrialPart kind={step.part} />
-                    <svg
-                      aria-hidden="true"
-                      className="pv-boxes"
-                      preserveAspectRatio="none"
-                      viewBox="0 0 400 300"
-                    >
-                      {step.detections.map((box, index) => (
-                        <g
-                          className="pv-box"
-                          data-box={index}
-                          data-verdict={box.verdict}
-                          key={box.className}
+                {inspectionViews.map(({ view, camera }, slot) => (
+                  <div className="pv-frame rv-slot" data-slot={slot} key={view.name}>
+                    <div className="pv-photo" style={{ "--photo-ratio": 480 / view.height } as CSSProperties}>
+                      <CameraPhoto
+                        alt={preview.cameraViews[slot]}
+                        priority={slot === 0}
+                        sizes="(max-width: 719px) 82vw, 480px"
+                        view={view}
+                      />
+                      <svg aria-hidden="true" className="pv-boxes" viewBox={`0 0 480 ${view.height}`}>
+                        {view.detections.map(({ kind, bounds: [x, y, width, height] }, index) => {
+                          const geometry = { x, y, width, height, pathLength: 1 };
+                          return (
+                            <g className="pv-box" data-kind={kind} key={index} style={{ "--box-delay": `${index * 0.18}s` } as CSSProperties}>
+                              <rect className="rv-box-halo" {...geometry} />
+                              <rect className="rv-box-outline" {...geometry} />
+                              <rect className="rv-box-color" {...geometry} />
+                            </g>
+                          );
+                        })}
+                      </svg>
+                      {view.detections.map(({ kind, bounds: [x, y, width, height], label }, index) => (
+                        <span
+                          className="pv-box-label rv-mono"
+                          data-align={x + width / 2 > 240 ? "end" : "start"}
+                          data-kind={kind}
+                          data-place={label}
+                          key={index}
+                          style={{
+                            "--box-delay": `${index * 0.18}s`,
+                            left: `${(x + (x + width / 2 > 240 ? width : 0)) / 4.8}%`,
+                            top: `${(y + (label === "below" ? height : 0)) / view.height * 100}%`,
+                          } as CSSProperties}
                         >
-                          <rect className="rv-box-halo" height={box.height} pathLength={1} width={box.width} x={box.x} y={box.y} />
-                          <rect className="rv-box-outline" height={box.height} pathLength={1} width={box.width} x={box.x} y={box.y} />
-                          <rect className="rv-box-color" height={box.height} pathLength={1} width={box.width} x={box.x} y={box.y} />
-                        </g>
+                          {preview.classes[kind]}
+                        </span>
                       ))}
-                    </svg>
-                    {step.detections.map((box, index) => (
-                      <span
-                        className="pv-box-label rv-mono"
-                        data-align={alignEnd(box) ? "end" : "start"}
-                        data-box={index}
-                        data-place={index === 0 ? "above" : "below"}
-                        data-verdict={box.verdict}
-                        key={box.className}
-                        style={labelPosition(box, index)}
-                      >
-                        {preview.classes[box.className]} (
-                        {formatConfidence(box.confidence)})
-                      </span>
-                    ))}
+                    </div>
+                    <span className="pv-chip">
+                      <VideoCameraIcon className="pv-chip-icon" weight="fill" />
+                      {preview.camera} {camera}
+                    </span>
                   </div>
                 ))}
               </div>
-              <span className="pv-chip">
-                <VideoCameraIcon className="pv-chip-icon" weight="fill" />
-                {preview.view}
-              </span>
+              <div className="pv-cameras" aria-hidden="true">
+                {cameraViews.map((view, slot) => (
+                  <div className="pv-camera" data-slot={slot} key={view.name}>
+                    <CameraPhoto alt="" sizes="90px" thumbnail view={view} />
+                    <span>{slot + 1}</span>
+                  </div>
+                ))}
+              </div>
             </div>
 
             <div className="pv-info">
               <div className="pv-semaphore">
-                <RobotSemaphore
-                  faces={inspectionCycle.map((step) => step.verdict)}
-                />
+                <RobotSemaphore faces={["KO", "OK"]} />
               </div>
               <div className="pv-sections">
                 <div className="pv-facts">
@@ -204,40 +145,20 @@ export function PreviewerMock({
                     <span>{station.recipe}</span>
                     <span>{station.version}</span>
                   </p>
-                  <Roll
-                    className="pv-element rv-mono"
-                    values={inspectionCycle.map((step) => step.inspectionId)}
-                  />
+                  <span className="pv-element rv-mono pv-swap">
+                    {inspectionViews.map(({ view, id }, slot) => (
+                      <span className="pv-reading" data-slot={slot} key={view.name}>{id}</span>
+                    ))}
+                  </span>
                   <div className="pv-fact">
                     <span className="pv-swap">
-                      {inspectionCycle.map((step, slot) => (
-                        <span
-                          className="rv-verdict"
-                          data-slot={slot}
-                          key={step.inspectionId}
-                        >
-                          {step.verdict === "OK" ? (
-                            <CheckCircleIcon className="pv-icon pv-tone-ok" />
-                          ) : (
-                            <WarningIcon className="pv-icon pv-tone-ko" />
-                          )}
-                        </span>
-                      ))}
+                      <WarningIcon className="pv-icon pv-tone-ko pv-inspection-ko" />
+                      <CheckCircleIcon className="pv-icon pv-tone-ok pv-inspection-ok" />
                     </span>
                     <span className="pv-fact-label">{preview.defects}</span>
                     <span className="pv-fact-value pv-swap">
-                      {inspectionCycle.map((step, slot) => (
-                        <span
-                          className="rv-verdict"
-                          data-slot={slot}
-                          key={step.inspectionId}
-                        >
-                          {
-                            step.detections.filter(
-                              (box) => box.verdict === "fail",
-                            ).length
-                          }
-                        </span>
+                      {inspectionViews.map(({ view, defects }, slot) => (
+                        <span className="pv-reading" data-slot={slot} key={view.name}>{defects}</span>
                       ))}
                     </span>
                   </div>
@@ -260,17 +181,6 @@ export function PreviewerMock({
                     {countKeys.map((key) => (
                       <div
                         className="pv-metric"
-                        data-active={
-                          key === "ok" || key === "ko"
-                            ? inspectionCycle
-                                .map((step) =>
-                                  step.verdict.toLowerCase() === key
-                                    ? "1"
-                                    : "0",
-                                )
-                                .join("")
-                            : undefined
-                        }
                         data-metric={key}
                         key={key}
                       >
@@ -283,10 +193,13 @@ export function PreviewerMock({
                             <span className="pv-counter-reset">{preview.counterReset}</span>
                           ) : null}
                         </span>
-                        <Count
-                          locale={locale}
-                          values={inspectionCycle.map((step) => step.counts[key])}
-                        />
+                        <span className="pv-roll pv-metric-value rv-mono">
+                          <span className="pv-roll-stack" data-count={key}>
+                            {Array.from({ length: countMax[key] + 1 }, (_, value) => (
+                              <span className="pv-roll-item" key={value}>{formatInteger(locale, value)}</span>
+                            ))}
+                          </span>
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -317,37 +230,20 @@ export function PreviewerMock({
         <div className="pv-float pv-detect">
           <div className="pv-float-head">
             {preview.detections}
-            <span className="pv-float-sub">{preview.view}</span>
           </div>
           <div className="pv-detect-body">
-            {inspectionCycle.map((step, slot) => (
-              <dl
-                className="pv-detect-lines"
-                data-slot={slot}
-                key={step.inspectionId}
-              >
-                {step.detections.map((box, line) => (
-                  <div className="pv-line" data-line={line} key={box.className}>
-                    <dt>
-                      <span
-                        className="pv-dot"
-                        data-metric={box.verdict === "pass" ? "ok" : "ko"}
-                      />
-                      {preview.classes[box.className]}
-                    </dt>
-                    <dd className="rv-mono">
-                      {formatConfidence(box.confidence)}
-                    </dd>
+            {inspectionViews.map(({ view, verdict, camera }, slot) => (
+              <dl className="pv-detect-lines" data-slot={slot} key={view.name}>
+                <div className="pv-line">
+                  <dt>{preview.camera} {camera}</dt>
+                  <dd><span className="pv-badge" data-verdict={verdict}>{verdict === "KO" ? preview.ko : preview.ok}</span></dd>
+                </div>
+                {view.detections.map(({ kind }, index) => (
+                  <div className="pv-line" key={index}>
+                    <dt><span className="pv-dot pv-detection-dot" data-kind={kind} />{preview.classes[kind]}</dt>
                   </div>
                 ))}
-                <div className="pv-line" data-line={step.detections.length}>
-                  <dt>{preview.verdict}</dt>
-                  <dd>
-                    <span className="pv-badge" data-verdict={step.verdict}>
-                      {verdictLabel(step.verdict)}
-                    </span>
-                  </dd>
-                </div>
+                {view.detections.length === 0 ? <div className="pv-line"><dt>{preview.noDefects}</dt></div> : null}
               </dl>
             ))}
           </div>
@@ -363,15 +259,15 @@ export function PreviewerMock({
           </div>
           <div className="pv-history-window">
             <div className="pv-history-list">
-              {[...historyRows, ...historyRows].map((step, index) => (
+              {historyRows.map(({ id, verdict }) => (
                 <div
                   className="pv-history-row"
-                  key={`${step.inspectionId}-${index}`}
+                  key={id}
                 >
-                  <span className="rv-mono">{step.inspectionId}</span>
+                  <span className="rv-mono">{id}</span>
                   <span className="pv-history-recipe">{station.recipe}</span>
-                  <span className="pv-badge" data-verdict={step.verdict}>
-                    {verdictLabel(step.verdict)}
+                  <span className="pv-badge" data-verdict={verdict}>
+                    {verdict === "KO" ? preview.ko : preview.ok}
                   </span>
                 </div>
               ))}

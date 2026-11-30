@@ -20,127 +20,85 @@ export const station = {
   ],
 } as const;
 
-export type DetectionClass =
-  | "flange"
-  | "hole"
-  | "plate"
-  | "slot"
-  | "washer"
-  | "crack"
-  | "cap"
-  | "thread";
+export type DetectionClass = "ojo" | "union_fria" | "falta_llenado_6375" | "defecto_superficial";
 
-export type InspectionDetection = {
-  readonly className: DetectionClass;
-  /** Box on the 400×300 (4:3) camera frame. */
-  readonly x: number;
-  readonly y: number;
-  readonly width: number;
+type PhotoDetection = {
+  readonly kind: DetectionClass;
+  /** Bounds on the 480px-wide photo, before the image is fitted in its frame. */
+  readonly bounds: readonly [x: number, y: number, width: number, height: number];
+  readonly label: "above" | "below";
+};
+
+export type CameraView = {
+  readonly name: string;
   readonly height: number;
-  readonly confidence: number;
-  readonly verdict: "pass" | "fail";
+  readonly maxWidth: 800 | 1200;
+  readonly detections: readonly PhotoDetection[];
 };
 
-export type InspectionStep = {
-  readonly part: "flange" | "plate" | "washer" | "cap";
-  readonly verdict: "OK" | "KO";
-  readonly inspectionId: string;
-  readonly counts: {
-    readonly total: number;
-    readonly ok: number;
-    readonly ko: number;
-    readonly rework: number;
-  };
-  readonly detections: readonly InspectionDetection[];
-};
-
-/**
- * One previewer cycle: four invented parts, one of them rejected.
- * Step 0 is the static frame shown with reduced motion.
- */
-export const inspectionCycle: readonly InspectionStep[] = [
+export const cameraViews: readonly CameraView[] = [
   {
-    part: "flange",
-    verdict: "OK",
-    inspectionId: "a7c3-91f0",
-    counts: { total: 1, ok: 1, ko: 0, rework: 0 },
+    name: "vista-1-frontal-ovalo", height: 535, maxWidth: 1200,
     detections: [
-      { className: "flange", x: 104, y: 54, width: 192, height: 192, confidence: 0.98, verdict: "pass" },
-      { className: "hole", x: 236, y: 90, width: 24, height: 24, confidence: 0.97, verdict: "pass" },
+      { kind: "ojo", bounds: [236, 238, 52, 149], label: "above" },
+      { kind: "union_fria", bounds: [230, 387, 84, 27], label: "below" },
     ],
   },
   {
-    part: "plate",
-    verdict: "OK",
-    inspectionId: "b2e8-04d7",
-    counts: { total: 2, ok: 2, ko: 0, rework: 0 },
+    name: "vista-2-boca-superior", height: 463, maxWidth: 1200,
     detections: [
-      { className: "plate", x: 54, y: 89, width: 292, height: 122, confidence: 0.96, verdict: "pass" },
-      { className: "slot", x: 226, y: 132, width: 80, height: 36, confidence: 0.94, verdict: "pass" },
+      { kind: "ojo", bounds: [337, 71, 42, 42], label: "above" },
+      { kind: "union_fria", bounds: [20, 232, 73, 64], label: "above" },
+      { kind: "falta_llenado_6375", bounds: [47, 315, 47, 48], label: "above" },
+      { kind: "union_fria", bounds: [61, 379, 64, 42], label: "below" },
     ],
   },
   {
-    part: "washer",
-    verdict: "KO",
-    inspectionId: "c915-7a2e",
-    counts: { total: 3, ok: 2, ko: 1, rework: 0 },
+    name: "vista-3-boca-lateral", height: 360, maxWidth: 1200,
     detections: [
-      { className: "washer", x: 106, y: 56, width: 188, height: 188, confidence: 0.95, verdict: "pass" },
-      { className: "crack", x: 226, y: 102, width: 48, height: 36, confidence: 0.91, verdict: "fail" },
+      { kind: "union_fria", bounds: [176, 27, 117, 49], label: "below" },
+      { kind: "ojo", bounds: [365, 236, 45, 43], label: "below" },
     ],
   },
   {
-    part: "cap",
-    verdict: "OK",
-    inspectionId: "d40b-e63c",
-    counts: { total: 4, ok: 3, ko: 1, rework: 0 },
+    name: "vista-4-ranura-u", height: 633, maxWidth: 800,
     detections: [
-      { className: "cap", x: 108, y: 58, width: 184, height: 184, confidence: 0.97, verdict: "pass" },
-      { className: "thread", x: 172, y: 122, width: 56, height: 56, confidence: 0.93, verdict: "pass" },
+      { kind: "union_fria", bounds: [29, 316, 70, 67], label: "above" },
+    ],
+  },
+  {
+    name: "vista-5-taladros", height: 523, maxWidth: 1200,
+    detections: [
+      { kind: "ojo", bounds: [191, 47, 56, 292], label: "below" },
+      { kind: "defecto_superficial", bounds: [415, 63, 47, 108], label: "below" },
     ],
   },
 ];
 
-/**
- * A batch counter: counts since the batch was reset, so it only goes up
- * within a batch. The stack starts at zero; when the loop closes a new batch
- * starts and the counter visibly returns to zero (`rv-count-*` in the CSS).
- */
-export function counterOf(values: readonly number[]): {
-  readonly stack: readonly number[];
-  readonly pattern: string;
-} {
-  const stack: number[] = [0];
-  const indexes = values.map((value) => {
-    if (stack.at(-1) !== value) stack.push(value);
-    return stack.length - 1;
-  });
-  return { stack, pattern: indexes.join("") };
-}
+const goodViews: readonly CameraView[] = [
+  { name: "ok-1", height: 633, maxWidth: 1200, detections: [] },
+  { name: "ok-2", height: 633, maxWidth: 1200, detections: [] },
+  { name: "ok-3", height: 463, maxWidth: 1200, detections: [] },
+];
 
-/**
- * A value that changes with the cycle, reduced to the distinct values it
- * takes and, per step, which of them shows. `pattern` names the CSS roll.
- */
-export function rollOf<T>(values: readonly T[]): {
-  readonly stack: readonly T[];
-  readonly pattern: string;
-} {
-  const stack: T[] = [];
-  const indexes = values.map((value) => {
-    if (stack.at(-1) !== value) stack.push(value);
-    return stack.length - 1;
-  });
-  // Closing the loop rolls forward onto a copy of the first value, then
-  // swaps to the identical original: an odometer reset, never a roll back.
-  if (stack.length > 1) stack.push(stack[0]);
-  return { stack, pattern: indexes.join("") };
-}
+export const inspections = [
+  { id: "a7c3-91f0", verdict: "KO", views: cameraViews },
+  { id: "b2e8-04d7", verdict: "OK", views: goodViews.slice(0, 1) },
+  { id: "c915-7a2e", verdict: "OK", views: goodViews.slice(1, 2) },
+  { id: "d40b-e63c", verdict: "OK", views: goodViews.slice(2) },
+] as const;
 
-/** Confidence as the app prints it in overlay labels: `label (97%)`. */
-export function formatConfidence(value: number): string {
-  return `${Math.round(value * 100)}%`;
-}
+export const inspectionViews = inspections.flatMap(({ id, verdict, views }) =>
+  views.map((view, camera) => ({ view, camera: camera + 1, id, verdict, defects: view.detections.filter(({ kind }) => kind !== "ojo").length })),
+);
+
+export const historyRows = [
+  ...inspections.toReversed(),
+  { id: "e382-0bc1", verdict: "OK" },
+  { id: "1a09-e23b", verdict: "OK" },
+  { id: "61d0-8cd5", verdict: "OK" },
+  { id: "302d-9f07", verdict: "OK" },
+] as const;
 
 export const flowModel = "yolov8n";
 
@@ -155,7 +113,7 @@ export const flowTimings = {
 } as const;
 
 export const overlayDetections = {
-  defectScore: 0.91,
+  referenceScore: 0.91,
 } as const;
 
 /** Inspected parts per hour, morning shift. */
