@@ -35,7 +35,8 @@ type PreviewerMockProperties = {
 };
 
 const countKeys = ["total", "ok", "ko", "rework"] as const;
-const photoSizes = "(max-width: 479px) calc(100vw - 114px), (max-width: 719px) 82vw, 480px";
+/** The mock is drawn at desktop width and zoomed down, so the view column is ~640px. */
+const photoSizes = "640px";
 const passingInspections = inspections.slice(1);
 const photos = [...cameraViews, ...passingInspections.map(({ views }) => views[0])];
 const phases = [
@@ -230,14 +231,6 @@ export function PreviewerMock({
                     {preview.camera} {camera}
                   </span>
                 </div>
-              </div>
-              <div className="pv-cameras" aria-hidden="true">
-                {cameraViews.map((view, slot) => (
-                  <div className="pv-camera" data-active={view === phase.view ? "" : undefined} key={view.name}>
-                    <CameraPhoto alt="" sizes="110px" lazy view={view} />
-                    <span>{slot + 1}</span>
-                  </div>
-                ))}
               </div>
             </div>
 
