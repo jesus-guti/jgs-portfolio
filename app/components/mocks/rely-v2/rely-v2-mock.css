@@ -771,6 +771,41 @@
   .mock-rely-v2 .pv-help .pv-icon { width: 20px; height: 20px; }
 }
 
+/* Showcase backdrop, as product pages do: a tinted panel with a faint grid
+   behind the app, the window set on it and the two cards riding its edges.
+   The mock is always laid out at desktop width (desktop-scale.tsx). */
+@container rv-mock (min-width: 880px) {
+  .mock-rely-v2 .pv {
+    display: block;
+    padding: 64px 88px 72px;
+    border: 1px solid color-mix(in oklch, var(--brand-200) 70%, transparent);
+    border-radius: 20px;
+    background:
+      radial-gradient(120% 90% at 50% 0%, transparent 40%, color-mix(in oklch, var(--brand-100) 70%, transparent) 100%),
+      linear-gradient(color-mix(in oklch, var(--brand-200) 45%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, color-mix(in oklch, var(--brand-200) 45%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+      var(--brand-50);
+  }
+  .mock-rely-v2 .pv-window { padding-bottom: 6px; }
+  .mock-rely-v2 .pv-float {
+    position: absolute;
+    z-index: 3;
+    margin: 0;
+  }
+  /* Detections: over the bench's dark top-right corner, half outside the window */
+  .mock-rely-v2 .pv-detect {
+    top: 28px;
+    right: calc(88px + 256px + 40px);
+    width: 236px;
+  }
+  /* History: across the window's lower-left corner, over the rail's empty foot */
+  .mock-rely-v2 .pv-history {
+    left: 32px;
+    bottom: 28px;
+    width: 296px;
+  }
+}
+
 /* ───────────────────────── 2 · Recipe flow ─────────────────────────
    Rebuilt from hub/ui recipes: flow-canvas-surface (dot grid, 16px snap,
    --border-primary dots), station-recipe-flow-node (rounded-2xl surface,
