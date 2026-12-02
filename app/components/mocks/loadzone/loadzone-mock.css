@@ -1,13 +1,100 @@
 /*
- * Loadzone vector mocks. Tokens copied from the product (dark theme):
- *   staff  → packages/design-system/styles/globals.css + apps/app/app/globals.css `.dark`
- *   player → apps/player/app/globals.css `.dark`
+ * Loadzone vector mocks. Tokens copied from the product, light and dark:
+ *   staff  → apps/app/app/globals.css `:root` and `.dark` (they override the design-system)
+ *   player → apps/player/app/globals.css `:root` and `.dark`
+ * The portfolio is light, so the mocks are light. They switch to the product's dark
+ * tokens only when the document carries the site's single dark signal: `html.dark`.
  * Everything is scoped under `.mock-loadzone` so nothing leaks into the portfolio.
  * Type sizes are one step larger than the product so the mock reads on the web.
  */
 
 .mock-loadzone {
-    /* Staff app, dark. */
+    /* Staff app, light (:root). */
+    --lz-bg-primary: oklch(0.982 0.004 162);
+    --lz-bg-secondary: oklch(0.964 0.006 162);
+    --lz-bg-tertiary: oklch(100% 0.00011 271.152);
+    --lz-bg-quaternary: oklch(0.942 0.008 162);
+    --lz-text-primary: oklch(0.22 0.018 162);
+    --lz-text-secondary: oklch(0.408 0.014 162);
+    --lz-text-tertiary: oklch(0.56 0.01 162);
+    --lz-border-primary: oklch(94.825% 0.00578 154.722);
+    --lz-border-secondary: oklch(0.902 0.009 162);
+    --lz-border-tertiary: oklch(0.936 0.007 162);
+    --lz-brand: oklch(0.52 0.1 160);
+    --lz-brand-foreground: oklch(0.985 0.003 162);
+    --lz-premium: oklch(0.75 0.12 86);
+    --lz-danger: oklch(0.61 0.19 28);
+    --lz-danger-foreground: oklch(0.98 0.01 28);
+    --lz-success: oklch(0.66 0.12 156);
+    --lz-elevation-soft: 0 1px 2px oklch(0.16 0.02 162 / 0.04), 0 8px 18px oklch(0.16 0.02 162 / 0.05);
+    /* Off-state of the scale bars: border-tertiary barely shows on bg-primary (and vanishes in dark), so use the next step. */
+    --lz-scale-off: var(--lz-border-secondary);
+    /* Body-map figure: the product draws a photo; the mock draws a flat figure in a border tone. */
+    --lz-silhouette: var(--lz-border-secondary);
+    /*
+     * AA departures, light staff only (the product's tokens miss 4.5:1 on its own light
+     * surfaces at mock text sizes). Small tertiary text takes text-secondary; good-tone
+     * text takes the product's --text-brand; bad- and watch-tone text keep the chroma
+     * and hue of --danger / --premium with L lowered (0.61 → 0.57, 0.75 → 0.555).
+     * Dark and player keep the product tokens.
+     */
+    --lz-text-faint: var(--lz-text-secondary);
+    --lz-good-ink: oklch(0.46 0.105 160);
+    --lz-bad-ink: oklch(0.57 0.19 28);
+    --lz-watch-ink: oklch(0.555 0.12 86);
+    --lz-radius: 0.25rem;
+
+    container: lz / inline-size;
+    color: var(--lz-text-primary);
+    background: var(--lz-bg-primary);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.4;
+}
+
+.mock-loadzone.is-player {
+    /* Player PWA, light (:root): borderless, big radius, depth from elevation. */
+    --lz-bg-primary: oklch(0.992 0.003 160);
+    --lz-bg-secondary: oklch(0.986 0.004 160);
+    --lz-bg-tertiary: oklch(0.973 0.006 160);
+    --lz-bg-quaternary: oklch(0.958 0.008 160);
+    --lz-text-primary: oklch(0.246 0.016 160);
+    --lz-text-secondary: oklch(0.44 0.012 160);
+    --lz-text-tertiary: oklch(0.602 0.009 160);
+    --lz-border-primary: transparent;
+    --lz-border-secondary: transparent;
+    --lz-border-tertiary: transparent;
+    --lz-brand: oklch(0.56 0.11 160);
+    --lz-brand-foreground: oklch(0.985 0.003 160);
+    --lz-premium: oklch(0.79 0.12 86);
+    --lz-danger: oklch(0.64 0.19 28);
+    --lz-danger-foreground: oklch(0.98 0.01 28);
+    --lz-success: oklch(0.68 0.12 156);
+    --lz-elevation-soft:
+        0 2px 8px oklch(0.2 0.02 160 / 0.03),
+        0 18px 40px oklch(0.2 0.02 160 / 0.05);
+    --lz-elevation-elevated:
+        0 4px 14px oklch(0.2 0.02 160 / 0.06),
+        0 20px 48px oklch(0.2 0.02 160 / 0.09);
+    --lz-elevation-floating:
+        0 10px 28px oklch(0.2 0.02 160 / 0.08),
+        0 28px 72px oklch(0.2 0.02 160 / 0.12);
+    --lz-text-faint: var(--lz-text-tertiary);
+    --lz-good-ink: var(--lz-success);
+    --lz-bad-ink: var(--lz-danger);
+    --lz-watch-ink: var(--lz-premium);
+    --lz-radius: 1rem;
+    /* The phone screen is a centred flex column: fill it. */
+    align-self: stretch;
+    width: 100%;
+}
+
+/*
+ * Dark: the products' `.dark` tokens, behind the document's dark signal.
+ * This staff rule (0,3,0) also matches the player and beats `.is-player` (0,2,0):
+ * every variable added here must be restated in the player-dark rule below.
+ */
+:root.dark .mock-loadzone {
     --lz-bg-primary: oklch(0.17 0.009 162);
     --lz-bg-secondary: oklch(0.202 0.011 162);
     --lz-bg-tertiary: oklch(0.238 0.013 162);
@@ -24,20 +111,15 @@
     --lz-danger: oklch(0.71 0.17 28);
     --lz-danger-foreground: oklch(0.2 0.02 28);
     --lz-success: oklch(0.75 0.11 156);
-    /* Off-state of the scale bars: border-tertiary is invisible on bg-primary, so lift it one step. */
-    --lz-scale-off: var(--lz-border-secondary);
-    --lz-radius: 0.25rem;
-
-    container: lz / inline-size;
-    color: var(--lz-text-primary);
-    background: var(--lz-bg-primary);
-    font-variant-numeric: tabular-nums;
-    -webkit-font-smoothing: antialiased;
-    line-height: 1.4;
+    --lz-elevation-soft: 0 1px 2px oklch(0.02 0 0 / 0.24), 0 8px 18px oklch(0.02 0 0 / 0.16);
+    --lz-silhouette: var(--lz-border-primary);
+    --lz-text-faint: var(--lz-text-tertiary);
+    --lz-good-ink: oklch(0.72 0.105 160); /* .dark --text-brand */
+    --lz-bad-ink: var(--lz-danger);
+    --lz-watch-ink: var(--lz-premium);
 }
 
-.mock-loadzone.is-player {
-    /* Player PWA, dark: borderless, big radius. */
+:root.dark .mock-loadzone.is-player {
     --lz-bg-primary: oklch(0.16 0.008 160);
     --lz-bg-secondary: oklch(0.196 0.01 160);
     --lz-bg-tertiary: oklch(0.232 0.012 160);
@@ -45,15 +127,26 @@
     --lz-text-primary: oklch(0.95 0.007 160);
     --lz-text-secondary: oklch(0.81 0.01 160);
     --lz-text-tertiary: oklch(0.67 0.011 160);
+    --lz-border-primary: transparent;
+    --lz-border-secondary: transparent;
+    --lz-border-tertiary: transparent;
     --lz-brand: oklch(0.71 0.11 160);
     --lz-brand-foreground: oklch(0.2 0.02 160);
     --lz-premium: oklch(0.83 0.11 86);
     --lz-danger: oklch(0.72 0.17 28);
+    --lz-danger-foreground: oklch(0.22 0.02 28);
     --lz-success: oklch(0.76 0.12 156);
-    --lz-radius: 1rem;
-    /* The phone screen is a centred flex column: fill it. */
-    align-self: stretch;
-    width: 100%;
+    --lz-elevation-soft:
+        0 2px 10px oklch(0.02 0 0 / 0.18),
+        0 18px 42px oklch(0.02 0 0 / 0.18);
+    --lz-elevation-elevated:
+        0 4px 14px oklch(0.02 0 0 / 0.2),
+        0 24px 56px oklch(0.02 0 0 / 0.24);
+    --lz-elevation-floating:
+        0 12px 28px oklch(0.02 0 0 / 0.22),
+        0 30px 76px oklch(0.02 0 0 / 0.3);
+    --lz-text-faint: var(--lz-text-tertiary);
+    --lz-good-ink: var(--lz-success);
 }
 
 /* ── Shared text ─────────────────────────────────────────── */
@@ -72,17 +165,17 @@
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--lz-text-tertiary);
+    color: var(--lz-text-faint);
 }
 
 .lz-small { font-size: 0.8125rem; }
 .lz-strong { color: var(--lz-text-primary); }
 .lz-muted { color: var(--lz-text-secondary); }
-.lz-faint { color: var(--lz-text-tertiary); }
+.lz-faint { color: var(--lz-text-faint); }
 .lz-brand-ink { color: var(--lz-brand); }
-.lz-tone-good { color: var(--lz-success); }
-.lz-tone-watch { color: var(--lz-premium); }
-.lz-tone-bad { color: var(--lz-danger); }
+.lz-tone-good { color: var(--lz-good-ink); }
+.lz-tone-watch { color: var(--lz-watch-ink); }
+.lz-tone-bad { color: var(--lz-bad-ink); }
 
 /* ── Staff shell ─────────────────────────────────────────── */
 
@@ -123,7 +216,7 @@
 .lz-nav-label {
     padding: 0 0.5rem 0.375rem;
     font-size: 0.75rem;
-    color: var(--lz-text-tertiary);
+    color: var(--lz-text-faint);
 }
 
 .lz-nav-item {
@@ -201,7 +294,7 @@
     font-size: 0.6875rem;
     font-weight: 600;
     letter-spacing: 0.06em;
-    color: var(--lz-text-tertiary);
+    color: var(--lz-text-faint);
 }
 
 /* ── Wellness table ──────────────────────────────────────── */
@@ -549,7 +642,7 @@
 
 .lz-body svg { width: 100%; max-width: 8.5rem; height: auto; }
 
-.lz-silhouette { fill: var(--lz-border-primary); }
+.lz-silhouette { fill: var(--lz-silhouette); }
 .lz-silhouette-line { fill: none; stroke: var(--lz-bg-secondary); stroke-width: 1.2; stroke-linecap: round; }
 
 .lz-mark-ring {
@@ -772,6 +865,7 @@
     padding: 0.625rem 1rem;
     border-radius: var(--lz-radius);
     background: var(--lz-bg-secondary);
+    box-shadow: var(--lz-elevation-soft);
 }
 
 .lz-session-title { font-weight: 600; }
@@ -845,6 +939,7 @@
     padding: 1.25rem 1rem 1rem;
     border-radius: calc(var(--lz-radius) * 1.5);
     background: var(--lz-bg-secondary);
+    box-shadow: var(--lz-elevation-soft);
     text-align: center;
 }
 
@@ -914,7 +1009,8 @@
 
 /*
  * Disabled primary button: brand at half strength, as in the product. The product
- * fades the dark label too (2.3:1); here the label stays light so it reads (WCAG AA).
+ * also fades the label (under 3:1); here it keeps text-primary so it reads (WCAG AA)
+ * in both themes.
  */
 .lz-submit-button {
     display: flex;

@@ -89,6 +89,45 @@
   -webkit-font-smoothing: antialiased;
 }
 
+/*
+ * Dark: the product's `.dark` tokens (globals.css), behind the document's
+ * single dark signal, `html.dark`. The portfolio is light, so this stays off.
+ * Literal Tailwind colours the product keeps in both themes (status badges,
+ * class colours, keys) stay as they are; the annotator canvas is already dark.
+ * The light-theme departure (gray-500/600 for secondary text) is not needed on
+ * the dark canvas: there it takes the product's --muted-foreground, which reads.
+ */
+:root.dark .mock-rely-cloud {
+  --rc-bg: hsl(20 14.3% 4.1%);
+  --rc-fg: hsl(60 9.1% 97.8%);
+  --rc-muted: hsl(12 6.5% 15.1%);
+  --rc-muted-fg: hsl(24 5.4% 63.9%);
+  --rc-border: hsl(12 6.5% 15.1%);
+  --rc-input: hsl(12 6.5% 15.1%);
+  --rc-primary: hsl(60 9.1% 97.8%);
+  --rc-primary-fg: hsl(24 9.8% 10%);
+  --rc-secondary: hsl(12 6.5% 15.1%);
+  --rc-accent: hsl(12 6.5% 15.1%);
+  --rc-accent-fg: hsl(60 9.1% 97.8%);
+  --rc-active: hsl(24 5.4% 63.9% / 0.2);
+  --rc-gray-500: var(--rc-muted-fg);
+  --rc-gray-600: var(--rc-muted-fg);
+  --rc-chart-track: var(--rc-muted);
+}
+:root.dark .mock-rely-cloud .rc-lab__tools { color: var(--rc-fg); }
+/* In dark the accent-foreground fill is near-white: its tick takes the paired dark ink. */
+:root.dark .mock-rely-cloud .rc-step__check { color: var(--rc-primary-fg); }
+/* The navy gradient is a literal in both themes; in dark the product's
+   primary-foreground turns dark on it, so the gradient keeps the light ink. */
+:root.dark .mock-rely-cloud .rc-btn--primary,
+:root.dark .mock-rely-cloud .rc-profile.is-selected { color: hsl(60 9.1% 97.8%); }
+/* VALIDACIÓN keeps the light-theme departure: solid amber with dark ink. */
+:root.dark .mock-rely-cloud .rc-tag { color: hsl(0 0% 11.8%); }
+/* TrainingStageIcon pending: bg-secondary-foreground/30, dark value. */
+:root.dark .mock-rely-cloud .rc-step__pending { background: hsl(60 9.1% 97.8% / 0.3); }
+/* Zoom track: gray-200 would merge with the near-white primary fill. */
+:root.dark .mock-rely-cloud .rc-zoom__track { background: var(--rc-muted); }
+
 /* On a home `.project-media` stage the mock sits like the screenshots did. */
 .project-media .mock-rely-cloud {
   border-radius: var(--rc-radius);
