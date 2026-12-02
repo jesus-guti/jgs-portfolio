@@ -12,6 +12,7 @@ import type { JSX, ReactNode } from "react";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 
+import { DesktopScale } from "../../desktop-scale";
 import {
   dailyEvents,
   dailyScaleMax,
@@ -278,6 +279,7 @@ export function SafeDashboardMock({
     <figure>
       <div className="showcase">
       <div className="showcase-frame">
+        <DesktopScale>
         <div
           aria-label={copy.alt}
           className={`mock-safe ${inter.variable}`}
@@ -346,6 +348,7 @@ export function SafeDashboardMock({
             </Widget>
           </div>
         </div>
+        </DesktopScale>
       </div>
       </div>
       <figcaption className="mt-3 text-caption text-text-weak">

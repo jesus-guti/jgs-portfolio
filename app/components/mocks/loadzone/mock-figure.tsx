@@ -1,6 +1,7 @@
 import type { JSX, ReactNode } from "react";
 
 import { PlayerPhoneFrame } from "../../../[lang]/projects/loadzone/player-phone-frame";
+import { DesktopScale } from "../../desktop-scale";
 import "./loadzone-mock.css";
 
 type MockFigureProperties = {
@@ -48,9 +49,14 @@ export function MockFigure({
   return (
     <figure className="mb-8">
       <div className="showcase">
-        <div className={variant === "narrow" ? "showcase-frame mx-auto max-w-[18rem]" : "showcase-frame"}>
-          {canvas}
-        </div>
+        {variant === "narrow" ? (
+          <div className="showcase-frame mx-auto max-w-[18rem]">{canvas}</div>
+        ) : (
+          // The coach's screens are desktop: kept whole and zoomed to fit
+          <div className="showcase-frame">
+            <DesktopScale>{canvas}</DesktopScale>
+          </div>
+        )}
       </div>
       <figcaption className="mt-3 text-caption text-text-weak">{caption}</figcaption>
     </figure>
