@@ -9,6 +9,7 @@ import { LabelCanvas } from "../components/label-canvas";
 import { LoopVideo } from "../components/loop-video";
 import { RelyCloudDataGrid } from "../components/mocks/rely-cloud/data-grid";
 import { RelyCloudLabeller } from "../components/mocks/rely-cloud/labeller";
+import { DesktopScale } from "../components/mocks/rely-v2/desktop-scale";
 import { MotionToggle } from "../components/mocks/rely-v2/motion-toggle";
 import { PreviewerMock } from "../components/mocks/rely-v2/previewer-mock";
 import { StreakCromoPhone } from "./projects/loadzone/streak-cromo-phone";
@@ -151,13 +152,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                     href={localePath(locale, relyProject.href)}
                   >
                     {/* Hover deepens the mock's own frame (rely-v2-mock.css) */}
-                    <div>
+                    <DesktopScale>
                       <PreviewerMock
                         copy={dict.rely.mocks}
                         label={dict.rely.previewAlt}
                         locale={locale}
                       />
-                    </div>
+                    </DesktopScale>
                   </Link>
                   {/* Outside the link: a button cannot live inside an anchor */}
                   <div className="mt-5 flex justify-end">
@@ -216,15 +217,17 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                     key={project.name}
                   >
                     <div className="min-w-0 flex-1">{card}</div>
-                    <LoopVideo
-                      className="project-media h-auto w-full"
-                      height={project.video.height}
-                      label={project.video.alt}
-                      mp4={project.video.mp4}
-                      poster={project.video.poster}
-                      webm={project.video.webm}
-                      width={project.video.width}
-                    />
+                    <div className="project-media w-full">
+                      <LoopVideo
+                        className="h-auto w-full"
+                        height={project.video.height}
+                        label={project.video.alt}
+                        mp4={project.video.mp4}
+                        poster={project.video.poster}
+                        webm={project.video.webm}
+                        width={project.video.width}
+                      />
+                    </div>
                   </article>
                 );
               }

@@ -131,7 +131,7 @@
 /* On a home `.project-media` stage the mock sits like the screenshots did. */
 .project-media .mock-rely-cloud {
   border-radius: var(--rc-radius);
-  box-shadow: 0 12px 32px hsl(220 15% 20% / 0.13);
+  box-shadow: 0 0 0 1px color-mix(in hsl, var(--color-border-general) 70%, transparent), var(--shadow-stage);
   overflow: hidden;
 }
 

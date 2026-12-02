@@ -420,7 +420,7 @@
         "tabs": {
           "today": "Today",
           "lastHour": "1 h",
-          "sinceReset": "Reset"
+          "sinceReset": "Since reset"
         },
         "defects": "Defects",
         "history": {
@@ -522,7 +522,7 @@
       "title": "How I lead",
       "content": "I assigned and monitored work for around 10 interns and two frontend developers. I designed their tests and training, and decided who stayed."
     },
-    "previewAlt": "Station preview with a four-camera grid. Colored boxes mark detections on the photos. For passing inspections, the Detail cells are enlarged crops of the same shot. The inspection panel shows the ID, batch, defects, and OK and KO counts, with a robot indicator for the result. Two floating cards show the on-screen detections and inspection history.",
+    "previewAlt": "Inspection monitor with an active photo of a cast part, and its detections, cycling through each camera view. The robot shows the result alongside the counters and telemetry. Two floating cards show the on-screen detections and inspection history.",
     "previewCaption": "The live view. Every part that passes the camera comes out with its detections drawn, and the station robot gives the verdict in large green or red, readable from a distance and with gloves on.",
     "decisions": [
       {

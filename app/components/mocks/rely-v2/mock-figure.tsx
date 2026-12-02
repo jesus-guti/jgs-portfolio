@@ -1,5 +1,6 @@
 import type { JSX, ReactNode } from "react";
 
+import { DesktopScale } from "./desktop-scale";
 import { MotionToggle } from "./motion-toggle";
 
 type MockFigureProperties = {
@@ -25,7 +26,9 @@ export function MockFigure({
       data-motion-scope={pauseLabel ? "" : undefined}
     >
       {/* The mock draws its own window frame (rely-v2-mock.css, --arc-*) */}
-      <div className="col-span-2">{children}</div>
+      <div className="showcase col-span-2">
+        <DesktopScale>{children}</DesktopScale>
+      </div>
       {pauseLabel ? (
         <div className="col-start-2 row-start-2 mt-5">
           <MotionToggle label={pauseLabel} />

@@ -2,7 +2,7 @@ import { useId, type CSSProperties, type JSX } from "react";
 
 import type { Locale } from "@/lib/i18n/config";
 
-import { cameraViews, formatScore, overlayDetections, type DetectionClass, type RelyMockCopy } from "./data";
+import { cameraViews, formatScore, overlayDetections, type CameraView, type DetectionClass, type RelyMockCopy } from "./data";
 import { CameraPhoto } from "./camera-photo";
 import "./rely-v2-mock.css";
 
@@ -24,7 +24,7 @@ type OverlayBox = {
   readonly width: number;
   readonly height: number;
   /** Where the label hangs: inside the bottom-right corner, above or below the box. */
-  readonly place: "inside-end" | "above" | "below";
+  readonly place: "inside-end" | CameraView["detections"][number]["label"];
 };
 
 const boxes: readonly OverlayBox[] = [
@@ -43,7 +43,7 @@ function labelPosition(box: OverlayBox): CSSProperties {
   if (box.place === "inside-end") {
     return { right: percentX(480 - box.x - box.width), bottom: percentY(535 - box.y - box.height) };
   }
-  return { left: percentX(box.x), top: percentY(box.place === "above" ? box.y : box.y + box.height) };
+  return { [box.kind ? "--label-x" : "left"]: percentX(box.x), top: percentY(box.place === "below" ? box.y + box.height : box.y) };
 }
 
 // One idea: the operator decides what is painted on top of the image; here it is drawn box by box.
@@ -67,11 +67,11 @@ export function OverlaysMock({ copy, label, locale }: OverlaysMockProperties): J
             {/* Each box shows through a mask whose solid stroke draws round it, so dashed boxes draw too */}
             <svg aria-hidden="true" className="ov-boxes" preserveAspectRatio="none" viewBox="0 0 480 535">
               <defs>
-                {boxes.map((box) => (
+                {boxes.map((box, index) => !box.kind && (
                   <mask
                     height="535"
-                    id={`${base}-${box.key}`}
-                    key={box.key}
+                    id={`${base}-${index}`}
+                    key={index}
                     maskUnits="userSpaceOnUse"
                     width="480"
                     x="0"
@@ -89,27 +89,31 @@ export function OverlaysMock({ copy, label, locale }: OverlaysMockProperties): J
                   </mask>
                 ))}
               </defs>
-              {boxes.map((box) => (
-                <g
-                  className="ov-box"
-                  data-box={box.key}
-                  data-kind={box.kind}
-                  key={box.key}
-                  mask={`url(#${base}-${box.key})`}
-                >
-                  <rect className="rv-box-halo" height={box.height} width={box.width} x={box.x} y={box.y} />
-                  <rect className="rv-box-outline" height={box.height} width={box.width} x={box.x} y={box.y} />
-                  <rect className="rv-box-color" height={box.height} width={box.width} x={box.x} y={box.y} />
-                </g>
+              {boxes.map((box, index) => (
+                box.kind ? (
+                  <g className="pv-box" data-kind={box.kind} key={index}>
+                    <rect className="rv-detection-rect" height={box.height} pathLength={1} width={box.width} x={box.x} y={box.y} />
+                  </g>
+                ) : (
+                  <g
+                    className="ov-box"
+                    data-box={box.key}
+                    data-kind={box.kind}
+                    key={index}
+                    mask={`url(#${base}-${index})`}
+                  >
+                    <rect vectorEffect="non-scaling-stroke" height={box.height} width={box.width} x={box.x} y={box.y} />
+                  </g>
+                )
               ))}
             </svg>
-            {boxes.map((box) => (
+            {boxes.map((box, index) => (
               <span
-                className="ov-label rv-mono"
+                className={box.kind ? "rv-detection-label" : "ov-label rv-mono"}
                 data-box={box.key}
                 data-kind={box.kind}
                 data-place={box.place}
-                key={box.key}
+                key={index}
                 style={labelPosition(box)}
               >
                 {labels[box.key]}

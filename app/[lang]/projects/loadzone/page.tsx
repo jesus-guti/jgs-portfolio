@@ -45,7 +45,9 @@ export default async function LoadzoneCaseStudyPage({
         />
 
         <figure className="mb-8">
-          <StreakCromoPhone copy={loadzone.cromo} />
+          <div className="showcase">
+            <StreakCromoPhone copy={loadzone.cromo} />
+          </div>
           <figcaption className="mt-3 text-center text-caption text-text-weak">
             {loadzone.cromoCaption}
           </figcaption>

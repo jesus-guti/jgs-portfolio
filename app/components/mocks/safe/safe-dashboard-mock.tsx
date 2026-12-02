@@ -276,7 +276,8 @@ export function SafeDashboardMock({
 }): JSX.Element {
   return (
     <figure>
-      <div className="overflow-hidden rounded border border-border-general">
+      <div className="showcase">
+      <div className="showcase-frame">
         <div
           aria-label={copy.alt}
           className={`mock-safe ${inter.variable}`}
@@ -345,6 +346,7 @@ export function SafeDashboardMock({
             </Widget>
           </div>
         </div>
+      </div>
       </div>
       <figcaption className="mt-3 text-caption text-text-weak">
         {copy.caption}

@@ -379,7 +379,12 @@
    same light from above, and the stage's image rule must not reach the cromo's own images. */
 .project-media .player-phone {
     width: min(100%, 17rem);
-    box-shadow: 0 12px 32px hsl(220 15% 20% / 0.13);
+}
+
+/* On any showcase stage the phone takes the stage's light from above */
+.showcase .player-phone,
+.project-media .player-phone {
+    box-shadow: var(--shadow-stage);
 }
 
 .project-media .player-phone img {
