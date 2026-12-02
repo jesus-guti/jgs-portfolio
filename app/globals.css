@@ -10,7 +10,7 @@
   --color-border-special: hsl(35, 10%, 86%);
   /* Showcase stage behind product media: a step below the page, same warm hue */
   --color-surface-stage: hsl(38, 18%, 94.5%);
-  --color-border-stage: hsl(35, 14%, 88.5%);
+  --color-border-stage: hsl(35, 14%, 91%);
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -120,7 +120,7 @@ html {
 }
 
 /* Showcase: the stage every product image and mock sits on, as product pages
-   do. A warm panel one step below the page with a faint 24px grid that fades
+   do. A warm panel one step below the page with a fine 8px grid that fades
    toward the centre, so the interface reads as an object set on a surface.
    The grid lives here, outside any zoomed mock, so it stays on whole pixels. */
 :root {
@@ -134,8 +134,8 @@ html {
   border-radius: 1rem;
   background:
     radial-gradient(ellipse 72% 68% at 50% 50%, var(--color-surface-stage) 30%, transparent 100%),
-    linear-gradient(var(--color-border-stage) 1px, transparent 1px) -1px -1px / 24px 24px,
-    linear-gradient(90deg, var(--color-border-stage) 1px, transparent 1px) -1px -1px / 24px 24px,
+    linear-gradient(var(--color-border-stage) 1px, transparent 1px) -1px -1px / 8px 8px,
+    linear-gradient(90deg, var(--color-border-stage) 1px, transparent 1px) -1px -1px / 8px 8px,
     var(--color-surface-stage);
 }
 /* What sits on the stage: rounded, lifted, with a hairline edge */
