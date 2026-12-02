@@ -1,6 +1,6 @@
 import type { JSX, ReactNode } from "react";
 
-import { DesktopScale } from "./desktop-scale";
+import { DesktopScale } from "../../desktop-scale";
 import { MotionToggle } from "./motion-toggle";
 
 type MockFigureProperties = {

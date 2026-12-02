@@ -1,5 +1,6 @@
 import type { JSX, ReactNode } from "react";
 
+import { DesktopScale } from "../../desktop-scale";
 import "./rely-cloud-mock.css";
 
 type MockFrameProperties = {
@@ -34,7 +35,9 @@ export function MockFigure({
   return (
     <figure className="mb-8">
       <div className="showcase">
-        <div className="showcase-frame">{children}</div>
+        <div className="showcase-frame">
+          <DesktopScale>{children}</DesktopScale>
+        </div>
       </div>
       <figcaption className="mt-3 text-caption text-text-weak">
         {caption}

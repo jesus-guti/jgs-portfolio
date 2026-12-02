@@ -9,7 +9,7 @@ import { LabelCanvas } from "../components/label-canvas";
 import { LoopVideo } from "../components/loop-video";
 import { RelyCloudDataGrid } from "../components/mocks/rely-cloud/data-grid";
 import { RelyCloudLabeller } from "../components/mocks/rely-cloud/labeller";
-import { DesktopScale } from "../components/mocks/rely-v2/desktop-scale";
+import { DesktopScale } from "../components/desktop-scale";
 import { MotionToggle } from "../components/mocks/rely-v2/motion-toggle";
 import { PreviewerMock } from "../components/mocks/rely-v2/previewer-mock";
 import { StreakCromoPhone } from "./projects/loadzone/streak-cromo-phone";
@@ -181,12 +181,16 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 status={home.relyCloud.status}
                 year={home.relyCloud.year}
               />
-              <div className="project-media w-full rounded">
-                <RelyCloudDataGrid
-                  copy={dict.relyCloudCase}
-                  idPrefix="home-grid"
-                  locale={locale}
-                />
+              <div className="project-media w-full">
+                <div className="showcase-frame">
+                  <DesktopScale>
+                    <RelyCloudDataGrid
+                      copy={dict.relyCloudCase}
+                      idPrefix="home-grid"
+                      locale={locale}
+                    />
+                  </DesktopScale>
+                </div>
               </div>
             </article>
             {otherProjects.map((project) => {
@@ -240,10 +244,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                   >
                     <div className="min-w-0 flex-1">{card}</div>
                     <div className="project-media w-full">
-                      <RelyCloudLabeller
-                        copy={dict.relyCloudCase.mocks.labeller}
-                        idPrefix="home-labeller"
-                      />
+                      <div className="showcase-frame">
+                        <DesktopScale>
+                          <RelyCloudLabeller
+                            copy={dict.relyCloudCase.mocks.labeller}
+                            idPrefix="home-labeller"
+                          />
+                        </DesktopScale>
+                      </div>
                     </div>
                   </article>
                 );

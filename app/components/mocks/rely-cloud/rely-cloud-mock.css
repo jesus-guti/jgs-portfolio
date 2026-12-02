@@ -128,13 +128,6 @@
 /* Zoom track: gray-200 would merge with the near-white primary fill. */
 :root.dark .mock-rely-cloud .rc-zoom__track { background: var(--rc-muted); }
 
-/* On a home `.project-media` stage the mock sits like the screenshots did. */
-.project-media .mock-rely-cloud {
-  border-radius: var(--rc-radius);
-  box-shadow: 0 0 0 1px color-mix(in hsl, var(--color-border-general) 70%, transparent), var(--shadow-stage);
-  overflow: hidden;
-}
-
 .mock-rely-cloud *,
 .mock-rely-cloud *::before,
 .mock-rely-cloud *::after {
