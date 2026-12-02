@@ -526,7 +526,7 @@
       "title": "Cómo lidero",
       "content": "Asignaba y seguía el trabajo de unos 10 becarios y dos desarrolladores frontend. Diseñé sus pruebas y formación, y decidía quién se quedaba."
     },
-    "previewAlt": "Monitor de inspección con una foto activa de una pieza de fundición, y sus detecciones, que va pasando por las vistas de cada cámara. El robot indica el resultado junto a los contadores y la telemetría. Dos tarjetas flotantes muestran las detecciones en pantalla y el histórico.",
+    "previewAlt": "Monitor de inspección con una foto activa de una pieza de fundición y sus detecciones, que va pasando por las vistas de cada cámara. El robot indica el resultado junto a los contadores y la telemetría. Dos tarjetas flotantes muestran las detecciones en pantalla y el histórico.",
     "previewCaption": "La vista en directo. Cada pieza que pasa por la cámara sale con sus detecciones dibujadas, y el robot de la estación da el veredicto en grande, en verde o en rojo, para leerlo a distancia y con guantes.",
     "decisions": [
       {
