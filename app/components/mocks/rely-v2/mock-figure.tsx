@@ -26,7 +26,7 @@ export function MockFigure({
       data-motion-scope={pauseLabel ? "" : undefined}
     >
       {/* The mock draws its own window frame (rely-v2-mock.css, --arc-*) */}
-      <div className="col-span-2">
+      <div className="showcase col-span-2">
         <DesktopScale>{children}</DesktopScale>
       </div>
       {pauseLabel ? (

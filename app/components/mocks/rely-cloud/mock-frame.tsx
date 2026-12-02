@@ -26,15 +26,15 @@ type MockFigureProperties = {
   readonly children: ReactNode;
 };
 
-/** Case-study frame, same tokens as `CaseStudyFigure`. */
+/** Case-study frame: the mock on the shared showcase stage. */
 export function MockFigure({
   caption,
   children,
 }: MockFigureProperties): JSX.Element {
   return (
     <figure className="mb-8">
-      <div className="overflow-hidden rounded border border-border-general">
-        {children}
+      <div className="showcase">
+        <div className="showcase-frame">{children}</div>
       </div>
       <figcaption className="mt-3 text-caption text-text-weak">
         {caption}

@@ -33,8 +33,9 @@ type CaseVideo = {
 function CaseStudyVideo({ video }: { video: CaseVideo }): JSX.Element {
   return (
     <figure className="mb-8">
+      <div className="showcase">
       <LoopVideo
-        className="block h-auto w-full rounded border border-border-general"
+        className="h-auto w-full"
         height={video.height}
         label={video.alt}
         mp4={video.mp4}
@@ -42,6 +43,7 @@ function CaseStudyVideo({ video }: { video: CaseVideo }): JSX.Element {
         webm={video.webm}
         width={video.width}
       />
+      </div>
       <figcaption className="mt-3 text-caption text-text-weak">
         {video.caption}
       </figcaption>

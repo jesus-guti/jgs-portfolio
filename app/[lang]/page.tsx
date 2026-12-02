@@ -217,15 +217,17 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                     key={project.name}
                   >
                     <div className="min-w-0 flex-1">{card}</div>
-                    <LoopVideo
-                      className="project-media h-auto w-full"
-                      height={project.video.height}
-                      label={project.video.alt}
-                      mp4={project.video.mp4}
-                      poster={project.video.poster}
-                      webm={project.video.webm}
-                      width={project.video.width}
-                    />
+                    <div className="project-media w-full">
+                      <LoopVideo
+                        className="h-auto w-full"
+                        height={project.video.height}
+                        label={project.video.alt}
+                        mp4={project.video.mp4}
+                        poster={project.video.poster}
+                        webm={project.video.webm}
+                        width={project.video.width}
+                      />
+                    </div>
                   </article>
                 );
               }

@@ -12,8 +12,8 @@ type MockFigureProperties = {
 };
 
 /**
- * Frame for a Loadzone mock, matching `CaseStudyFigure`: portfolio border,
- * radius and caption. The mock itself is one `role="img"` for screen readers;
+ * Frame for a Loadzone mock: the shared showcase stage and the portfolio
+ * caption. The mock itself is one `role="img"` for screen readers;
  * its text stays real and selectable for everyone else.
  */
 export function MockFigure({
@@ -35,7 +35,9 @@ export function MockFigure({
   if (variant === "phone") {
     return (
       <figure className="mb-8">
-        <PlayerPhoneFrame fill>{canvas}</PlayerPhoneFrame>
+        <div className="showcase">
+          <PlayerPhoneFrame fill>{canvas}</PlayerPhoneFrame>
+        </div>
         <figcaption className="mt-3 text-center text-caption text-text-weak">
           {caption}
         </figcaption>
@@ -44,8 +46,12 @@ export function MockFigure({
   }
 
   return (
-    <figure className={variant === "narrow" ? "mx-auto mb-8 max-w-[18rem]" : "mb-8"}>
-      <div className="overflow-hidden rounded border border-border-general">{canvas}</div>
+    <figure className="mb-8">
+      <div className="showcase">
+        <div className={variant === "narrow" ? "showcase-frame mx-auto max-w-[18rem]" : "showcase-frame"}>
+          {canvas}
+        </div>
+      </div>
       <figcaption className="mt-3 text-caption text-text-weak">{caption}</figcaption>
     </figure>
   );

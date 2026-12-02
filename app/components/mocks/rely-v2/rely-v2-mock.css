@@ -142,9 +142,11 @@
 
 /* On the Home card the stage is the media itself: the card's own grey block
    and padding give way, so there is one background. */
-.project-media:has(.mock-rely-v2) {
+/* The previewer brings its own padding (zoomed with it) so its cards can ride
+   the window's edges: the stage gives way to it. */
+.showcase:has(.rv-stage),
+.project-media:has(.rv-stage) {
   padding: 0;
-  background: transparent;
   /* The link's focus outline follows the stage's corners */
   border-radius: 12px;
 }
@@ -771,20 +773,12 @@
   .mock-rely-v2 .pv-help .pv-icon { width: 20px; height: 20px; }
 }
 
-/* Showcase backdrop, as product pages do: a tinted panel with a faint grid
-   behind the app, the window set on it and the two cards riding its edges.
-   The mock is always laid out at desktop width (desktop-scale.tsx). */
+/* On the showcase stage (globals .showcase): room round the window for the two
+   cards riding its edges. Always laid out at desktop width (desktop-scale.tsx). */
 @container rv-mock (min-width: 880px) {
   .mock-rely-v2 .pv {
     display: block;
     padding: 64px 88px 72px;
-    border: 1px solid color-mix(in oklch, var(--brand-200) 70%, transparent);
-    border-radius: 20px;
-    background:
-      radial-gradient(120% 90% at 50% 0%, transparent 40%, color-mix(in oklch, var(--brand-100) 70%, transparent) 100%),
-      linear-gradient(color-mix(in oklch, var(--brand-200) 45%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
-      linear-gradient(90deg, color-mix(in oklch, var(--brand-200) 45%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
-      var(--brand-50);
   }
   .mock-rely-v2 .pv-window { padding-bottom: 6px; }
   .mock-rely-v2 .pv-float {
