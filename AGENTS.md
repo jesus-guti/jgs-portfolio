@@ -97,3 +97,4 @@ Reusable components live in `app/components/`. Key components:
 | Mistake | What stops it |
 | --- | --- |
 | An unused file under `app/components`, or the removed neobrutalist button styles (`bg-blue-500`, hard black shadow) | `npm run lint` runs `local/no-dead-component` and `local/no-neobrutalist`. |
+| A raw `<img>`, or a comment that suppresses a lint or type error | `npm run lint` runs `@next/next/no-img-element` as an error and `local/no-lint-suppressions`. Pre-sized Rely photos are the one file exception in `eslint.config.mjs`. |
