@@ -101,3 +101,4 @@ Reusable components live in `app/components/`. Key components:
 | Mistake | What stops it |
 | --- | --- |
 | Scaling a desktop mock with CSS `zoom`, or a second copy of the fit math | `DesktopScale` calls `desktopMockFit` and `desktopFitScript`. `npm run lint` runs `local/no-css-zoom` and `lib/desktop-mock-fit.test.mjs`. |
+| A raw `<img>`, or a comment that suppresses a lint or type error | `npm run lint` runs `@next/next/no-img-element` as an error and `local/no-lint-suppressions`. Pre-sized Rely photos are the one file exception in `eslint.config.mjs`. |
