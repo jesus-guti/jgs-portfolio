@@ -220,8 +220,7 @@ export function StreakCromoCard({
                         </span>
                       </div>
                       <div className="cromo-crest">
-                        {/* biome-ignore lint/performance/noImgElement: local demo crest */}
-                        <img
+                        <Image
                           alt=""
                           height={44}
                           src={SEED.clubCrestUrl}
