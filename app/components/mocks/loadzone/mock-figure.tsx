@@ -52,7 +52,6 @@ export function MockFigure({
         {variant === "narrow" ? (
           <div className="showcase-frame mx-auto max-w-[18rem]">{canvas}</div>
         ) : (
-          // The coach's screens are desktop: kept whole and zoomed to fit
           <div className="showcase-frame">
             <DesktopScale>{canvas}</DesktopScale>
           </div>
