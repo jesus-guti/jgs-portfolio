@@ -95,3 +95,9 @@ Reusable components live in `app/components/`. Key components:
 - **Bio section**: Features `GridBackground` with radial fade, vertical `Ruler` components on sides (desktop only), and neobrutalist `Button` components for social links.
 - **Neobrutalist buttons**: 2px solid borders, 4px hard shadows, translate animation on hover/active. Use `neutral` variant for dark theme consistency.
 - **Typography**: Use `text-heading-display` for bio name (22px), `text-heading-section` for section titles (18px).
+
+## Checks
+
+| Mistake | What stops it |
+| --- | --- |
+| Scaling a desktop mock with CSS `zoom`, or a second copy of the fit math | `DesktopScale` calls `desktopMockFit` and `desktopFitScript`. `npm run lint` runs `local/no-css-zoom` and `lib/desktop-mock-fit.test.mjs`. |
