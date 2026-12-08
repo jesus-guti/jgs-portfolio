@@ -95,3 +95,9 @@ Reusable components live in `app/components/`. Key components:
 - **Bio section**: Features `GridBackground` with radial fade, vertical `Ruler` components on sides (desktop only), and neobrutalist `Button` components for social links.
 - **Neobrutalist buttons**: 2px solid borders, 4px hard shadows, translate animation on hover/active. Use `neutral` variant for dark theme consistency.
 - **Typography**: Use `text-heading-display` for bio name (22px), `text-heading-section` for section titles (18px).
+
+## Checks
+
+| Mistake | What stops it |
+| --- | --- |
+| A raw `<img>`, or a comment that suppresses a lint or type error | `npm run lint` runs `@next/next/no-img-element` as an error and `local/no-lint-suppressions`. Pre-sized Rely photos are the one file exception in `eslint.config.mjs`. |

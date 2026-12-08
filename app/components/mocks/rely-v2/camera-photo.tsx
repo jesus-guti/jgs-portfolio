@@ -17,8 +17,6 @@ export function CameraPhoto({
 }): JSX.Element {
   const { src, srcSet } = cameraPhotoSources(view);
   return (
-    // These optimized images already have a fixed set of responsive variants.
-    // eslint-disable-next-line @next/next/no-img-element
     <img
       alt={alt}
       decoding="async"
