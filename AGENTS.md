@@ -83,15 +83,17 @@ Single-column layout, max-width 720px, centered. Five blocks stacked vertically:
 
 Reusable components live in `app/components/`. Key components:
 
-- **`Button`** — Neobrutalist style with thick borders, hard shadows, and press animation. Variants: `default` (blue), `reverse` (white), `neutral` (gray). Sizes: `sm`, `md`, `lg`.
-- **`Ruler`** — Abstract measuring ruler with tick marks. Use in bio section for technical drawing aesthetic. Props: `orientation`, `length`, `tickInterval`, `majorTickInterval`.
-- **`SectionIntersection`** — Decorative corner detail with diagonal stripes and diamond marker. Place at section corners. Props: `position` (top-left, top-right, bottom-left, bottom-right).
 - **`GridBackground`** — Fading grid pattern for section backgrounds. Props: `gridSize`, `fadeIntensity`.
 - **`ProjectCard`** — Card for project grid with name, year, stack tags, description, and status badge.
 
 ### Visual language
 
-- **Section separators**: Each section has `border-b border-border-general`. Corners feature `SectionIntersection` details (diagonal stripes + diamond markers).
-- **Bio section**: Features `GridBackground` with radial fade, vertical `Ruler` components on sides (desktop only), and neobrutalist `Button` components for social links.
-- **Neobrutalist buttons**: 2px solid borders, 4px hard shadows, translate animation on hover/active. Use `neutral` variant for dark theme consistency.
+- **Section separators**: Each section has `border-b border-border-general`.
+- **Bio section**: Features `GridBackground` with radial fade.
 - **Typography**: Use `text-heading-display` for bio name (22px), `text-heading-section` for section titles (18px).
+
+## Checks
+
+| Mistake | What stops it |
+| --- | --- |
+| An unused file under `app/components`, or the removed neobrutalist button styles (`bg-blue-500`, hard black shadow) | `npm run lint` runs `local/no-dead-component` and `local/no-neobrutalist`. |

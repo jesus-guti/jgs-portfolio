@@ -46,14 +46,10 @@ Single-column layout, max-width 720px, centered. Five blocks: Header, Problem, D
 
 Reusable components in `app/components/`:
 
-- **`Button`** — Neobrutalist style (2px borders, 4px hard shadows, press animation). Variants: `default`, `reverse`, `neutral`.
-- **`Ruler`** — Technical drawing ruler with tick marks. Use in bio section.
-- **`SectionIntersection`** — Diagonal stripes + diamond marker at section corners.
 - **`GridBackground`** — Grid pattern with radial fade for section backgrounds.
 - **`ProjectCard`** — Project grid card with name, year, stack, description, status.
 
 ## Visual language
 
-- Section borders: `border-b border-border-general` with `SectionIntersection` at corners.
-- Bio section: `GridBackground` + vertical rulers (desktop) + neobrutalist buttons.
-- Neobrutalist buttons: thick borders, hard shadows, translate on hover/active. Use `neutral` variant for dark theme.
+- Section borders: `border-b border-border-general`.
+- Bio section: `GridBackground`.
